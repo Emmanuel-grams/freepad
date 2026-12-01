@@ -1,4 +1,7 @@
-Freepad uses these, unchanged, as separate DLLs next to the program; they can be replaced by other builds of the
+Freepad is free software under the GNU General Public License v3.0 (LICENSE, also licenses/GPL-3.0.txt). It comes without
+any warranty. Its language definitions and colour themes are under the MIT licence.
+
+It uses these, unchanged, as separate DLLs next to the program; they can be replaced by other builds of the
 same version. The folder "licenses" has the full texts of their licences.
 
 Qt 6.10.3 (Core, Gui, Widgets, Network, PrintSupport and their plugins)
@@ -11,8 +14,8 @@ Qt 6.10.3 (Core, Gui, Widgets, Network, PrintSupport and their plugins)
 KSyntaxHighlighting 6.32.0 (KDE Frameworks 6)
   Copyright (C) Volker Krause, Dominik Haumann, Jonathan Poelen, Christoph Cullmann and others. MIT licence.
   https://invent.kde.org/frameworks/syntax-highlighting   Source: https://download.kde.org/stable/frameworks/6.32/
-  The language definitions in it carry their own licences (MIT, BSD, LGPL, GPL and others), named in each of them;
-  licenses/KSyntaxHighlighting has the texts.
+  The language definitions in it carry their own licences (MIT, BSD, LGPL, GPL and others):
+  licenses/KSyntaxHighlighting/contents.txt names them and who made each; the texts are in the same folder.
 
   Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
   documentation files (the "Software"), to deal in the Software without restriction, including without limitation the
@@ -26,17 +29,24 @@ KSyntaxHighlighting 6.32.0 (KDE Frameworks 6)
 
 GCC runtime libraries (libgcc, libstdc++) and winpthreads, from MinGW-w64
   GNU General Public License v3 with the GCC Runtime Library Exception (licenses/GPL-3.0.txt and
-  licenses/GCC-runtime-exception.txt); licenses/winpthreads.txt, licenses/MinGW-w64-runtime.txt.
+  licenses/GCC-runtime-exception.txt); licenses/winpthreads.txt, licenses/MinGW-w64-runtime.txt. What the C++ library
+  contains of others: licenses/libstdc++.txt.
   https://www.mingw-w64.org   Source: https://gcc.gnu.org/releases.html (13.1.0)
 
-The small formula reader (reader.bin, inside the program) was made by Freepad itself. It contains information from:
+The small formula reader (reader.bin, inside the program) was made by Freepad itself. Nothing of these collections is in
+it but what a network learned from them, after their signs were turned into lines and put together into formulas
+(November 2026). It contains information from:
   HWRT database of handwritten symbols, Martin Thoma and Daniel Kirsch, made available under the Open Database License
-  (https://opendatacommons.org/licenses/odbl/1-0/), https://zenodo.org/records/50022
+  (https://opendatacommons.org/licenses/odbl/1-0/, licenses/ODbL-1.0.txt), https://zenodo.org/records/50022
   UJI Pen Characters (Version 2), F. Prat, M. J. Castro, D. Llorens, A. Marzal, J. M. Vilar, CC BY 4.0
-  (https://creativecommons.org/licenses/by/4.0/), https://archive.ics.uci.edu/dataset/177
+  (https://creativecommons.org/licenses/by/4.0/, licenses/CC-BY-4.0.txt), https://archive.ics.uci.edu/dataset/177
   Pen-Based Recognition of Handwritten Digits, E. Alpaydin and F. Alimoglu, CC BY 4.0, https://archive.ics.uci.edu/dataset/81
-  EMNIST, G. Cohen, S. Afshar, J. Tapson, A. van Schaik, 2017, from NIST's Special Database 19
+  EMNIST, G. Cohen, S. Afshar, J. Tapson, A. van Schaik, 2017, from Special Database 19 of the National Institute of
+  Standards and Technology, https://www.nist.gov/itl/products-and-services/emnist-dataset
   tools/reader says how.
+
+The installer and the uninstaller were made with Inno Setup, Copyright (C) 1997-2026 Jordan Russell, portions Copyright (C)
+2000-2026 Martijn Laan (licenses/Inno-Setup.txt). https://jrsoftware.org
 
 Not part of Freepad; fetched only when somebody asks for it in the settings, and run by Windows' own ONNX runtime:
   Pix2Text MFR 1.5, Breezedeus, MIT licence, https://huggingface.co/breezedeus/pix2text-mfr-1.5

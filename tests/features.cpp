@@ -1084,7 +1084,7 @@ private slots:
             return x.open(QIODevice::ReadOnly) ? QString::fromUtf8(x.readAll()) : QString();
         };
         const QString notice = read(dir + "/THIRD-PARTY.txt");
-        static const QRegularExpression named("licenses/([\\w.\\-/]+\\.txt)");
+        static const QRegularExpression named("licenses/([\\w.+\\-/]+\\.txt)");
         int n = 0;
         auto it = named.globalMatch(notice);
         while (it.hasNext()) {
@@ -1099,33 +1099,52 @@ private slots:
         QVERIFY2(read(dir + "/licenses/Qt-contains.txt").startsWith(QString("Software of others inside Qt %1's").arg(qVersion())), qVersion());
         QVERIFY(notice.contains(QString("Qt %1 ").arg(qVersion())));
         QVERIFY(read(dir + "/build.ps1").contains("Copy-Item -Recurse licenses"));
-        const QString beside = QCoreApplication::applicationDirPath() + "/THIRD-PARTY.txt";
-        const bool there = QFileInfo::exists(beside);
-        auto w = window();
-        SettingsDialog d(w.get(), "About");
-        auto button = [](SettingsDialog& s) {
-            QPushButton* show = nullptr;
+        // its own
+        QVERIFY(read(dir + "/LICENSE").trimmed().startsWith("GNU GENERAL PUBLIC LICENSE"));
+        QVERIFY(read(dir + "/build.ps1").contains("Copy-Item LICENSE"));
+        QVERIFY(read(dir + "/src/syntax/LICENSE").contains("Permission is hereby granted"));
+        // each language inside KSyntaxHighlighting, with a text for its licence
+        static const QRegularExpression entry("^\\S.*\\([\\w.+\\-]+\\.xml\\)    [^(\n]+(?:\\(([\\w.\\-]+\\.txt)\\))?$", QRegularExpression::MultilineOption);
+        int languages = 0;
+        for (auto i = entry.globalMatch(read(dir + "/licenses/KSyntaxHighlighting/contents.txt")); i.hasNext(); ++languages)
+            if (const QString f = i.next().captured(1); !f.isEmpty())
+                QVERIFY2(QFileInfo::exists(dir + "/licenses/KSyntaxHighlighting/" + f) || QFileInfo::exists(dir + "/licenses/" + f), qPrintable(f));
+        QVERIFY2(languages > 400, qPrintable(QString::number(languages)));
+        // About opens both, where they are next to the program
+        auto buttons = [](SettingsDialog& s) {
+            QList<QPushButton*> l;
             for (auto* x : s.findChildren<QPushButton*>())
-                if (x->text() == "Show") show = x;
-            return show;
+                if (x->text() == "Show") l << x;
+            return l;
         };
-        QVERIFY(button(d));
-        QCOMPARE(button(d)->isEnabled(), there);
-        // About opens the list
-        if (!there) QVERIFY(QFile::copy(dir + "/THIRD-PARTY.txt", beside));
+        const QString here = QCoreApplication::applicationDirPath() + "/";
+        const QStringList files{"LICENSE.txt", "THIRD-PARTY.txt"}, from{"/LICENSE", "/THIRD-PARTY.txt"};
+        QStringList copied;
         auto tidy = qScopeGuard([&] {
-            if (!there) QFile::remove(beside);
+            for (auto& f : copied) QFile::remove(f);
         });
-        SettingsDialog e(w.get(), "About");
-        e.show();
-        if (qEnvironmentVariableIsSet("FREEPAD_SHOTS")) {
-            QTest::qWait(600);
-            e.grab().save(qEnvironmentVariable("FREEPAD_SHOTS") + "/licences.png");
+        auto w = window();
+        for (int k = 0; k < 2; ++k) {
+            SettingsDialog d(w.get(), "About");
+            QCOMPARE(buttons(d).size(), 2);
+            QCOMPARE(buttons(d)[k]->isEnabled(), QFileInfo::exists(here + files[k]));
+            if (!QFileInfo::exists(here + files[k])) {
+                copied << here + files[k];
+                QVERIFY(QFile::copy(dir + from[k], here + files[k]));
+            }
         }
-        QVERIFY(button(e)->isEnabled());
-        button(e)->click();
-        QTRY_VERIFY(!e.isVisible());
-        QCOMPARE(w->currentPage()->title(), QString("THIRD-PARTY.txt"));
+        for (int k = 0; k < 2; ++k) {
+            SettingsDialog d(w.get(), "About");
+            d.show();
+            if (!k && qEnvironmentVariableIsSet("FREEPAD_SHOTS")) {
+                QTest::qWait(600);
+                d.grab().save(qEnvironmentVariable("FREEPAD_SHOTS") + "/licences.png");
+            }
+            QVERIFY(buttons(d)[k]->isEnabled());
+            buttons(d)[k]->click();
+            QTRY_VERIFY(!d.isVisible());
+            QCOMPARE(w->currentPage()->title(), files[k]);
+        }
     }
 
     void fingers() {

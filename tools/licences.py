@@ -1,14 +1,15 @@
 """Collects the licence texts of everything that is delivered with Freepad into licenses/.
 
     python tools/licences.py <Qt's folder> <MinGW's folder> <KSyntaxHighlighting's source> <folder with SPDX licence texts>
+                             <KSyntaxHighlighting's build folder> <GCC's libstdc++-v3/src/c++17/fast_float> <Inno Setup's folder>
 
 Qt's own list of what it contains is its SBOM (Qt/<version>/<kit>/sbom). The texts are those of
 https://github.com/spdx/license-list-data (text/*.txt).
 """
-import collections, json, re, shutil, sys
+import collections, html, json, re, shutil, sys
 from pathlib import Path
 
-qt, mingw, ksh, spdx = map(Path, sys.argv[1:5])
+qt, mingw, ksh, spdx, kshb, ff, inno = map(Path, sys.argv[1:8])
 out = Path(__file__).resolve().parent.parent / "licenses"
 shutil.rmtree(out, ignore_errors=True)
 out.mkdir()
@@ -28,6 +29,84 @@ text(mingw / "licenses/winpthreads/COPYING", "winpthreads.txt")
 text(mingw / "licenses/mingw-w64/COPYING.MinGW-w64-runtime.txt", "MinGW-w64-runtime.txt")
 for f in sorted((ksh / "LICENSES").glob("*.txt")):
     text(f, "KSyntaxHighlighting/" + f.name)
+
+# what the small formula reader learned from, and the installer
+for l in ("ODbL-1.0", "CC-BY-4.0"):
+    text(spdx / f"{l}.txt", f"{l}.txt")
+text(inno / "license.txt", "Inno-Setup.txt")
+
+# what is inside the C++ library, besides GCC's own
+BAR = "-" * 100
+header = next((mingw / "lib/gcc").rglob("bits/stl_algo.h")).read_text(encoding="utf8")
+sgi = re.search(r"/\*\n \*\n( \* Copyright \(c\) 1994\n.*?) \*/", header, re.S).group(1)
+sgi = re.sub(r"^ \* ?", "", sgi, flags=re.M).rstrip()
+fast = []
+for x in (ff / "fast_float.h").read_text(encoding="utf8").splitlines():
+    if not x.startswith("//"):
+        break
+    fast.append(re.sub(r"^// ?", "", x).rstrip())
+(out / "libstdc++.txt").write_text("\n".join([
+    "Software of others inside GCC's C++ library (libstdc++-6.dll, and its headers, which are part of every C++ program).",
+    "The library itself: GPL-3.0.txt with GCC-runtime-exception.txt.", "",
+    BAR, "Containers and algorithms", "", sgi, "",
+    BAR, "Reading decimal numbers (fast_float)", "", "\n".join(fast).strip(), "",
+    BAR, "Writing decimal numbers (Ryu), Copyright 2018 Ulf Adams; shared pointers, Copyright (C) 2001, 2002, 2003 Peter Dimov,",
+    "Copyright (C) 1998, 1999 Greg Colvin and Beman Dawes", "", (spdx / "BSL-1.0.txt").read_text(encoding="utf8").strip(), "",
+    BAR, "The list of time zones (tzdata) is in the public domain.", ""]), encoding="utf8", newline="\n")
+
+# what is inside KSyntaxHighlighting: its definitions are compiled in without their comments
+TEXTS = {
+    "MIT": "MIT", "LGPL": "LGPL-2.0-or-later", "LGPLv2": "LGPL-2.0-or-later", "LGPLv2+": "LGPL-2.0-or-later",
+    "LGPLv2.1+": "LGPL-2.1-or-later", "LGPLv2.1+KDE e.V.": "LGPL-2.1-or-later", "LGPLv3": "../LGPL-3.0",
+    "LGPL version 2.1, or version 3 or later versions approved by the membership of KDE e.V.; or any other license appoved by the emembership of KDE e.V.": "LGPL-2.1-or-later",
+    "GPL": "GPL-2.0-only", "GPLv2": "GPL-2.0-only", "GPLv2+": "GPL-2.0-only", "GPLv3": "GPL-3.0-or-later", "GPLv3+": "GPL-3.0-or-later",
+    "BSD": "BSD-3-Clause", "BSD3": "BSD-3-Clause", "BSD-3-Clause": "BSD-3-Clause", "New BSD License": "BSD-3-Clause", "GPL,BSD": "BSD-3-Clause",
+    "CC0 Public Domain Dedication, version 1.0, as published by Creative Commons": "CC0-1.0",
+    "Apache License 2.0": "Apache-2.0", "Apache & LGPL": "Apache-2.0", "Artistic": "Artistic-1.0", "FDL": "GFDL-1.3",
+    "zlib/libpng": "Zlib", "LLVM Release License": "NCSA", "WTFPL": "WTFPL", "Public Domain": "", "": ""}
+SHORT = {"LGPL-2.1-or-later": "LGPL 2.1 or 3, or later versions KDE e.V. approved", "CC0-1.0": "CC0 1.0"}
+for l in ("Apache-2.0", "Artistic-1.0", "GFDL-1.3", "Zlib", "NCSA", "WTFPL"):
+    f = spdx / f"{l}.txt"
+    text(f if f.exists() else spdx / f"{l}-or-later.txt", f"KSyntaxHighlighting/{l}.txt")
+
+
+def copyright_of(line):
+    return re.sub(r"^SPDX-FileCopyrightText:\s*", "Copyright ", re.sub(r"^[\s*#=/]+", "", line).strip())
+
+
+rights = re.compile(r"SPDX-FileCopyrightText:|copyright|\(c\) ?\d{4}|©", re.I)
+not_rights = re.compile(r"<item|permission notice|copyright holder|above copyright|copyright notice|retain", re.I)
+said = sorted({copyright_of(x) for f in (ksh / "src").rglob("*") if f.suffix in (".cpp", ".h") and "cli" not in f.parts
+               for x in f.read_text(encoding="utf8", errors="replace").splitlines() if "SPDX-FileCopyrightText:" in x})
+a = ["What is inside KSyntaxHighlighting (libKF6SyntaxHighlighting.dll), and who made it. The texts are next to this file.", "",
+     BAR, "The library    MIT (MIT.txt)", *("  " + x for x in said), "",
+     BAR, "The languages: name, licence as the definition states it (its text), who made it. Where a file states none, KDE publishes it",
+     "in the same project as the others.", ""]
+files = [Path(x) for x in re.findall(r"<file>([^<]+)</file>", (kshb / "data/syntax-data-xml.qrc").read_text(encoding="utf8"))]
+for f in sorted(files, key=lambda f: f.name.lower()):
+    t = f.read_text(encoding="utf8", errors="replace")
+    tag = re.search(r"<language\b[^>]*>", t, re.S).group(0)
+    attr = {k: re.sub(r"\s+", " ", html.unescape(v)).strip() for k, v in re.findall(r'\b(\w+)\s*=\s*"([^"]*)"', tag)}
+    comments = "\n".join(re.findall(r"<!--(.*?)-->", t, re.S))
+    licence = attr.get("license", "")
+    if not licence and re.search(r"SPDX-License-Identifier:\s*MIT", comments):
+        licence = "MIT"
+    if not licence and "Library General Public License" in comments:
+        licence = "LGPLv2+"
+    file = TEXTS[licence]  # a new licence needs its text
+    assert not file or (out / "KSyntaxHighlighting" / f"{file}.txt").exists(), file
+    shown = SHORT[file] if len(licence) > 40 else licence or "not stated in the file"
+    a.append(f"{attr['name']} ({f.name})    {shown}" + (f" ({file.removeprefix('../')}.txt)" if file else ""))
+    who = [attr.get("author", "")] + [copyright_of(x) for x in comments.splitlines() if rights.search(x) and not not_rights.search(x)]
+    a += ["  " + x for x in dict.fromkeys(who) if x]
+a += ["", BAR, "The colour themes    MIT (MIT.txt)", ""]
+for f in sorted((ksh / "data/themes").glob("*.theme")):
+    m = json.loads(f.read_text(encoding="utf8"))["metadata"]
+    assert "MIT" in m["license"], f
+    c = m.get("copyright", [])
+    a += [m["name"], *("  " + copyright_of(x) for x in ([c] if isinstance(c, str) else c))]
+(out / "KSyntaxHighlighting/contents.txt").write_text("\n".join(a) + "\n", encoding="utf8", newline="\n")
+print(len(files), "definitions")
 
 # what is inside Qt's libraries
 sbom = next((qt / "sbom").glob("qtbase-*.spdx.json"))

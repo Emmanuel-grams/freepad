@@ -1332,15 +1332,19 @@ void SettingsDialog::about() {
     l->setOpenExternalLinks(true);
     l->setContentsMargins(0, 12, 0, 12);
     c->addWidget(l);
-    // what others made, and under which terms
-    auto* lic = new QPushButton(tx("Show"));
-    const QString notice = QCoreApplication::applicationDirPath() + "/THIRD-PARTY.txt";
-    lic->setEnabled(QFileInfo::exists(notice));
-    connect(lic, &QPushButton::clicked, this, [this, notice] {
-        w_->openFiles({notice});
-        accept();
-    });
-    row(c, "Licences", "Of Qt and everything else that comes with Freepad. Their full texts are in the folder “licenses” next to the program.", lic);
+    // its own licence, and what others made under which terms
+    auto shows = [this](const QString& name) {
+        auto* b = new QPushButton(tx("Show"));
+        const QString f = QCoreApplication::applicationDirPath() + "/" + name;
+        b->setEnabled(QFileInfo::exists(f));
+        connect(b, &QPushButton::clicked, this, [this, f] {
+            w_->openFiles({f});
+            accept();
+        });
+        return b;
+    };
+    row(c, "Freepad's licence", "Freepad is free software: you may use, change and share it under the GNU General Public License v3.0. It comes without any warranty.", shows("LICENSE.txt"));
+    row(c, "Licences of others", "Of Qt and everything else that comes with Freepad. Their full texts are in the folder “licenses” next to the program.", shows("THIRD-PARTY.txt"));
     auto* u = card(p, "Updates");
     Updates* up = AppCore::get()->updates();
     auto* addr = new QLineEdit(up->address());

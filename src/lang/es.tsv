@@ -443,6 +443,8 @@ Frame line	Línea del marco
 Frame: a named area, and a page when presenting	Marco: una zona con nombre, y una página al presentar
 Freepad %1 is downloaded and checked. Install it now? Everything that is open is kept.	Freepad %1 está descargado y comprobado. ¿Instalarlo ahora? Todo lo abierto se conserva.
 Freepad %1 is out. You have %2.	Ha salido Freepad %1. Tienes %2.
+Freepad is free software: you may use, change and share it under the GNU General Public License v3.0. It comes without any warranty.	Freepad es software libre: puedes usarlo, modificarlo y compartirlo según la Licencia Pública General de GNU v3.0. Se ofrece sin ninguna garantía.
+Freepad's licence	Licencia de Freepad
 From Git, after the line you are on.	De Git, tras la línea en la que estás.
 From the language server, the language and the file itself.	Del servidor de lenguaje, del lenguaje y del propio archivo.
 From the left	Por la izquierda
@@ -593,7 +595,7 @@ Less than a minute to read	Menos de un minuto de lectura
 Let clicks through	Dejar pasar los clics
 Let clicks through, on and off	Dejar pasar los clics, activar y desactivar
 Levels	Niveles
-Licences	Licencias
+Licences of others	Licencias de terceros
 Light	Claro
 Lightness	Luminosidad
 Limit	Límite
@@ -1472,6 +1474,7 @@ just now	ahora mismo
 keyboard navigation, focus	navegación con teclado, foco
 last commit	última confirmación
 letter spacing	espacio entre letras
+license, licence, GPL, open source, free software, warranty	licencia, GPL, código abierto, software libre, garantía
 license, licence, Qt, LGPL, open source, third party, credits	licencia, Qt, LGPL, código abierto, terceros, créditos
 line spacing, line height	interlineado, espacio entre líneas
 location, directory, path	ubicación, carpeta, directorio, ruta

@@ -195,9 +195,12 @@ is installed without asking.
 
 `Ctrl+F1` lists all keyboard shortcuts.
 
-## Licences
+## Licence
 
-Freepad comes with Qt (LGPL v3) and KDE's syntax highlighting (MIT), as DLLs that can be replaced. [THIRD-PARTY.txt](THIRD-PARTY.txt)
+Freepad is free software under the [GNU General Public License v3.0](LICENSE). Its language definitions and colour themes
+([src/syntax](src/syntax)) are under the [MIT licence](src/syntax/LICENSE).
+
+It comes with Qt (LGPL v3) and KDE's syntax highlighting (MIT), as DLLs that can be replaced. [THIRD-PARTY.txt](THIRD-PARTY.txt)
 names everything it contains, [licenses](licenses) has the texts; both are installed with the program, and *Settings › About*
 opens them.
 

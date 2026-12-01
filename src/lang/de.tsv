@@ -443,6 +443,8 @@ Frame line	Linie des Rahmens
 Frame: a named area, and a page when presenting	Rahmen: ein benannter Bereich und beim Präsentieren eine Seite
 Freepad %1 is downloaded and checked. Install it now? Everything that is open is kept.	Freepad %1 ist heruntergeladen und geprüft. Jetzt installieren? Alles Offene bleibt erhalten.
 Freepad %1 is out. You have %2.	Freepad %1 ist erschienen. Du hast %2.
+Freepad is free software: you may use, change and share it under the GNU General Public License v3.0. It comes without any warranty.	Freepad ist freie Software: Du darfst es nach der GNU General Public License v3.0 benutzen, ändern und weitergeben. Es kommt ohne jede Gewährleistung.
+Freepad's licence	Lizenz von Freepad
 From Git, after the line you are on.	Aus Git, hinter der Zeile, auf der du bist.
 From the language server, the language and the file itself.	Vom Sprachserver, aus der Sprache und der Datei selbst.
 From the left	Von links
@@ -593,7 +595,7 @@ Less than a minute to read	Weniger als eine Minute Lesezeit
 Let clicks through	Klicks durchlassen
 Let clicks through, on and off	Klicks durchlassen, an und aus
 Levels	Tonwerte
-Licences	Lizenzen
+Licences of others	Lizenzen anderer
 Light	Hell
 Lightness	Helligkeit
 Limit	Grenzwert
@@ -1472,6 +1474,7 @@ just now	gerade eben
 keyboard navigation, focus	Tastaturbedienung, Fokus
 last commit	letzter Commit
 letter spacing	Buchstabenabstand, Zeichenabstand
+license, licence, GPL, open source, free software, warranty	Lizenz, GPL, Open Source, freie Software, Gewährleistung
 license, licence, Qt, LGPL, open source, third party, credits	Lizenz, Qt, LGPL, Open Source, Drittanbieter, Danksagung
 line spacing, line height	Zeilenabstand, Zeilenhöhe
 location, directory, path	Ort, Ordner, Verzeichnis, Pfad

@@ -46,6 +46,7 @@ try {
     # Windows' own encryption is enough for the assistant and for updates
     Get-ChildItem "$out\tls" -Filter *.dll | Where-Object Name -ne "qschannelbackend.dll" | Remove-Item
     foreach ($d in "Qt6Svg.dll") { if (Test-Path "$out\$d") { Remove-Item -Force "$out\$d" } }
+    Copy-Item LICENSE "$out\LICENSE.txt"
     Copy-Item THIRD-PARTY.txt $out
     Copy-Item -Recurse licenses $out
     Protect-File "$out\Freepad.exe"

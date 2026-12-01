@@ -1,0 +1,1092 @@
+What is inside KSyntaxHighlighting (libKF6SyntaxHighlighting.dll), and who made it. The texts are next to this file.
+
+----------------------------------------------------------------------------------------------------
+The library    MIT (MIT.txt)
+  Copyright 2007 Sebastian Pipping <webmaster@hartwork.org>
+  Copyright 2014 Christoph Cullmann <cullmann@kde.org>
+  Copyright 2016 Dominik Haumann <dhaumann@kde.org>
+  Copyright 2016 Volker Krause <vkrause@kde.org>
+  Copyright 2018 Christoph Cullmann <cullmann@kde.org>
+  Copyright 2018 Dominik Haumann <dhaumann@kde.org>
+  Copyright 2018 Eike Hein <hein@kde.org>
+  Copyright 2020 Jonathan Poelen <jonathan.poelen+kde@gmail.com>
+  Copyright 2020 Jonathan Poelen <jonathan.poelen@gmail.com>
+  Copyright 2021 Jonathan Poelen <jonathan.poelen@gmail.com>
+  Copyright 2021 Volker Krause <vkrause@kde.org>
+  Copyright 2022 Jonathan Poelen <jonathan.poelen@gmail.com>
+  Copyright 2023 Jonathan Poelen <jonathan.poelen+kde@gmail.com>
+  Copyright 2024 Jonathan Poelen <jonathan.poelen@gmail.com>
+  Copyright 2025 Volker Krause <vkrause@kde.org>
+  Copyright 2026 Kai Uwe Broulik <kde@broulik.de>
+
+----------------------------------------------------------------------------------------------------
+The languages: name, licence as the definition states it (its text), who made it. Where a file states none, KDE publishes it
+in the same project as the others.
+
+4DOS BatchToMemory (4dos.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Stefan Huebner (st0ff@npl.de)
+ABAP (abap.xml)    GPL (GPL-2.0-only.txt)
+  Marcos Antonio Alvarez Costales (busgosin@hotmail.com)
+ABC (abc.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Andrea Primiani (primiani@dag.it)
+ABNF (abnf.xml)    MIT (MIT.txt)
+  Jonathan Poelen (jonathan.poelen@gmail.com)
+  Copyright 2026 Jonathan Poelen <jonathan.poelen@gmail.com>
+ACPI Source Language (acpi-asl.xml)    BSD-3-Clause (BSD-3-Clause.txt)
+  Fabian Vogt (fabian@ritter-vogt.de)
+  Copyright 2025 Fabian Vogt <fabian@ritter-vogt.de>
+ACPI DSL (acpi-dsl.xml)    BSD-3-Clause (BSD-3-Clause.txt)
+  Fabian Vogt (fabian@ritter-vogt.de)
+ActionScript 2.0 (actionscript.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Aaron Miller (armantic101@gmail.com)
+Ada (ada.xml)    not stated in the file
+Adblock Plus (adblock.xml)    MIT (MIT.txt)
+  Volker Krause (vkrause@kde.org)
+Agda (agda.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Matthias C. M. Troffaes
+AHDL (ahdl.xml)    MIT (MIT.txt)
+  Dominik Haumann (dhaumann@kde.org)
+AutoHotKey (ahk.xml)    not stated in the file
+  Sinel
+Alerts (alert.xml)    MIT (MIT.txt)
+  Dominik Haumann (dhaumann@kde.org)
+AMPLE (ample.xml)    Apache & LGPL (Apache-2.0.txt)
+  Christian Parg (cparg@gmx.de)
+ANS-Forth94 (ansforth94.xml)    LGPLv2.1+ (LGPL-2.1-or-later.txt)
+  Mark Corbin (mark@dibsco.co.uk)
+  Copyright (C) 2011, Mark Corbin (mark@dibsco.co.uk)
+ANSI C89 (ansic89.xml)    MIT (MIT.txt)
+  Dominik Haumann (dhaumann@kde.org)
+Ansys (ansys.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Giovanni Bacci (giovanni@castellodilari.it)
+ANTLR (antlr.xml)    MIT (MIT.txt)
+  Andrzej Borucki (borucki.andrzej@gmail.com)
+  Copyright 2023 Andrzej Borucki <borucki.andrzej@gmail.com>
+Apache Configuration (apache.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Jan Janssen (medhefgo@googlemail.com)
+AppArmor Security Profile (apparmor.xml)    MIT (MIT.txt)
+  Nibaldo González (nibgonz@gmail.com)
+  Copyright 2017-2020 Nibaldo González S. <nibgonz@gmail.com>
+AsciiDoc (asciidoc.xml)    MIT (MIT.txt)
+  Andreas Gratzer
+  copyright
+ARM Assembler (asm-arm.xml)    MIT (MIT.txt)
+  Leo Marušić
+AVR Assembler (asm-avr.xml)    GPLv2+ (GPL-2.0-only.txt)
+  Roland Nagy
+  Copyright (C) 2004, Roland Nagy                     *
+Motorola DSP56k (asm-dsp56k.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Miro Kropacek (miro.kropacek@gmail.com)
+Motorola 68k (VASM/Devpac) (asm-m68k.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Miro Kropacek (miro.kropacek@gmail.com)
+Asm6502 (asm6502.xml)    not stated in the file
+ASN.1 (asn1.xml)    GPL (GPL-2.0-only.txt)
+  Philippe Rigault
+ASP (asp.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Antonio Salazar (savedfastcool@gmail.com)
+ATS (ats.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Kiwamu Okabe (kiwamu@debian.or.jp)
+AWK (awk.xml)    LGPL (LGPL-2.0-or-later.txt)
+Bash (bash.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Wilbert Berendsen (wilbert@kde.nl)
+  (c) 2004 by Wilbert Berendsen (wilbert@kde.nl)
+BibTeX (bibtex.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Jeroen Wijnhout (Jeroen.Wijnhout@kdemail.net)+Thomas Braun (thomas.braun@virtuell-zuhause.de)
+Bitbake (bitbake.xml)    GPL (GPL-2.0-only.txt)
+  Ivan Koveshnikov
+B-Method (bmethod.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Ivo Anjo (knuckles@gmail.com)
+BNF (bnf.xml)    GPL (GPL-2.0-only.txt)
+  Igor Zhuravlov (zhuravlov.ip@ya.ru); Jonathan Poelen (jonathan.poelen@gmail.com)
+  Copyright 2026 Igor Zhuravlov <zhuravlov.ip@ya.ru>
+  Copyright 2026 Jonathan Poelen <jonathan.poelen@gmail.com>
+Boo (boo.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Marc Dassonneville
+BrightScript (brightscript.xml)    MIT (MIT.txt)
+  Daniel Levin (dendy.ua@gmail.com)
+C (c.xml)    not stated in the file
+Cabal (cabal.xml)    MIT (MIT.txt)
+  Jonathan Poelen (jonathan.poelen@gmail.com)
+Cap'n Proto (capnproto.xml)    MIT (MIT.txt)
+  Jonathan Poelen (jonathan.poelen@gmail.com)
+CartoCSS MML (carto-css-mml.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Dr Orlovsky MA (dr.orlovsky@gmail.com), Nibaldo González (nibgonz@gmail.com), Lukas Sommer (sommerluk@gmail.com)
+CartoCSS MSS (carto-css.xml)    CC0 1.0 (CC0-1.0.txt)
+  Lukas Sommer
+CashScript (cashscript.xml)    MIT (MIT.txt)
+  James Zuccon
+CleanCSS (ccss.xml)    BSD (BSD-3-Clause.txt)
+  Massimiliano Torromeo
+Cg (cg.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Florian Schanda (florian.schanda@schanda.de)
+CGiS (cgis.xml)    not stated in the file
+ChangeLog (changelog.xml)    MIT (MIT.txt)
+  Dominik Haumann (dhaumann@kde.org)
+Common Intermediate Language (CIL) (cil.xml)    MIT (MIT.txt)
+  Volker Krause (vkrause@kde.org)
+Cisco (cisco.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Raphaël GRAPINET
+Clipper (clipper.xml)    GPL (GPL-2.0-only.txt)
+  Andrey Cherepanov (sibskull@mail.ru)
+CLIST (clist.xml)    MIT (MIT.txt)
+Clojure (clojure.xml)    LGPLv2+ (LGPL-2.0-or-later.txt)
+  Dominik Haumann [lisp] modified for clojure by Caspar Hasenclever
+  copyright   : (C) 2004 by Dominik Haumann, (C) 2011 by Caspar Hasenclever
+CMake (cmake.xml)    LGPLv2+ (LGPL-2.0-or-later.txt)
+  Alex Turbov (i.zaufi@gmail.com)
+  Copyright 2004 Alexander Neundorf <neundorf@kde.org>
+  Copyright 2005 Dominik Haumann <dhdev@gmx.de>
+  Copyright 2007, 2008, 2013, 2014 Matthew Woehlke <mw_triad@users.sourceforge.net>
+  Copyright 2013-2015, 2017-2025 Alex Turbov <i.zaufi@gmail.com>
+COBOL (cobol.xml)    MIT (MIT.txt)
+  Jonathan Poelen (jonathan.poelen@gmail.com);github.com/MihailJP
+CoffeeScript (coffee.xml)    MIT (MIT.txt)
+  Max Shawabkeh (max99x@gmail.com)
+ColdFusion (coldfusion.xml)    not stated in the file
+Comments (comments.xml)    MIT (MIT.txt)
+  Alex Turbov (i.zaufi@gmail.com)
+Common Lisp (commonlisp.xml)    MIT (MIT.txt)
+  Dominik Haumann (dhaumann@kde.org)
+Component-Pascal (component-pascal.xml)    not stated in the file
+  Werner Braun (wb@o3-software.de)
+ConTeXt (context.xml)    GPL (GPL-2.0-only.txt)
+  Philipp A. (flying-sheep@web.de)
+C++ (cpp.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Alex Turbov (i.zaufi@gmail.com)
+  Copyright (c) 2012 by Alex Turbov (i.zaufi@gmail.com)
+Crack (crk.xml)    not stated in the file
+Crystal (crystal.xml)    LGPLv2+ (LGPL-2.0-or-later.txt)
+  Gaurav Shah (gauravshah.89@gmail.com)
+  Copyright (C) 2022  by Gaurav Shah (gauravshah.89@gmail.com)
+  Copyright (C) 2004  by Sebastian Vuorinen (sebastian dot vuorinen at helsinki dot fi)
+  Copyright (C) 2004  by Stefan Lang (langstefan@gmx.at)
+  Copyright (C) 2008  by Robin Pedersen (robinpeder@gmail.com)
+  Copyright (C) 2011  by Miquel Sabaté (mikisabate@gmail.com)
+C# (cs.xml)    not stated in the file
+CSS/PHP (css-php.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Wilbert Berendsen (wilbert@kde.nl)
+CSS/Twig (css-twig.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Wilbert Berendsen (wilbert@kde.nl)
+CSS (css.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Wilbert Berendsen (wilbert@kde.nl)
+CSV (comma) (csv-comma.xml)    MIT (MIT.txt)
+  Jonathan Poelen (jonathan.poelen@gmail.com)
+CSV (pipe) (csv-pipe.xml)    MIT (MIT.txt)
+  Jonathan Poelen (jonathan.poelen@gmail.com)
+CSV (semicolon) (csv-semicolon.xml)    MIT (MIT.txt)
+  Jonathan Poelen (jonathan.poelen@gmail.com)
+CSV (whitespace) (csv-whitespace.xml)    MIT (MIT.txt)
+  Jonathan Poelen (jonathan.poelen@gmail.com)
+CSV (csv.xml)    MIT (MIT.txt)
+  Jonathan Poelen (jonathan.poelen@gmail.com)
+CubeScript (cubescript.xml)    zlib/libpng (Zlib.txt)
+  Kevin Meyer
+CUE Sheet (cue.xml)    not stated in the file
+Curry (curry.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Björn Peemöller (bjp@informatik.uni-kiel.de)
+D (d.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Diggory Hardy (diggory.hardy@gmail.com), Aziz Köksal (aziz.koeksal@gmail.com), Jari-Matti Mäkelä (jmjm@iki.fi), Simon J Mackenzie (project.katedxml@smackoz.fastmail.fm)
+  Updated 2007-2008 - Diggory Hardy <diggory.hardy@gmail.com> (copyright kate project).
+  Copyright (C) 2007 - Aziz Köksal <aziz.koeksal@gmail.com>
+  Copyright (C) 2007 - Jari-Matti Mäkelä <jmjm@iki.fi>
+  Copyright (C) 2004 - Simon J Mackenzie <project.katedxml@smackoz.fastmail.fm>
+D2 (d2.xml)    MIT (MIT.txt)
+Dart (dart.xml)    MIT (MIT.txt)
+  Waqar Ahmed (waqar.17a@gmail.com)
+Debian Changelog (debianchangelog.xml)    not stated in the file
+Debian Control (debiancontrol.xml)    not stated in the file
+.desktop (desktop.xml)    not stated in the file
+Diff (diff.xml)    not stated in the file
+Django HTML Template (djangotemplate.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Matthew Marshall (matthew@matthewmarshall.org)
+Dockerfile (dockerfile.xml)    MIT (MIT.txt)
+  James Turnbull (james@lovedthanlost.net)
+  Copyright James Turnbull <james@lovedthanlost.net>
+  Copyright 2020-2021 Alex Turbov <i.zaufi@gmail.com>
+MS-DOS Batch (dosbat.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Matthew Woehlke (mw_triad@users.sourceforge.net)
+  (c) 2006, 2009, 2010 Matthew Woehlke (mw_triad@users.sourceforge.net)
+dot (dot.xml)    not stated in the file
+  Postula Loïs (lois.postula@live.be)
+DotEnv (dotenv.xml)    MIT (MIT.txt)
+Doxyfile (doxyfile.xml)    MIT (MIT.txt)
+  Ernst Maurer (ernst.maurer@gmail.com)
+  Copyright 2016-2017 Ernst Maurer <ernst.maurer@gmail.com>
+Doxygen (doxygen.xml)    MIT (MIT.txt)
+  Dominik Haumann (dhaumann@kde.org)
+DoxygenLua (doxygenlua.xml)    MIT (MIT.txt)
+  Dominik Haumann (dhaumann@kde.org)
+DTD (dtd.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Andriy Lesyuk (s-andy@in.if.ua)
+Devicetree Source (DTS) (dts.xml)    MIT (MIT.txt)
+  Artur Weber
+  Copyright 2025 Artur Weber <knuxify@gmail.com>
+E Language (e.xml)    not stated in the file
+Earthfile (earthfile.xml)    MIT (MIT.txt)
+  Alex Turbov (i.zaufi@gmail.com)
+  Copyright 2022-2024 Alex Turbov <i.zaufi@gmail.com>
+FreeFEM (edp.xml)    MIT (MIT.txt)
+  Copyright 2025 Lukas Spies <Lukas.Spies@inria.fr>
+Eiffel (eiffel.xml)    not stated in the file
+  Sebastian Vuorinen
+Elixir/EEx (elixir-eex.xml)    MIT (MIT.txt)
+  Jade Pfeiffer (jade@pfeiffer.codes)
+Elixir/HEEx (elixir-heex.xml)    MIT (MIT.txt)
+  Jade Pfeiffer (jade@pfeiffer.codes)
+Elixir (elixir.xml)    LGPLv2+ (LGPL-2.0-or-later.txt)
+  Rubén Caro (ruben.caro.estevez@gmail.com), Boris Egorov (egorov@linux.com), Jade Pfeiffer (jade@pfeiffer.codes)
+  Copyright (C) 2014  by Rubén Caro (ruben.caro.estevez@gmail.com)
+  Copyright (C) 2016  by Boris Egorov (egorov@linux.com)
+  Copyright (C) 2025  by Jade Pfeiffer (jade@pfeiffer.codes)
+Elm (elm.xml)    MIT (MIT.txt)
+  Bonghyun Kim (bonghyun.d.kim@gmail.com)
+Elvish (elvish.xml)    MIT (MIT.txt)
+  Lilith Houtjes (lilith@stroopwafel.dev)
+Email (email.xml)    MIT (MIT.txt)
+  Volker Krause (vkrause@kde.org)
+Erlang (erlang.xml)    LGPLv2 (LGPL-2.0-or-later.txt)
+  Bill Ross (bill@emailme.net.au)
+  Copyright (C) 2007 Bill Ross <bill@emailme.net.au>
+Euphoria (euphoria.xml)    LGPLv2+ (LGPL-2.0-or-later.txt)
+  Irv Mullins (irvm@ellijay.com)
+  copyright   : (C) 2004 by Irv Mullins
+Expect (expect.xml)    MIT (MIT.txt)
+  Jonathan Poelen (jonathan.poelen@gmail.com)
+Intel x86 (FASM) (fasm.xml)    GPL (GPL-2.0-only.txt)
+  rCX (rCX12@yahoo.com)
+FASTQ (fastq.xml)    GPL (GPL-2.0-only.txt)
+  Philipp A
+ferite (ferite.xml)    not stated in the file
+4GL (fgl-4gl.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Andrej Falout (andrej@falout.org)
+4GL-PER (fgl-per.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Andrej Falout (andrej@falout.org)
+Fish (fish.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Arnd Diestelhorst (adiestelhorst@m-xchg.de)
+FlatBuffers (flatbuffers.xml)    MIT (MIT.txt)
+  Harald Fernengel
+Fluent (fluent.xml)    MIT (MIT.txt)
+  Fabian Wunsch (fabian@uriah.heep.sax.de)
+Fortran (Fixed Format) (fortran-fixed.xml)    MIT (MIT.txt)
+  Franchin Matteo (fnch@libero.it)
+Fortran (Free Format) (fortran-free.xml)    MIT (MIT.txt)
+  Franchin Matteo (fnch@libero.it), Janus Weil
+FreeBASIC (freebasic.xml)    GPL (GPL-2.0-only.txt)
+  Chris Neugebauer (chrisjrn@gmail.com)
+FSharp (fsharp.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Bas Bossink (bas.bossink@gmail.com)
+fstab (fstab.xml)    Public Domain
+  Diego Iastrubni (elcuco@kde.org)
+FTL (ftl.xml)    LGPLv2+ (LGPL-2.0-or-later.txt)
+GAP (gap.xml)    GPL (GPL-2.0-only.txt)
+  Jose Joao Morais
+GCCExtensions (gcc.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Alex Turbov (i.zaufi@gmail.com)
+  Copyright (c) 2012-2014 by Alex Turbov (i.zaufi@gmail.com)
+G-Code (gcode.xml)    LGPLv2+ (LGPL-2.0-or-later.txt)
+  Fernand Veilleux (fernveilleux@gmail.com)
+  Copyright © 2016 by Fernand Veilleux (fernveilleux@gmail.com)
+Godot (gd-script.xml)    not stated in the file
+  Mario Aichinger
+GDB Backtrace (gdb-bt.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Milian Wolff (mail@milianw.de)
+GDB (gdb.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Milian Wolff (mail@milianw.de)
+GDB Init (gdbinit.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Milian Wolff (mail@milianw.de)
+GDL (gdl.xml)    MIT (MIT.txt)
+  Christoph Cullmann (cullmann@absint.com)
+Gemtext (gemtext.xml)    MIT (MIT.txt)
+  Cuche (mike@cuche.cc)
+GNU Gettext (gettext.xml)    MIT (MIT.txt)
+  Dominik Haumann (dhaumann@kde.org)
+Cucumber Gherkin feature (gherkin.xml)    MIT (MIT.txt)
+  Samu Voutilainen (kde.gherkin-syntax@smar.fi)
+Git Ignore (git-ignore.xml)    LGPL (LGPL-2.0-or-later.txt)
+Git Rebase (git-rebase.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Orgad Shaneh (orgads@gmail.com)
+Gitolite (gitolite.xml)    GPL (GPL-2.0-only.txt)
+  Andor Dávid (david-andor@kozpontiagy.hu)
+Gleam (gleam.xml)    MIT (MIT.txt)
+  Louis Guichard (kde@glpda.net)
+  Copyright 2024 Louis Guichard <kde@glpda.net>
+GlossTex (glosstex.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Thomas Braun(braun@physik.fu-berlin.de)
+GLSL (glsl.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Oliver Richers (o.richers@tu-bs.de)
+GN (gn.xml)    MIT (MIT.txt)
+  BogDan Vatra (bogdan@kde.org)
+GNU Assembler (gnuassembler.xml)    GPLv2+ (GPL-2.0-only.txt)
+  John Zaitseff (J.Zaitseff@zap.org.au), Roland Pabel (roland@pabel.name), Miquel Sabaté (mikisabate@gmail.com) Waqar Ahmed (waqar.17a@gmail.com), Jure Repinc (jlp@holodeck1.com)
+  Copyright (C) 2002, John Zaitseff                   *
+  Copyright (C) 2021, Waqar Ahmed                     *
+  Copyright (C) 2025, Jure Repinc                     *
+Gnuplot (gnuplot.xml)    not stated in the file
+Go (go.xml)    GPLv2+ (GPL-2.0-only.txt)
+  Miquel Sabaté (mikisabate@gmail.com)
+  Copyright (C) 2010, Miquel Sabaté <mikisabate@gmail.com>
+GPRBuild (gpr.xml)    MIT (MIT.txt)
+  Léo Germond (germond@adacore.com)
+KDev-PG[-Qt] Grammar (grammar.xml)    not stated in the file
+  Milian Wolff (mail@milianw.de), Jonathan Schmidt-Dominé (devel@the-user.org)
+GraphQL (graphql.xml)    MIT (MIT.txt)
+  Volker Krause (vkrause@kde.org)
+Groovy (groovy.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Chris Reeves (chris@ev-soft.net)
+GTK Blueprint (gtk-blueprint.xml)    MIT (MIT.txt)
+  Zoey Ahmed
+  Copyright 2025 Zoey Ahmed <zoethetransrat@gmail.org>
+Haml (haml.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Cies Breijs (cies_at_kde_nl), Jonathan Poelen (jonathan.poelen@gmail.com)
+Hamlet (hamlet.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Bastian Holst (bastianholst@gmx.de)
+Hare (hare.xml)    MIT (MIT.txt)
+  Akseli Lahtinen (akselmo@akselmo.dev)
+Haskell (haskell.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Nicolas Wu (zenzike@gmail.com)
+Haxe (haxe.xml)    MIT (MIT.txt)
+  Chad Joan
+Hjson (hjson.xml)    MIT (MIT.txt)
+  Marco Nelles (marco@maniatek.de)
+PHP (HTML) (html-php.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Wilbert Berendsen (wilbert@kde.nl)
+Twig (HTML) (html-twig.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Wilbert Berendsen (wilbert@kde.nl)
+HTML (html.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Wilbert Berendsen (wilbert@kde.nl)
+Hunspell Affix File (hunspell-aff.xml)    LGPLv2.1+KDE e.V. (LGPL-2.1-or-later.txt)
+  Lukas Sommer
+Hunspell Thesaurus File (hunspell-dat.xml)    LGPL 2.1 or 3, or later versions KDE e.V. approved (LGPL-2.1-or-later.txt)
+  Lukas Sommer
+Hunspell Dictionary File (hunspell-dic.xml)    LGPL 2.1 or 3, or later versions KDE e.V. approved (LGPL-2.1-or-later.txt)
+  Lukas Sommer
+Hunspell Thesaurus Index File (hunspell-idx.xml)    LGPL 2.1 or 3, or later versions KDE e.V. approved (LGPL-2.1-or-later.txt)
+  Lukas Sommer
+Quake Script (idconsole.xml)    not stated in the file
+IDL (idl.xml)    not stated in the file
+Idris (idris.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Alexander Shabalin
+ILERPG (ilerpg.xml)    GPLv2+ (GPL-2.0-only.txt)
+  Nick Roux (nick@sundown.homeip.net)
+  Copyright (C) 2003, Nick Roux                       *
+Inform (inform.xml)    GPL (GPL-2.0-only.txt)
+  Giancarlo Niccolai (giancarlo@niccolai.ws)
+INI Files (ini.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Jan Janssen (medhefgo@web.de)
+InnoSetup (innosetup.xml)    MIT (MIT.txt)
+  Michael Hansen
+Intel HEX (intelhex.xml)    MIT (MIT.txt)
+  Miklos Marton (martonmiklosqdev@gmail.com)
+ISO C++ (isocpp.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Alex Turbov (i.zaufi@gmail.com)
+J (j.xml)    GPL (GPL-2.0-only.txt)
+  Igor Zhuravlov (zhuravlov.ip@ya.ru), greg heil (gheil.j@gmail.com)
+  Copyright 2012,2013,2015,2016,2020,2023,2026 Igor Zhuravlov <zhuravlov.ip@ya.ru>
+  Copyright 2014 greg heil <gheil.j@gmail.com>
+Jam (jam.xml)    MIT (MIT.txt)
+  Mildred (silkensedai@online.fr)
+  Copyright (C) 2006 Mildred <silkensedai@online.fr>.
+Java Module (java-module.xml)    MIT (MIT.txt)
+  Jonathan Poelen (jonathan.poelen@gmail.com)
+Java Properties (java-properties.xml)    MIT (MIT.txt)
+  Matthias Böhm (MatthiasBoehm87 _at_ gmail.com)
+Java (java.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Alfredo Luiz Foltran Fialho (alfoltran@ig.com.br)
+Javadoc (javadoc.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Alfredo Luiz Foltran Fialho (alfoltran@ig.com.br)
+JavaScript/PHP (javascript-php.xml)    not stated in the file
+  Anders Lund (anders@alweb.dk), Joseph Wenninger (jowenn@kde.org), Whitehawk Stormchaser (zerokode@gmx.net)
+JavaScript React (JSX)/PHP (javascript-react-php.xml)    MIT (MIT.txt)
+  Nibaldo González (nibgonz@gmail.com)
+  Copyright 2018-2020 Nibaldo González S. (nibgonz@gmail.com)
+JavaScript React (JSX)/Twig (javascript-react-twig.xml)    MIT (MIT.txt)
+  Nibaldo González (nibgonz@gmail.com)
+  Copyright 2018-2020 Nibaldo González S. (nibgonz@gmail.com)
+JavaScript React (JSX) (javascript-react.xml)    MIT (MIT.txt)
+  Nibaldo González (nibgonz@gmail.com)
+  Copyright 2018-2020 Nibaldo González S. (nibgonz@gmail.com)
+JavaScript/Twig (javascript-twig.xml)    not stated in the file
+  Anders Lund (anders@alweb.dk), Joseph Wenninger (jowenn@kde.org), Whitehawk Stormchaser (zerokode@gmx.net)
+JavaScript (javascript.xml)    not stated in the file
+  Anders Lund (anders@alweb.dk), Joseph Wenninger (jowenn@kde.org), Whitehawk Stormchaser (zerokode@gmx.net)
+JCL (jcl.xml)    MIT (MIT.txt)
+Jinja/Alerts (jinja-alert.xml)    MIT (MIT.txt)
+  Dominik Haumann (dhaumann@kde.org)
+Jinja/Bash (jinja-bash.xml)    MIT (MIT.txt)
+  Wilbert Berendsen (wilbert@kde.nl)
+Jinja/CMake (jinja-cmake.xml)    MIT (MIT.txt)
+  Alex Turbov (i.zaufi@gmail.com)
+Jinja/Comments (jinja-comments.xml)    MIT (MIT.txt)
+  Alex Turbov (i.zaufi@gmail.com)
+Jinja/C++ (jinja-cpp.xml)    MIT (MIT.txt)
+  Alex Turbov (i.zaufi@gmail.com)
+Jinja/CSS (jinja-css.xml)    MIT (MIT.txt)
+  Wilbert Berendsen (wilbert@kde.nl)
+Jinja/Dockerfile (jinja-dockerfile.xml)    MIT (MIT.txt)
+  James Turnbull (james@lovedthanlost.net)
+Jinja/Doxygen (jinja-doxygen.xml)    MIT (MIT.txt)
+  Dominik Haumann (dhaumann@kde.org)
+Jinja/GCCExtensions (jinja-gcc.xml)    MIT (MIT.txt)
+  Alex Turbov (i.zaufi@gmail.com)
+Jinja/Groovy (jinja-groovy.xml)    MIT (MIT.txt)
+  Chris Reeves (chris@ev-soft.net)
+Jinja/HTML (jinja-html.xml)    MIT (MIT.txt)
+  Wilbert Berendsen (wilbert@kde.nl)
+Jinja/INI Files (jinja-ini.xml)    MIT (MIT.txt)
+  Jan Janssen (medhefgo@web.de)
+Jinja/ISO C++ (jinja-isocpp.xml)    MIT (MIT.txt)
+  Alex Turbov (i.zaufi@gmail.com)
+Jinja/Java (jinja-java.xml)    MIT (MIT.txt)
+  Alfredo Luiz Foltran Fialho (alfoltran@ig.com.br)
+Jinja/Javadoc (jinja-javadoc.xml)    MIT (MIT.txt)
+  Alfredo Luiz Foltran Fialho (alfoltran@ig.com.br)
+Jinja/JavaScript React (JSX) (jinja-javascript-react.xml)    MIT (MIT.txt)
+  Nibaldo González (nibgonz@gmail.com)
+Jinja/JavaScript (jinja-javascript.xml)    MIT (MIT.txt)
+  Anders Lund (anders@alweb.dk), Joseph Wenninger (jowenn@kde.org), Whitehawk Stormchaser (zerokode@gmx.net)
+Jinja/JSON (jinja-json.xml)    MIT (MIT.txt)
+  Sebastian Pipping (sebastian@pipping.org)
+Jinja/Modelines (jinja-modelines.xml)    MIT (MIT.txt)
+  Alex Turbov (i.zaufi@gmail.com)
+Jinja/Mustache/Handlebars (HTML) (jinja-mustache.xml)    MIT (MIT.txt)
+  Nibaldo González (nibgonz@gmail.com), based on the HTML highlighter by Wilbert Berendsen (wilbert@kde.nl)
+Jinja/Python (jinja-python.xml)    MIT (MIT.txt)
+  Michael Bueker
+Jinja/QMake (jinja-qmake.xml)    MIT (MIT.txt)
+  Milian Wolff (mail@milianw.de), Kevin Funk (kevin.funk@kdab.com)
+Jinja/QML (jinja-qml.xml)    MIT (MIT.txt)
+  Milian Wolff (mail@milianw.de)
+Jinja/reStructuredText (jinja-rest.xml)    MIT (MIT.txt)
+Jinja/Ruby (jinja-ruby.xml)    MIT (MIT.txt)
+  Stefan Lang (langstefan@gmx.at), Sebastian Vuorinen (sebastian.vuorinen@helsinki.fi), Robin Pedersen (robinpeder@gmail.com), Miquel Sabaté (mikisabate@gmail.com), Jonathan Poelen (jonathan.poelen@gmail.com)
+Jinja/Rust (jinja-rust.xml)    MIT (MIT.txt)
+  The Rust Project Developers
+Jinja/SPDX-Comments (jinja-spdx-comments.xml)    MIT (MIT.txt)
+  Alex Turbov (i.zaufi@gmail.com)
+Jinja/SQL (jinja-sql.xml)    MIT (MIT.txt)
+  Yury Lebedev (yurylebedev@mail.ru)
+Jinja/systemd unit (jinja-systemd-unit.xml)    MIT (MIT.txt)
+  Andreas Gratzer
+Jinja/Terraform (jinja-terraform.xml)    MIT (MIT.txt)
+  Thuck (denisdoria@gmail.com)
+Jinja/TOML (jinja-toml.xml)    MIT (MIT.txt)
+  flying-sheep@web.de
+Jinja/TypeScript (jinja-typescript.xml)    MIT (MIT.txt)
+  Nibaldo González (nibgonz@gmail.com)
+Jinja/XML (jinja-xml.xml)    MIT (MIT.txt)
+  Wilbert Berendsen (wilbert@kde.nl)
+Jinja/YAML (jinja-yaml.xml)    MIT (MIT.txt)
+  Dr Orlovsky MA (dr.orlovsky@gmail.com), Nibaldo González (nibgonz@gmail.com)
+Jinja/Zsh (jinja-zsh.xml)    MIT (MIT.txt)
+  Jonathan Poelen (jonathan.poelen@gmail.com)
+Jinja (jinja.xml)    MIT (MIT.txt)
+  zoltan.gera@qt.io
+Jira (jira.xml)    FDL (GFDL-1.3.txt)
+JSON (json.xml)    GPL (GPL-2.0-only.txt)
+  Sebastian Pipping (sebastian@pipping.org)
+JSON5 (json5.xml)    MIT (MIT.txt)
+  Jonathan Poelen (jonathan.poelen@gmail.com)
+JSONC (jsonc.xml)    GPL (GPL-2.0-only.txt)
+  Sebastian Pipping (sebastian@pipping.org)
+Jsonnet (jsonnet.xml)    MIT (MIT.txt)
+  Ribhav Kaul
+JSP (jsp.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Rob Martin (rob@gamepimp.com)
+Julia (julia.xml)    MIT (MIT.txt)
+Just (just.xml)    MIT (MIT.txt)
+k (k.xml)    LGPLv2+ (LGPL-2.0-or-later.txt)
+  James Schmitz (james.schmitz@gmail.com)
+Kate Config (kateconfig.xml)    MIT (MIT.txt)
+  Jonathan Poelen (jonathan.poelen@gmail.com)
+KBasic (kbasic.xml)    not stated in the file
+Kconfig (kconfig.xml)    GPLv3 (GPL-3.0-or-later.txt)
+  Martin Walch (walch.martin@web.de)
+kdesrc-buildrc (kdesrc-buildrc.xml)    LGPLv3 (LGPL-3.0.txt)
+  Michael Pyne <mpyne@kde.org>
+KDL (kdl.xml)    MIT (MIT.txt)
+Klipper Config (klipper-config.xml)    MIT (MIT.txt)
+  Jonathan Poelen (jonathan.poelen@gmail.com)
+Klipper G-Code (klipper-gcode.xml)    MIT (MIT.txt)
+  Jonathan Poelen (jonathan.poelen@gmail.com)
+Kotlin (kotlin.xml)    LGPLv2+ (LGPL-2.0-or-later.txt)
+  Sergey Mashkov (sergey.mashkov@jetbrains.com)
+LaTeX Log File (latex-logfile.xml)    MIT (MIT.txt)
+  Thomas Braun (thomas.braun@virtuell-zuhause.de)
+LaTeX (latex.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Jeroen Wijnhout (Jeroen.Wijnhout@kdemail.net)+Holger Danielsson (holger.danielsson@versanet.de)+Michel Ludwig (michel.ludwig@kdemail.net)+Thomas Braun (thomas.braun@virtuell-zuhause.de)
+GNU Linker Script (ld.xml)    not stated in the file
+  Lyle Putnam (lcputnam@gmail.com)
+LDIF (ldif.xml)    not stated in the file
+  Andreas Hochsteger (e9625392@student.tuwien.ac.at)
+LESSCSS (less.xml)    LGPL (LGPL-2.0-or-later.txt)
+  from CCS:Wilbert Berendsen (wilbert@kde.nl)
+Lex/Flex (lex.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Jan Villat (jan.villat@net2000.ch)
+  Copyright (C) 2004 - Jan Villat <jan.villat@net2000.ch>
+LilyPond (lilypond.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Wilbert Berendsen (info@wilbertberendsen.nl)
+Literate Curry (literate-curry.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Björn Peemöller (bjp@informatik.uni-kiel.de)
+Literate Haskell (literate-haskell.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Nicolas Wu (zenzike@gmail.com)
+LLVM (llvm.xml)    LLVM Release License (NCSA.txt)
+  LLVM Team
+Logcat (logcat.xml)    MIT (MIT.txt)
+  Nibaldo González (nibgonz@gmail.com)
+  Copyright 2018-2020 Nibaldo González S. <nibgonz@gmail.com>
+Log File (advanced) Selector (logfile-advanced-selector.xml)    MIT (MIT.txt)
+  Jonathan Poelen (jonathan.poelen@gmail.com)
+Log File (advanced) (logfile-advanced.xml)    MIT (MIT.txt)
+  Jonathan Poelen (jonathan.poelen@gmail.com)
+Log File (simplified) Selector (logfile-selector.xml)    MIT (MIT.txt)
+  Jonathan Poelen (jonathan.poelen@gmail.com)
+Log File (simplified) (logfile.xml)    MIT (MIT.txt)
+  Jonathan Poelen (jonathan.poelen@gmail.com)
+Logtalk (logtalk.xml)    Apache License 2.0 (Apache-2.0.txt)
+  Paulo Moura (pmoura@logtalk.org)
+LPC (lpc.xml)    Artistic (Artistic-1.0.txt)
+  Andreas Klauer (Andreas.Klauer@metamorpher.de)
+LRC Lyrics (lrc.xml)    MIT (MIT.txt)
+  Gary Wang
+LSL (lsl.xml)    LGPLv3 (LGPL-3.0.txt)
+  Rafał Rzepecki
+Lua (lua.xml)    not stated in the file
+M3U (m3u.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Jan Janssen (medhefgo@web.de)
+GNU M4 (m4.xml)    New BSD License (BSD-3-Clause.txt)
+  Jaak Ristioja
+  Copyright (c) 2011, Cybernetica AS ( http://www.cyber.ee/ )
+MAB-DB (mab.xml)    not stated in the file
+Magma (magma.xml)    not stated in the file
+Makefile (makefile.xml)    not stated in the file
+  Per Wigren (wigren@home.se)
+Mako (mako.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Massimiliano Torromeo (massimiliano.torromeo@gmail.com)
+Troff Mandoc (mandoc.xml)    GPL (GPL-2.0-only.txt)
+  Matthew Woehlke (mw_triad@users.sourceforge.net)
+MapCSS (mapcss.xml)    MIT (MIT.txt)
+  Volker Krause (vkrause@kde.org)
+Markdown (markdown.xml)    GPL,BSD (BSD-3-Clause.txt)
+  Darrin Yeager, Claes Holmerson
+  Copyright 2008 Darrin Yeager. http://www.dyeager.org/
+  Some titles: (Title|Author|Date|Copyright|Revision|CSS|LaTeX\ XSLT|Categories|Tags|BaseName|Excerpt)
+Mason (mason.xml)    not stated in the file
+Mathematica (mathematica.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Sven Brauch (svenbrauch@gmail.com)
+Matlab (matlab.xml)    not stated in the file
+Maxima (maxima.xml)    LGPLv2.1+ (LGPL-2.1-or-later.txt)
+  Alexey Beshenov <al@beshenov.ru>
+  Copyright © 2008 Alexey V. Beshenov <al@beshenov.ru>.
+MediaWiki (mediawiki.xml)    FDL (GFDL-1.3.txt)
+MEL (mel.xml)    GPLv2+ (GPL-2.0-only.txt)
+  Karl Erlandsen (karlerlandsen@yahoo.com)
+mergetag text (mergetagtext.xml)    LGPLv2+ (LGPL-2.0-or-later.txt)
+  Diggory Hardy (diggory.hardy@gmail.com)
+  Copyright 2008 Diggory Hardy
+Mermaid (mermaid.xml)    MIT (MIT.txt)
+  Jonathan Poelen (jonathan.poelen@gmail.com)
+Meson (meson.xml)    LGPL (LGPL-2.0-or-later.txt)
+Metapost/Metafont (metafont.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Yedvilun (yedvilun@gmail.com)
+Metamath (metamath.xml)    MIT (MIT.txt)
+  Aaron Puchert
+MIB (mib.xml)    MIT (MIT.txt)
+  Jaap Keuter (jaap.keuter@xs4all.nl)
+MIPS Assembler (mips.xml)    MIT (MIT.txt)
+  Dominik Haumann (dhaumann@kde.org)
+Modelica (modelica.xml)    LGPLv2+ (LGPL-2.0-or-later.txt)
+  Federico Zenith
+Modelines (modelines.xml)    MIT (MIT.txt)
+  Alex Turbov (i.zaufi@gmail.com)
+  Copyright (c) 2012-2014 by Alex Turbov (i.zaufi@gmail.com)
+Modula-2 (ISO only) (modula-2-iso-only.xml)    MIT (MIT.txt)
+  B. Kowarsch (trijezdci@github)
+  Copyright (C) 2018 Modula-2 Software Foundation
+Modula-2 (PIM only) (modula-2-pim-only.xml)    MIT (MIT.txt)
+  B. Kowarsch (trijezdci@github)
+  Copyright (C) 2018 Modula-2 Software Foundation
+Modula-2 (R10 only) (modula-2-r10-only.xml)    MIT (MIT.txt)
+  B. Kowarsch (trijezdci@github)
+  Copyright (C) 2018 Modula-2 Software Foundation
+Modula-2 (modula-2.xml)    MIT (MIT.txt)
+  B. Kowarsch (trijezdci@github)
+  Copyright (C) 2018 Modula-2 Software Foundation
+Modula-3 (modula-3.xml)    LGPL (LGPL-2.0-or-later.txt)
+MonoBasic (monobasic.xml)    GPL (GPL-2.0-only.txt)
+  Davide Bettio (davide.bettio@kdemail.net)
+Music Publisher (mup.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Wilbert Berendsen (wilbert@kde.nl)
+Mustache/Handlebars (HTML)/PHP (mustache-php.xml)    MIT (MIT.txt)
+  Nibaldo González (nibgonz@gmail.com), based on the HTML highlighter by Wilbert Berendsen (wilbert@kde.nl)
+Mustache/Handlebars (HTML) (mustache.xml)    MIT (MIT.txt)
+  Nibaldo González (nibgonz@gmail.com), based on the HTML highlighter by Wilbert Berendsen (wilbert@kde.nl)
+Nagios (nagios.xml)    GPL (GPL-2.0-only.txt)
+  Gastón Martini
+Intel x86 (NASM) (nasm.xml)    GPLv2+ (GPL-2.0-only.txt)
+  Nicola Gigante (nicola.gigante@gmail.com)
+Nemerle (nemerle.xml)    not stated in the file
+  caminoix + Kamil Skalski (Nazgul)
+nesC (nesc.xml)    GPLv2 (GPL-2.0-only.txt)
+  Shakthi Kannan
+NFTables (nftables.xml)    MIT (MIT.txt)
+  Jonathan Poelen (jonathan.poelen@gmail.com)
+nginx Configuration (nginx.xml)    MIT (MIT.txt)
+  Jyrki Gadinger (nilsding@nilsding.org)
+Nim (nim.xml)    WTFPL (WTFPL.txt)
+  github.com/juancarlospaco
+Ninja (ninja.xml)    MIT (MIT.txt)
+  Jonathan Poelen (jonathan.poelen@gmail.com)
+Nix (nix.xml)    MIT (MIT.txt)
+  Katalin Rebhan <me@dblsaiko.net>
+  Copyright 2024-2025 Katalin Rebhan <me@dblsaiko.net>
+noweb (noweb.xml)    not stated in the file
+  Scott Collins (scc@scottcollins.net)
+NSIS (nsis.xml)    LGPLv2+ (LGPL-2.0-or-later.txt)
+  Kevin Funk (kfunk@kde.org)
+Objective-C (objectivec.xml)    not stated in the file
+Objective-C++ (objectivecpp.xml)    not stated in the file
+  Gennady Telegin (gepo@lvk.cs.msu.su
+Objective Caml (ocaml.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Glyn Webster (glynwebster@orcon.net.nz) and Vincent Hugot (vincent.hugot@gmail.com)
+Objective Caml Ocamllex (ocamllex.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Glyn Webster (glynwebster@orcon.net.nz) and Vincent Hugot (vincent.hugot@gmail.com)
+Objective Caml Ocamlyacc (ocamlyacc.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Glyn Webster (glynwebster@orcon.net.nz) and Vincent Hugot (vincent.hugot@gmail.com)
+Octave (octave.xml)    GPL (GPL-2.0-only.txt)
+  Luis Silvestre and Federico Zenith
+Odin (odin.xml)    MIT (MIT.txt)
+  Akseli Lahtinen (akselmo@akselmo.dev)
+OORS (oors.xml)    MIT (MIT.txt)
+  Gernot Gebhard (gebhard@absint.com)
+OPAL (opal.xml)    not stated in the file
+  Sebastian Pipping (webmaster@hartwork.org)
+OpenCL (opencl.xml)    not stated in the file
+OpenSCAD (openscad.xml)    MIT (MIT.txt)
+  Julian Stirling (julian@julianstirling.co.uk)
+opsi-script (opsiscript.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Stefan Staeglich (sstaeglich@kdemail.net)
+  Copyright 2024 Stefan Staeglich <sstaeglich@kdemail.net>
+Org Mode (orgmode.xml)    MIT (MIT.txt)
+  Gary Wang
+Overpass QL (overpassql.xml)    MIT (MIT.txt)
+  Volker Krause (vkrause@kde.org)
+Pango (pango.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Jonathan Schmidt-Domniné <devel@the-user.org>
+Pascal (pascal.xml)    not stated in the file
+  Unnamed people and Liu Sizhuang(oldherl@gmail.com)
+Perl (perl.xml)    LGPLv2 (LGPL-2.0-or-later.txt)
+  Anders Lund (anders@alweb.dk)
+  Copyright (C) 2001, 2002, 2003, 2004 Anders Lund <anders@alweb.dk>
+PGN (pgn.xml)    GPL (GPL-2.0-only.txt)
+  Ruben Carlo Benante (dr.beco@gmail.com)
+PHP/PHP (php.xml)    not stated in the file
+PicAsm (picsrc.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Alain GIBAUD (alain.gibaud@univ-valenciennes.fr)
+Pig (pig.xml)    GPL (GPL-2.0-only.txt)
+  Johannes Schwenk, johannes.schwenk@adition.com
+  Pig syntax highlighting v3.0, Copyright © 2012 Johannes Schwenk, johannes.schwenk@adition.com
+Pike (pike.xml)    not stated in the file
+  Paul Pogonyshev
+PIO Assembler (pioasm.xml)    MIT (MIT.txt)
+  Dale Cook (cook.dale.e@gmail.com)
+  Copyright 2026 Dale Cook <cook.dale.e@gmail.com>
+PL/I (pli.xml)    not stated in the file
+  Nikolay Kultashev, nkultashev@yandex.ru
+PLY (ply.xml)    LGPLv2+ (LGPL-2.0-or-later.txt)
+  Volker Krause (vkrause@kde.org)
+Pony (pony.xml)    MIT (MIT.txt)
+  Jonathan Poelen (jonathan.poelen@gmail.com)
+PostScript (postscript.xml)    not stated in the file
+POV-Ray (povray.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Christoph Hormann (chris_hormann@gmx.de)
+PowerShell (powershell.xml)    MIT (MIT.txt)
+  Motoki Kashihara (motoki8791@gmail.com); Michael Lombardi (Michael.T.Lombardi@outlook.com)
+PostScript Printer Description (ppd.xml)    Public Domain
+  Lukas Sommer
+Praat (praat.xml)    LGPLv2 (LGPL-2.0-or-later.txt)
+  Jose Joaquín Atria (jjatria@gmail.com)
+  Copyright (C) 2016 José Joaquín Atria <jjatria@gmail.com>
+progress (progress.xml)    GPL (GPL-2.0-only.txt)
+  Rares Stanciulescu (rstanciu@operamail.com)
+Prolog (prolog.xml)    LGPLv2+ (LGPL-2.0-or-later.txt)
+  Torsten Eichstädt (torsten.eichstaedt@web.de)
+  [Purpose & Copyright]
+  copyright   : (C) 2012 by Torsten Eichstädt
+  Copyright (c) 2001 Joseph Wenninger <jowenn@kde.org>
+  modified (c) 2002 Anders Lund <anders@alweb.dk>
+  modified (c) 2003 Simon Huerlimann <simon.huerlimann@access.unizh.ch>
+  modified (c) 2005 Dominik Haumann <dhdev@gmx.de>
+  modified (c) 2008 Wilbert Berendsen <info@wilbertberendsen.nl>
+Protobuf (protobuf.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Slawomir Mikula (slawek.mikula@gmail.com)
+Pug (pug.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Guo Yunhe (guoyunhebrave@gmail.com)
+Puppet (puppet.xml)    LGPLv2+ (LGPL-2.0-or-later.txt)
+  Michal Humpula (michal.humpula@seznam.cz)
+  Copyright (C) 2014  by Michal Humpula (michal.humpula@seznam.cz)
+Pure (pure.xml)    LGPLv2+ (LGPL-2.0-or-later.txt)
+PureBasic (purebasic.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Alexander Clay (Tuireann@EpicBasic.org);Sven Langenkamp (ace@kylixforum.de)
+PureScript (purescript.xml)    BSD3 (BSD-3-Clause.txt)
+  Gleb Popov (6yearold@gmail.com)
+Python (python.xml)    not stated in the file
+  Michael Bueker
+q (q.xml)    LGPLv2+ (LGPL-2.0-or-later.txt)
+  James Schmitz (james.schmitz@gmail.com)
+QDoc Configuration (qdocconf.xml)    MIT (MIT.txt)
+  Volker Krause (vkrause@kde.org)
+QFace (qface.xml)    MIT (MIT.txt)
+  Dominik Holland (dominik.holland@qt.io), Zoltan Gera (zoltan.gera@qt.io)
+QMake (qmake.xml)    MIT (MIT.txt)
+  Milian Wolff (mail@milianw.de), Kevin Funk (kevin.funk@kdab.com)
+QML (qml.xml)    MIT (MIT.txt)
+  Milian Wolff (mail@milianw.de)
+Quarto (quarto.xml)    GPL (GPL-2.0-only.txt)
+  Thomas Friedrichsmeier (thomas.friedrichsmeier@kdemail.net)
+  (c) 2025 Thomas Friedrichsmeier (thomas.friedrichsmeier@kdemail.net)
+  (c) 2014 Dirk Sarpe (dsarpe@posteo.de)
+R Script (r.xml)    GPLv2 (GPL-2.0-only.txt)
+  version 2.0: (c) 2006 Thomas Friedrichsmeier, Arne Henningsen, and the RKWard Team
+Racket (racket.xml)    MIT (MIT.txt)
+  slbtty(shenlebantongying@gmail.com)
+Raku (raku.xml)    MIT (MIT.txt)
+  Jonathan Poelen (jonathan.poelen@gmail.com)
+RapidQ (rapidq.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Tiberiu Dragulinescu
+R documentation (rdoc.xml)    MIT (MIT.txt)
+  Aaron Puchert
+RELAX NG (relaxng.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Thomas Schraitle (tom_schr AT web DOT de)
+RelaxNG-Compact (relaxngcompact.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Rintze Zelle
+RenPy (renpy.xml)    MIT (MIT.txt)
+  Jonathan Poelen (jonathan.poelen@gmail.com)
+Replicode (replicode.xml)    GPLv2+ (GPL-2.0-only.txt)
+  Martin Sandsmark
+  copyright   : (C) 2014 by Martin Sandsmark
+reStructuredText (rest.xml)    not stated in the file
+  Copyright 2010 Matt Williams (matt@milliams.com)
+  Copyright 2014 Matthew Woehlke (mw_triad@users.sourceforge.net)
+RETRO (retro.xml)    MIT (MIT.txt)
+  Copyright 2021 Carson Black (uhhadd@gmail.com)
+REXX (rexx.xml)    not stated in the file
+Ruby/Rails/RHTML (rhtml.xml)    LGPLv2+ (LGPL-2.0-or-later.txt)
+  Richard Dale rdale@foton.es
+  Copyright (C) 2004  by Sebastian Vuorinen (sebastian dot vuorinen at helsinki dot fi)
+  Copyright (C) 2004  by Stefan Lang (langstefan@gmx.at)
+  Copyright (C) 2006  by Wilbert Berendsen (wilbert@kde.nl
+  Copyright (C) 2005  by Chris Martin (linux@chriscodes.com
+  Copyright (C) 2006  by Richard Dale (rdale@foton.es)
+RenderMan RIB (rib.xml)    LGPL (LGPL-2.0-or-later.txt)
+  David Williams <david@david-williams.info>
+R Markdown (rmarkdown.xml)    GPL (GPL-2.0-only.txt)
+  Dirk Sarpe (dsarpe@posteo.de)
+  (c) 2014 Dirk Sarpe (dsarpe@posteo.de)
+Robot (robot.xml)    MIT (MIT.txt)
+  Akseli Lahtinen (akselmo@akselmo.dev)
+Roff (roff.xml)    GPL (GPL-2.0-only.txt)
+  Matthew Woehlke (mw_triad@users.sourceforge.net)
+RPM Spec (rpmspec.xml)    Public Domain
+RSI IDL (rsiidl.xml)    not stated in the file
+  Markus Fraenz (fraenz@linmpi.mpg.de)
+Rich Text Format (rtf.xml)    LGPL 2.1 or 3, or later versions KDE e.V. approved (LGPL-2.1-or-later.txt)
+  Lukas Sommer
+Ruby (ruby.xml)    LGPLv2+ (LGPL-2.0-or-later.txt)
+  Stefan Lang (langstefan@gmx.at), Sebastian Vuorinen (sebastian.vuorinen@helsinki.fi), Robin Pedersen (robinpeder@gmail.com), Miquel Sabaté (mikisabate@gmail.com), Jonathan Poelen (jonathan.poelen@gmail.com)
+  Copyright (C) 2004  by Sebastian Vuorinen (sebastian dot vuorinen at helsinki dot fi)
+  Copyright (C) 2004  by Stefan Lang (langstefan@gmx.at)
+  Copyright (C) 2008  by Robin Pedersen (robinpeder@gmail.com)
+  Copyright (C) 2011  by Miquel Sabaté (mikisabate@gmail.com)
+  Copyright (C) 2024  by Jonathan Poelen (jonathan.poelen@gmail.com)
+Rust (rust.xml)    MIT (MIT.txt)
+  The Rust Project Developers
+  Copyright (c) 2015 The Rust Project Developers
+SAS (sas.xml)    MIT (MIT.txt)
+  Michael Walshe (michael.j.t.walshe@gmail.com)
+  Copyright 2026 Michael Walshe <michael.j.t.walshe@gmail.com>
+SASS (sass.xml)    MIT (MIT.txt)
+  Jonathan Poelen (jonathan.poelen@gmail.com)
+Sather (sather.xml)    not stated in the file
+Scala (scala.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Stephane Micheloud (stephane.micheloud@epfl.ch)
+Scheme (scheme.xml)    MIT (MIT.txt)
+  Dominik Haumann (dhaumann@kde.org)
+scilab (sci.xml)    not stated in the file
+SCSS (scss.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Wilbert Berendsen (wilbert@kde.nl)
+sed (sed.xml)    GPL (GPL-2.0-only.txt)
+  Bart Sas (bart.sas@gmail.com);Jonathan Poelen (jonathan.poelen@gmail.com)
+SELinux CIL Policy (selinux-cil.xml)    MIT (MIT.txt)
+  Nibaldo González (nibgonz@gmail.com)
+  Copyright 2018-2020 Nibaldo González S. <nibgonz@gmail.com>
+SELinux File Contexts (selinux-fc.xml)    MIT (MIT.txt)
+  Nibaldo González (nibgonz@gmail.com)
+  Copyright 2018-2020 Nibaldo González S. <nibgonz@gmail.com>
+SELinux Policy (selinux.xml)    MIT (MIT.txt)
+  Nibaldo González (nibgonz@gmail.com)
+  Copyright 2018-2020 Nibaldo González S. <nibgonz@gmail.com>
+SGML (sgml.xml)    not stated in the file
+Sieve (sieve.xml)    MIT (MIT.txt)
+  Volker Krause (vkrause@kde.org)
+SiSU (sisu.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Ralph Amissah (ralph.amissah@gmail.com)
+Slint (slint.xml)    MIT (MIT.txt)
+  SixtyFPS GmbH (info@slint.dev)
+  Copyright © SixtyFPS GmbH <info@slint.dev>
+Smali (smali.xml)    MIT (MIT.txt)
+SML (sml.xml)    MIT (MIT.txt)
+  Christoph Cullmann (cullmann@kde.org)
+Snakemake (snakemake.xml)    MIT (MIT.txt)
+  Thomas Bigot
+  Copyright 2025 Thomas Bigot <thomas.bigot@pasteur.fr>
+Snort/Suricata (snort_suricata.xml)    MIT (MIT.txt)
+Solidity (solidity.xml)    MIT (MIT.txt)
+  Robert Kaiser (kairo@kairo.at)
+SPARQL (sparql.xml)    MIT (MIT.txt)
+  Damian Oswald (damian.oswald@protonmail.com)
+SPDX-Comments (spdx-comments.xml)    MIT (MIT.txt)
+  Alex Turbov (i.zaufi@gmail.com)
+Spice (spice.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Steven Robson (s.a.robson@sms.ed.ac.uk) and Anders Lund
+SQL (MySQL) (sql-mysql.xml)    not stated in the file
+  Shane Wright (me@shanewright.co.uk)
+SQL (Oracle) (sql-oracle.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Andrey Karepin (egdfree@opensuse.org)
+SQL (PostgreSQL) (sql-postgresql.xml)    not stated in the file
+  Shane Wright (me@shanewright.co.uk)
+SQL (sql.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Yury Lebedev (yurylebedev@mail.ru)
+IATA SSIM (ssim.xml)    MIT (MIT.txt)
+  Volker Krause (vkrause@kde.org)
+Stan (stan.xml)    MIT (MIT.txt)
+Starlark (starlark.xml)    not stated in the file
+  Jack Hill
+Stata (stata.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Larry Radbill (Larry.Radbill gmail com)
+STEP (step.xml)    MIT (MIT.txt)
+  Volker Krause (vkrause@kde.org)
+STL (stl.xml)    LGPLv2+ (LGPL-2.0-or-later.txt)
+  Volker Krause (vkrause@kde.org)
+SubRip Subtitles (subrip-subtitles.xml)    MIT (MIT.txt)
+  Nibaldo González (nibgonz@gmail.com)
+  Copyright 2019-2020 Nibaldo González S. <nibgonz@gmail.com>
+Swift (swift.xml)    MIT (MIT.txt)
+  I. Elland (igor@elland.me)
+SystemC (systemc.xml)    LGPLv2+ (LGPL-2.0-or-later.txt)
+  Joseph Wenninger (jowenn@kde.org)
+  Copyright (C) Joseph Wenninger, 2008
+systemd unit (systemd-unit.xml)    MIT (MIT.txt)
+  Andreas Gratzer
+SystemVerilog (systemverilog.xml)    GPLv3+ (GPL-3.0-or-later.txt)
+  Sean O'Boyle (seanoboyle@intelligentdv.com)
+TADS 3 (tads3.xml)    not stated in the file
+  Nikos Chantziaras (realnc@gmail.com)
+TaskJuggler (taskjuggler.xml)    GPLv2 (GPL-2.0-only.txt)
+  Chris Schlaeger (chris@linux.com)
+  Copyright (C) 2009 Chris Schlaeger <chris@linux.com>
+Tcl/Tk (tcl.xml)    BSD (BSD-3-Clause.txt)
+  Copyright: BSD copyright & Irsid - Arcelor Innovation R&D
+Tcsh (tcsh.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Matthew Woehlke (mw_triad@users.sourceforge.net)
+  (c) 2006 Matthew Woehlke (mw_triad@users.sourceforge.net)
+TT2 (template-toolkit.xml)    Artistic (Artistic-1.0.txt)
+  Красимир Беров (k.berov@gmail.com)
+  Copyright (C) 2007 Красимир Беров <k.berov@gmail.com>
+Terraform (terraform.xml)    MIT (MIT.txt)
+  Thuck (denisdoria@gmail.com)
+Texinfo (texinfo.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Daniel Franke (franke.daniel@gmail.com)
+Textile (textile.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Alexander Kabakov (kabakov.as@gmail.com)
+  Copyright 2012 alexander Kabakov. http://kabakov.wordpress.com/
+TextProto (textproto.xml)    MIT (MIT.txt)
+  Alexander Potashev (aspotashev@gmail.com)
+TI Basic (tibasic.xml)    not stated in the file
+Tiger (tiger.xml)    MIT (MIT.txt)
+  Pablo Oliveira
+TLA+ (tlaplus.xml)    MIT (MIT.txt)
+  Younes (dev@younes.io)
+  Copyright 2024 Younes IO <dev@younes.io>
+Todo.txt (todo.xml)    MIT (MIT.txt)
+  Jonathan Poelen (jonathan.poelen@gmail.com)
+toit (toit.xml)    MIT (MIT.txt)
+  Florian Loitsch (florian@toit.io)
+TOML (toml.xml)    LGPLv2+ (LGPL-2.0-or-later.txt)
+  flying-sheep@web.de
+TSV (tsv.xml)    MIT (MIT.txt)
+  Jonathan Poelen (jonathan.poelen@gmail.com)
+Twig/Twig (twig.xml)    MIT (MIT.txt)
+  Jonathan Poelen (jonathan.poelen@gmail.com)
+txt2tags (txt2tags.xml)    not stated in the file
+TypeScript/PHP (typescript-php.xml)    MIT (MIT.txt)
+  Nibaldo González (nibgonz@gmail.com)
+  Copyright 2018-2020 Nibaldo González S. (nibgonz@gmail.com)
+TypeScript React (TSX) (typescript-react.xml)    MIT (MIT.txt)
+  Nibaldo González (nibgonz@gmail.com)
+  Copyright 2018-2020 Nibaldo González S. (nibgonz@gmail.com)
+TypeScript/Twig (typescript-twig.xml)    MIT (MIT.txt)
+  Nibaldo González (nibgonz@gmail.com)
+  Copyright 2018-2020 Nibaldo González S. (nibgonz@gmail.com)
+TypeScript (typescript.xml)    MIT (MIT.txt)
+  Nibaldo González (nibgonz@gmail.com)
+  Copyright 2018-2020 Nibaldo González S. (nibgonz@gmail.com)
+Typst (typst.xml)    MIT (MIT.txt)
+  Katalin Rebhan <me@dblsaiko.net>
+  Copyright 2024 Katalin Rebhan <me@dblsaiko.net>
+UnrealScript (uscript.xml)    not stated in the file
+V (v.xml)    MIT (MIT.txt)
+  Lars Pontoppidan (dev.larpon@gmail.com)
+Vala (vala.xml)    LGPLv2+ (LGPL-2.0-or-later.txt)
+  Antoni Boucher (bouanto@hotmail.com)
+  Copyright 2012 Antoni Boucher (bouanto@hotmail.com)
+Valgrind Suppression (valgrind-suppression.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Milian Wolff (mail@milianw.de)
+Varnish Configuration Language (varnish.xml)    WTFPL (WTFPL.txt)
+  Xavier Guerrin (xavier@tuxfamily.org)
+Varnish module spec file (varnishcc.xml)    WTFPL (WTFPL.txt)
+  Xavier Guerrin (xavier@tuxfamily.org)
+Varnish Test Case language (varnishtest.xml)    WTFPL (WTFPL.txt)
+  Xavier Guerrin (xavier@tuxfamily.org)
+vCard, vCalendar, iCalendar (vcard.xml)    Public Domain
+  Lukas Sommer
+Velocity (velocity.xml)    not stated in the file
+  John Christopher (John@animalsinneed.net)
+Vera (vera.xml)    GPLv3+ (GPL-3.0-or-later.txt)
+  Sean O'Boyle (seanoboyle@intelligentdv.com)
+Verilog (verilog.xml)    not stated in the file
+  Yevgen Voronenko (ysv22@drexel.edu), Ryan Dalzell (ryan@tullyroan.com)
+VHDL (vhdl.xml)    not stated in the file
+  Rocky Scaletta (rocky@purdue.edu), Stefan Endrullis (stefan@endrullis.de), Florent Ouchet (outchy@users.sourceforge.net), Chris Higgs (chiggs.99@gmail.com), Jan Michel (jan@mueschelsoft.de), Luigi Calligaris (luigi.calligaris@stfc.ac.uk)
+Viper (viper.xml)    MIT (MIT.txt)
+  nishanthkarthik
+VRML (vrml.xml)    LGPLv2+ (LGPL-2.0-or-later.txt)
+  Volker Krause (vkrause@kde.org)
+Vue (vue.xml)    LGPL (LGPL-2.0-or-later.txt)
+  James Zuccon
+Wavefront OBJ (wavefront-obj.xml)    LGPLv2+ (LGPL-2.0-or-later.txt)
+  Volker Krause (vkrause@kde.org)
+Wayland Trace (wayland-trace.xml)    MIT (MIT.txt)
+  Andreas Cord-Landwehr (cordlandwehr@kde.org)
+Web Video Text Tracks (webvtt.xml)    MIT (MIT.txt)
+  Jonathan Poelen (jonathan.poelen@gmail.com)
+WINE Config (winehq.xml)    not stated in the file
+Wesnoth Markup Language (wml.xml)    GPL (GPL-2.0-only.txt)
+  Zachary Palmer (zep01@bahj.com), modif. by Ignacio Riquelme Morelle (shadowm2006@gmail.com) and Jonathan Schmidt-Dominé (devel@the-user.org)
+xHarbour (xharbour.xml)    GPL (GPL-2.0-only.txt)
+  Giancarlo Niccolai (giancarlo@niccolai.ws)
+XHTML (xhtml.xml)    MIT (MIT.txt)
+  Jonathan Poelen (jonathan.poelen@gmail.com)
+XKeyboardConfig (xkb.xml)    MIT (MIT.txt)
+  Jonathan Poelen (jonathan.poelen@gmail.com)
+XML (xml.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Wilbert Berendsen (wilbert@kde.nl)
+XML (Debug) (xmldebug.xml)    not stated in the file
+Xonotic Script (xonotic-console.xml)    LGPLv2+ (LGPL-2.0-or-later.txt)
+x.org Configuration (xorg.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Jan Janssen (medhefgo@web.de)
+xslt (xslt.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Peter Lammich (views@gmx.de);Wilbert Berendsen (wilbert@kde.nl)
+XUL (xul.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Wilbert Berendsen (wilbert@kde.nl), Anders Lund (anders@alweb.dk), Joseph Wenninger (jowenn@kde.org), Whitehawk Stormchaser (zerokode@gmx.net), Marc Dassonneville (marc.dassonneville@gmail.com)
+yacas (yacas.xml)    not stated in the file
+Yacc/Bison (yacc.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Jan Villat (jan.villat@net2000.ch)
+  Copyright (C) 2004, Jan Villat <jan.villat@net2000.ch>
+YAML (yaml.xml)    LGPL (LGPL-2.0-or-later.txt)
+  Dr Orlovsky MA (dr.orlovsky@gmail.com), Nibaldo González (nibgonz@gmail.com)
+YANG (yang.xml)    LGPLv2.1+ (LGPL-2.1-or-later.txt)
+  Nicolás Alvarez (based on yang.vim by Matt Parker)
+YARA (yara.xml)    MIT (MIT.txt)
+Zig (zig.xml)    MIT (MIT.txt)
+  Waqar Ahmed (waqar.17a@gmail.com)
+Zonnon (zonnon.xml)    not stated in the file
+Zsh (zsh.xml)    MIT (MIT.txt)
+  Jonathan Poelen (jonathan.poelen@gmail.com)
+
+----------------------------------------------------------------------------------------------------
+The colour themes    MIT (MIT.txt)
+
+Atom One Dark
+  Copyright 2016 GitHub Inc.
+  Copyright 2020 Waqar Ahmed <waqar.17a@gmail.com>
+Atom One Light
+  Copyright 2016 GitHub Inc.
+  Copyright 2020 Waqar Ahmed <waqar.17a@gmail.com>
+ayu Dark
+  Copyright 2016 Ike Ku
+  Copyright 2020 Nibaldo González <nibgonz@gmail.com>
+ayu Light
+  Copyright 2016 Ike Ku
+  Copyright 2020 Nibaldo González <nibgonz@gmail.com>
+ayu Mirage
+  Copyright 2016 Ike Ku
+  Copyright 2020 Nibaldo González <nibgonz@gmail.com>
+Breeze Dark
+  Copyright 2016 Volker Krause <vkrause@kde.org>
+  Copyright 2016 Dominik Haumann <dhaumann@kde.org>
+Breeze Light
+  Copyright 2016 Volker Krause <vkrause@kde.org>
+  Copyright 2016 Dominik Haumann <dhaumann@kde.org>
+Catppuccin Frappé
+  Copyright 2021 Catppuccin Org
+Catppuccin Latte
+  Copyright 2021 Catppuccin Org
+Catppuccin Macchiato
+  Copyright 2021 Catppuccin Org
+Catppuccin Mocha
+  Copyright 2021 Catppuccin Org
+Dracula
+  Copyright 2016 Dracula Theme
+  Copyright 2020 Christoph Cullmann <cullmann@kde.org>
+Falcon
+  Copyright 2021 Alberto Salvia Novella <https://es20490446e.wordpress.com>
+GitHub Dark
+  Copyright 2020 GitHub Inc.
+  Copyright 2020 Waqar Ahmed <waqar.17a@gmail.com>
+GitHub Light
+  Copyright 2020 GitHub Inc.
+  Copyright 2020 Waqar Ahmed <waqar.17a@gmail.com>
+gruvbox Dark
+  Copyright 2017 Pavel Pertsev <morhetz@gmail.com>
+  Copyright 2020 Frederik Banning <laubblaeser@live.com>
+gruvbox Light
+  Copyright 2017 Pavel Pertsev <morhetz@gmail.com>
+  Copyright 2020 Frederik Banning <laubblaeser@live.com>
+Homunculus
+  Copyright 2021 shenlebantongying <shenlebantongying@gmail.com>
+Monokai
+  Copyright 2006 Wimer Hazenberg
+  Copyright 2020 Waqar Ahmed <waqar.17a@gmail.com>
+Nord
+  Copyright 2016 Arctic Ice Studio <development@arcticicestudio.com>
+  Copyright 2016 Sven Greb <development@svengreb.de>
+  Copyright 2020 Nibaldo González <nibgonz@gmail.com>
+Oblivion
+  Copyright 2007 Paolo Borelli <pborelli@gnome.org>, GtkSourceView team
+  Copyright 2020 Alexander Schlarb <alexander@ninetailed.ninja>
+Printing
+  Copyright 2016 Volker Krause <vkrause@kde.org>
+  Copyright 2016 Dominik Haumann <dhaumann@kde.org>
+Radical
+  Copyright 2018 Dan Hedgecock
+  Copyright 2020 Nibaldo González <nibgonz@gmail.com>
+Solarized Dark
+  Copyright 2011 Ethan Schoonover
+  Copyright 2012 Dominik Haumann <dhaumann@kde.org>
+  Copyright 2018 Andrew Crouthamel <andrew.crouthamel@kdemail.net>
+Solarized Light
+  Copyright 2011 Ethan Schoonover
+  Copyright 2012 Dominik Haumann <dhaumann@kde.org>
+  Copyright 2018 Andrew Crouthamel <andrew.crouthamel@kdemail.net>
+Tokyo Night Light
+  Copyright 2023 Jonathan Poelen <jonathan.poelen@gmail.com>
+Tokyo Night Storm
+  Copyright 2023 Jonathan Poelen <jonathan.poelen@gmail.com>
+Tokyo Night
+  Copyright 2023 Jonathan Poelen <jonathan.poelen@gmail.com>
+Vim Dark
+  Copyright 2012 Dominik Haumann <dhaumann@kde.org>
+  Copyright 2020 Nibaldo González <nibgonz@gmail.com>
+VSCodium Dark
+  Copyright 2015 - present Microsoft Corporation
+  Copyright 2023 Henri Kaustinen <heka1@protonmail.com>
