@@ -2,6 +2,8 @@
 
 #include "motionfx.h"
 
+#include <QFileInfo>
+#include <QCoreApplication>
 #include <QAbstractButton>
 #include <QAction>
 #include <QApplication>
@@ -1330,6 +1332,15 @@ void SettingsDialog::about() {
     l->setOpenExternalLinks(true);
     l->setContentsMargins(0, 12, 0, 12);
     c->addWidget(l);
+    // what others made, and under which terms
+    auto* lic = new QPushButton(tx("Show"));
+    const QString notice = QCoreApplication::applicationDirPath() + "/THIRD-PARTY.txt";
+    lic->setEnabled(QFileInfo::exists(notice));
+    connect(lic, &QPushButton::clicked, this, [this, notice] {
+        w_->openFiles({notice});
+        accept();
+    });
+    row(c, "Licences", "Of Qt and everything else that comes with Freepad. Their full texts are in the folder “licenses” next to the program.", lic);
     auto* u = card(p, "Updates");
     Updates* up = AppCore::get()->updates();
     auto* addr = new QLineEdit(up->address());

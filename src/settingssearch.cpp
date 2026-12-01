@@ -175,6 +175,7 @@ QString synonyms(const QString& title) {
         {"Handwritten math", "handwriting, ink, pen, recognise, recognition"},
         {"Read math on the screen", "screenshot, capture, OCR, global hotkey, shortcut"},
         {"Better reading of formulas", "OCR, LaTeX, model, AI, download"},
+        {"Licences", "license, licence, Qt, LGPL, open source, third party, credits"},
         {"Angles without a sign", "trigonometry, sine, sin, cos"},
         {"Decimal places", "precision, rounding, round"},
         {"Keep earlier versions", "history, backup, recover"},

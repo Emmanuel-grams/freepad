@@ -195,6 +195,12 @@ is installed without asking.
 
 `Ctrl+F1` lists all keyboard shortcuts.
 
+## Licences
+
+Freepad comes with Qt (LGPL v3) and KDE's syntax highlighting (MIT), as DLLs that can be replaced. [THIRD-PARTY.txt](THIRD-PARTY.txt)
+names everything it contains, [licenses](licenses) has the texts; both are installed with the program, and *Settings › About*
+opens them.
+
 ## Building
 
 ```powershell

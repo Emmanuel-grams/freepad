@@ -1,15 +1,18 @@
 Freepad uses these, unchanged, as separate DLLs next to the program; they can be replaced by other builds of the
-same version.
+same version. The folder "licenses" has the full texts of their licences.
 
-Qt 6 (Core, Gui, Widgets, Network, PrintSupport)
-  Copyright (C) The Qt Company Ltd and other contributors. GNU Lesser General Public License v3.
-  https://www.qt.io   Source: https://download.qt.io/official_releases/qt/
-  Licence text: https://www.gnu.org/licenses/lgpl-3.0.html
+Qt 6.10.3 (Core, Gui, Widgets, Network, PrintSupport and their plugins)
+  Copyright (C) The Qt Company Ltd and other contributors. GNU Lesser General Public License v3 (licenses/LGPL-3.0.txt,
+  which refers to licenses/GPL-3.0.txt). You may change the library and use your own version of it with Freepad: replace
+  its DLLs. Reverse engineering for debugging such changes is allowed.
+  https://www.qt.io   Source: https://download.qt.io/official_releases/qt/6.10/6.10.3/submodules/
+  What Qt's libraries contain of others, with their notices: licenses/Qt-contains.txt
 
-KSyntaxHighlighting (KDE Frameworks 6)
+KSyntaxHighlighting 6.32.0 (KDE Frameworks 6)
   Copyright (C) Volker Krause, Dominik Haumann, Jonathan Poelen, Christoph Cullmann and others. MIT licence.
-  https://invent.kde.org/frameworks/syntax-highlighting
-  The language definitions in it carry their own licences (MIT, BSD, LGPL, GPL and others), named in each of them.
+  https://invent.kde.org/frameworks/syntax-highlighting   Source: https://download.kde.org/stable/frameworks/6.32/
+  The language definitions in it carry their own licences (MIT, BSD, LGPL, GPL and others), named in each of them;
+  licenses/KSyntaxHighlighting has the texts.
 
   Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
   documentation files (the "Software"), to deal in the Software without restriction, including without limitation the
@@ -22,8 +25,9 @@ KSyntaxHighlighting (KDE Frameworks 6)
   ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 GCC runtime libraries (libgcc, libstdc++) and winpthreads, from MinGW-w64
-  GNU General Public License v3 with the GCC Runtime Library Exception; winpthreads: MIT licence.
-  https://www.mingw-w64.org
+  GNU General Public License v3 with the GCC Runtime Library Exception (licenses/GPL-3.0.txt and
+  licenses/GCC-runtime-exception.txt); licenses/winpthreads.txt, licenses/MinGW-w64-runtime.txt.
+  https://www.mingw-w64.org   Source: https://gcc.gnu.org/releases.html (13.1.0)
 
 The small formula reader (reader.bin, inside the program) was made by Freepad itself. It contains information from:
   HWRT database of handwritten symbols, Martin Thoma and Daniel Kirsch, made available under the Open Database License

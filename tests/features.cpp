@@ -1076,6 +1076,58 @@ private slots:
         }
     }
 
+    // what others made comes with its licence
+    void licences() {
+        const QString dir = QStringLiteral(FREEPAD_SOURCE_DIR);
+        auto read = [](const QString& f) {
+            QFile x(f);
+            return x.open(QIODevice::ReadOnly) ? QString::fromUtf8(x.readAll()) : QString();
+        };
+        const QString notice = read(dir + "/THIRD-PARTY.txt");
+        static const QRegularExpression named("licenses/([\\w.\\-/]+\\.txt)");
+        int n = 0;
+        auto it = named.globalMatch(notice);
+        while (it.hasNext()) {
+            const QString f = it.next().captured(1);
+            QVERIFY2(QFileInfo(dir + "/licenses/" + f).size() > 500, qPrintable(f));
+            ++n;
+        }
+        QVERIFY(n >= 5);
+        QVERIFY(read(dir + "/licenses/LGPL-3.0.txt").contains("GNU LESSER GENERAL PUBLIC LICENSE"));
+        QVERIFY(read(dir + "/licenses/GPL-3.0.txt").contains("GNU GENERAL PUBLIC LICENSE"));
+        // the Qt that is used is the one whose contents are listed
+        QVERIFY2(read(dir + "/licenses/Qt-contains.txt").startsWith(QString("Software of others inside Qt %1's").arg(qVersion())), qVersion());
+        QVERIFY(notice.contains(QString("Qt %1 ").arg(qVersion())));
+        QVERIFY(read(dir + "/build.ps1").contains("Copy-Item -Recurse licenses"));
+        const QString beside = QCoreApplication::applicationDirPath() + "/THIRD-PARTY.txt";
+        const bool there = QFileInfo::exists(beside);
+        auto w = window();
+        SettingsDialog d(w.get(), "About");
+        auto button = [](SettingsDialog& s) {
+            QPushButton* show = nullptr;
+            for (auto* x : s.findChildren<QPushButton*>())
+                if (x->text() == "Show") show = x;
+            return show;
+        };
+        QVERIFY(button(d));
+        QCOMPARE(button(d)->isEnabled(), there);
+        // About opens the list
+        if (!there) QVERIFY(QFile::copy(dir + "/THIRD-PARTY.txt", beside));
+        auto tidy = qScopeGuard([&] {
+            if (!there) QFile::remove(beside);
+        });
+        SettingsDialog e(w.get(), "About");
+        e.show();
+        if (qEnvironmentVariableIsSet("FREEPAD_SHOTS")) {
+            QTest::qWait(600);
+            e.grab().save(qEnvironmentVariable("FREEPAD_SHOTS") + "/licences.png");
+        }
+        QVERIFY(button(e)->isEnabled());
+        button(e)->click();
+        QTRY_VERIFY(!e.isVisible());
+        QCOMPARE(w->currentPage()->title(), QString("THIRD-PARTY.txt"));
+    }
+
     void fingers() {
         auto w = window();
         // touches only arrive on a screen, and with QT_SCALE_FACTOR a new window may be beside it

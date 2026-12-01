@@ -593,6 +593,7 @@ Less than a minute to read	Weniger als eine Minute Lesezeit
 Let clicks through	Klicks durchlassen
 Let clicks through, on and off	Klicks durchlassen, an und aus
 Levels	Tonwerte
+Licences	Lizenzen
 Light	Hell
 Lightness	Helligkeit
 Limit	Grenzwert
@@ -767,6 +768,7 @@ OCR, LaTeX, model, AI, download	OCR, LaTeX, Modell, KI, Download
 Objects no longer snap to each other	Objekte rasten nicht mehr aneinander ein
 Objects on the board	Objekte auf der Tafel
 Objects snap to each other	Objekte rasten aneinander ein
+Of Qt and everything else that comes with Freepad. Their full texts are in the folder “licenses” next to the program.	Von Qt und allem anderen, was mit Freepad kommt. Die vollen Texte stehen im Ordner „licenses“ neben dem Programm.
 Off	Aus
 Off: the menus are behind the button at the top left, and appear when you press Alt.	Aus: Die Menüs liegen hinter der Schaltfläche oben links und erscheinen mit Alt.
 On	An
@@ -1470,6 +1472,7 @@ just now	gerade eben
 keyboard navigation, focus	Tastaturbedienung, Fokus
 last commit	letzter Commit
 letter spacing	Buchstabenabstand, Zeichenabstand
+license, licence, Qt, LGPL, open source, third party, credits	Lizenz, Qt, LGPL, Open Source, Drittanbieter, Danksagung
 line spacing, line height	Zeilenabstand, Zeilenhöhe
 location, directory, path	Ort, Ordner, Verzeichnis, Pfad
 lowercase	kleinbuchstaben

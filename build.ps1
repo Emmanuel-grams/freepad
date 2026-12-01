@@ -47,6 +47,7 @@ try {
     Get-ChildItem "$out\tls" -Filter *.dll | Where-Object Name -ne "qschannelbackend.dll" | Remove-Item
     foreach ($d in "Qt6Svg.dll") { if (Test-Path "$out\$d") { Remove-Item -Force "$out\$d" } }
     Copy-Item THIRD-PARTY.txt $out
+    Copy-Item -Recurse licenses $out
     Protect-File "$out\Freepad.exe"
     "{0}: {1:N1} MB" -f $out, ((Get-ChildItem -Recurse $out | Measure-Object Length -Sum).Sum / 1MB)
     if ($Installer) {

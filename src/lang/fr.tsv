@@ -593,6 +593,7 @@ Less than a minute to read	Moins d'une minute de lecture
 Let clicks through	Laisser passer les clics
 Let clicks through, on and off	Laisser passer les clics, activer et désactiver
 Levels	Niveaux
+Licences	Licences
 Light	Clair
 Lightness	Luminosité
 Limit	Limite
@@ -767,6 +768,7 @@ OCR, LaTeX, model, AI, download	OCR, LaTeX, modèle, IA, téléchargement
 Objects no longer snap to each other	Les objets ne s'aimantent plus entre eux
 Objects on the board	Objets sur le tableau
 Objects snap to each other	Les objets s'aimantent entre eux
+Of Qt and everything else that comes with Freepad. Their full texts are in the folder “licenses” next to the program.	De Qt et de tout ce qui accompagne Freepad. Les textes complets sont dans le dossier « licenses », à côté du programme.
 Off	Désactivé
 Off: the menus are behind the button at the top left, and appear when you press Alt.	Désactivé : les menus sont derrière le bouton en haut à gauche et apparaissent avec Alt.
 On	Activé
@@ -1470,6 +1472,7 @@ just now	à l'instant
 keyboard navigation, focus	navigation au clavier, focus
 last commit	dernier commit
 letter spacing	espacement des lettres
+license, licence, Qt, LGPL, open source, third party, credits	licence, Qt, LGPL, code source ouvert, tiers, crédits
 line spacing, line height	interligne, espacement des lignes
 location, directory, path	emplacement, dossier, répertoire, chemin
 lowercase	minuscules
