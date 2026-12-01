@@ -123,8 +123,12 @@ QRect CornerDock::targetRect(Corner c, const winapi::Monitor& m) const {
 
 void CornerDock::dock(Corner c, const winapi::Monitor& mon) {
     if (c == Corner::None) return undock();
-    if (win_->isMaximized() || win_->isFullScreen() || win_->isMinimized()) win_->showNormal();
-    if (corner_ == Corner::None) restore_ = now();
+    const bool max = win_->isMaximized();
+    if (max || win_->isFullScreen() || win_->isMinimized()) win_->showNormal();
+    if (corner_ == Corner::None) {
+        restore_ = now();
+        wasMax_ = max;
+    }
     const winapi::Monitor m = mon.valid() ? mon : winapi::monitorOf(win_->winId());
     if (!m.valid()) return;
     corner_ = c;
@@ -152,8 +156,13 @@ void CornerDock::apply(bool glide) {
 void CornerDock::undock() {
     if (corner_ == Corner::None) return;
     corner_ = Corner::None;
-    if (restore_.isValid() && winapi::monitorAt(restore_.center()).full.intersects(restore_))
-        send(restore_, true);
+    const bool max = wasMax_ || win_->isMaximized();
+    if (restore_.isValid() && winapi::monitorAt(restore_.center()).full.intersects(restore_)) {
+        if (win_->isMaximized() || win_->isFullScreen()) win_->showNormal();
+        send(restore_, !max);
+    }
+    if (max) win_->showMaximized();
+    wasMax_ = false;
     emit changed();
 }
 
@@ -172,13 +181,15 @@ void CornerDock::nextMonitor() {
         if (all[k].name == cur.name) i = k;
     const winapi::Monitor next = all[(i + 1) % all.size()];
     if (corner_ != Corner::None) return dock(corner_, next);
-    if (win_->isMaximized() || win_->isFullScreen()) win_->showNormal();
+    const Qt::WindowStates was = win_->windowState() & (Qt::WindowMaximized | Qt::WindowFullScreen);
+    if (was) win_->showNormal();
     QRect r = winapi::visibleRect(win_->winId());
     r.translate(next.work.topLeft() - cur.work.topLeft());
     r.setSize(r.size().boundedTo(next.work.size()));
     if (r.right() > next.work.right()) r.moveRight(next.work.right());
     if (r.bottom() > next.work.bottom()) r.moveBottom(next.work.bottom());
     winapi::place(win_->winId(), r);
+    if (was) win_->setWindowState(win_->windowState() | was);
 }
 
 void CornerDock::setSizeKey(const QString& key) {
@@ -300,6 +311,20 @@ void CornerDock::handleNative(void* message) {
                 apply(true);  // just a nudge
             } else {
                 corner_ = Corner::None;
+                wasMax_ = false;
+                // pulled out: as big as it was before, where it is now, still under the mouse
+                if (restore_.isValid() && !win_->isMaximized()) {
+                    const QPoint at = winapi::cursorPos();
+                    const winapi::Monitor m = winapi::monitorAt(v.center());
+                    QRect r(v.topLeft(), restore_.size());
+                    if (v.contains(at)) r.moveLeft(at.x() - int(qint64(at.x() - v.left()) * r.width() / qMax(1, v.width())));
+                    if (m.valid()) {
+                        r.setSize(r.size().boundedTo(m.work.size()));
+                        r.moveLeft(qBound(m.work.left(), r.left(), m.work.right() - r.width() + 1));
+                        r.moveTop(qBound(m.work.top(), r.top(), m.work.bottom() - r.height() + 1));
+                    }
+                    send(r, true);
+                }
                 emit changed();
             }
         }
@@ -324,6 +349,7 @@ void CornerDock::load(QSettings& qs) {
     corner_ = Corner(qBound(0, qs.value("dock/corner", 0).toInt(), 4));
     monitorName_ = qs.value("dock/monitor").toString();
     restore_ = qs.value("dock/restore").toRect();
+    wasMax_ = qs.value("dock/restoreMax", false).toBool();
 }
 
 void CornerDock::save(QSettings& qs) const {
@@ -334,4 +360,5 @@ void CornerDock::save(QSettings& qs) const {
     qs.setValue("dock/corner", int(corner_));
     qs.setValue("dock/monitor", monitorName_);
     qs.setValue("dock/restore", restore_);
+    qs.setValue("dock/restoreMax", wasMax_);
 }

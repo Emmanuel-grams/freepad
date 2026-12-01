@@ -251,7 +251,11 @@ MainWindow::MainWindow(const QStringList& files, bool extra) : extra_(extra) {
         update();
     });
 
-    if (restore_ && !extra_) restoreSession();
+    if (!extra_) {
+        if (startWith_ == "tabs") restoreSession(true);
+        else if (files.contains("--restore")) restoreSession(false);
+        else AppCore::get()->loadWaiting(readSession());
+    }
     openFiles(files);
     if (pages_.isEmpty() && !extra_) {
         if (startWith_ == "note") newNote();
@@ -583,6 +587,9 @@ void MainWindow::buildIde() {
     hsplit_->setCollapsible(0, false);
     hsplit_->setCollapsible(1, false);
     hsplit_->setSizes({246, 800});
+    connect(hsplit_, &QSplitter::splitterMoved, this, [this] {
+        if (!sideOverlay_ && side_->isVisible()) sideWidth_ = side_->width();
+    });
     h->addWidget(hsplit_, 1);
     rail_->hide();
     side_->hide();
@@ -1124,6 +1131,10 @@ void MainWindow::buildMenus() {
     aMenu_->setChecked(showMenu_);
     aStatus_->setChecked(showStatus_);
     act(mView_, "Start page", {}, [this] { showStart(); });
+    act(mFile_, "Bring back the tabs from last time", {}, [this] {
+        if (AppCore::get()->waiting().isEmpty()) notify("There are no tabs from last time.");
+        else bringBackAll();
+    });
     act(mView_, "Assistant", {K("Ctrl+Alt+Y")}, [this] {
         const bool open = ide_ ? sideShown_ && sideWhich_ == "ai" : notesSide_ && aiSide_;
         showSide(open ? QString() : "ai");
@@ -1150,8 +1161,7 @@ void MainWindow::buildMenus() {
     });
     act(rm, "Accessibility settings…", {}, [this] { openSettings("Accessibility"); });
     act(mView_, "F&ull screen", {K("F11")}, [this] {
-        if (isFullScreen()) showNormal();
-        else showFullScreen();
+        toggleFullScreen();
     });
 
     // ---- Window
@@ -1222,6 +1232,7 @@ QString MainWindow::freshName(const QString& base) const {
         const QString name = n == 1 ? base : QString("%1 %2").arg(base).arg(n);
         bool used = false;
         for (auto* p : pages_) used = used || (p->path().isEmpty() && p->untitledName() == name);
+        for (const auto& v : AppCore::get()->waiting()) used = used || (v.toObject()["path"].toString().isEmpty() && v.toObject()["name"].toString() == name);
         if (!used) return name;
     }
 }
@@ -1271,7 +1282,10 @@ WelcomePage* MainWindow::showStart() {
         if (QFileInfo(p).isDir()) openFolder(p);
         else openFiles({p});
     });
+    connect(s, &WelcomePage::bringBack, this, &MainWindow::bringBack, Qt::QueuedConnection);
+    connect(s, &WelcomePage::bringBackAll, this, &MainWindow::bringBackAll, Qt::QueuedConnection);
     addPage(s);
+    s->setFocus();  // or the first button would get it when the window becomes active
     return s;
 }
 
@@ -1461,7 +1475,7 @@ void MainWindow::pageChanged() {
     stackOf(p)->setCurrentWidget(p);
     refreshPanes();
     if (isActiveWindow() && !p->isAncestorOf(QApplication::focusWidget())) p->setFocus();
-    if (auto* s = qobject_cast<WelcomePage*>(p)) s->setRecent(qs_->value("recent").toStringList(), qs_->value("recentFolders").toStringList());
+    fillStart();
     if (auto* x = qobject_cast<TextPage*>(p)) {
         outline_->setSymbols(x->symbols(), true);
         if (!x->path().isEmpty()) explorer_->reveal(x->path());
@@ -1554,6 +1568,7 @@ bool MainWindow::savePage(Page* p, bool as) {
     }
     addRecent(path);
     refreshTab(p);
+    p->savedRevision = p->revision - 1;  // the session forgets its changes soon
     git_->refresh();
     if (auto* x = qobject_cast<TextPage*>(p)) updateGutterChanges(x);
     return true;
@@ -1655,6 +1670,8 @@ void MainWindow::openFiles(const QStringList& files) {
                 have = true;
             }
         if (have) continue;
+        // changes to it are waiting: those, and not what it was before
+        if (const QString waits = AppCore::get()->unsavedFor(path); !waits.isEmpty() && bringBack(waits)) continue;
         if (QFileInfo(path).isDir()) {
             openFolder(path);
             continue;
@@ -1756,14 +1773,17 @@ void MainWindow::refreshIde() {
     if (overlay != sideOverlay_) {
         sideOverlay_ = overlay;
         if (overlay) {
+            sideWide_ = sideShown_;
             side_->setParent(centralWidget());
-            sideShown_ = false;
+            sideShown_ = sideNarrow_;
         } else {
+            sideNarrow_ = sideShown_;
+            sideShown_ = sideShown_ || sideWide_;  // as it was before the window got small
             hsplit_->insertWidget(0, side_);
             hsplit_->setStretchFactor(0, 0);
             hsplit_->setStretchFactor(1, 1);
             hsplit_->setCollapsible(0, false);
-            hsplit_->setSizes({246, qMax(200, hsplit_->width() - 246)});
+            hsplit_->setSizes({sideWidth_, qMax(200, hsplit_->width() - sideWidth_)});
         }
     }
     side_->setVisible(ide_ ? sideShown_ : notesSide_);
@@ -1808,6 +1828,7 @@ void MainWindow::placeSideOverlay() {
 void MainWindow::showSide(const QString& which) {
     if (which.isEmpty()) {
         sideShown_ = false;
+        sideNarrow_ = false;
         notesSide_ = false;
     } else if (which == "ai" && !ide_) {
         notesSide_ = aiSide_ = true;
@@ -3112,11 +3133,41 @@ void MainWindow::applyFrame() {
     const UINT dpi = GetDpiForWindow(reinterpret_cast<HWND>(winId()));
     RECT r{};
     AdjustWindowRectExForDpi(&r, WS_OVERLAPPEDWINDOW, FALSE, 0, dpi);
-    const QMargins want = isFullScreen() ? QMargins() : QMargins(0, int(r.top), 0, 0);  // r.top is negative
-    if (nw->customMargins() != want) nw->setCustomMargins(want);
+    const QMargins want = isFullScreen() || toFull_ ? QMargins() : QMargins(0, int(r.top), 0, 0);  // r.top is negative
+    setFrame(want);
     const int beyond = isMaximized() ? qRound((-r.top - GetSystemMetricsForDpi(SM_CYCAPTION, dpi)) / devicePixelRatioF()) : 0;
     topPad_->setFixedHeight(qMax(0, beyond));
     theme::setButtonIcon(max_, isMaximized() ? "restore" : "max");
+}
+
+void MainWindow::setFrame(const QMargins& margins) {
+    auto* nw = windowHandle() ? windowHandle()->nativeInterface<QNativeInterface::Private::QWindowsWindow>() : nullptr;
+    if (!nw) return;
+    if (nw->customMargins() == margins) {
+        framed_ = true;  // it started in full screen
+        return;
+    }
+    // Qt makes the window smaller or bigger by the difference. It is as big as it should be already,
+    // except the first time, when what is inside should get the size
+    keepRect_ = framed_;
+    nw->setCustomMargins(margins);
+    keepRect_ = false;
+    framed_ = true;
+}
+
+void MainWindow::toggleFullScreen() {
+    if (!isFullScreen()) {
+        maxBefore_ = isMaximized();
+        // the frame goes first: with it the window would be higher than the screen, and Qt wouldn't take it for full
+        toFull_ = true;
+        setFrame({});
+        showFullScreen();
+        toFull_ = false;
+    } else if (maxBefore_) {
+        showMaximized();
+    } else {
+        showNormal();
+    }
 }
 
 bool MainWindow::isCaption(const QPoint& local) const {
@@ -3215,6 +3266,9 @@ bool MainWindow::nativeEvent(const QByteArray&, void* message, qintptr* result) 
             return true;
         }
         break;
+    case WM_WINDOWPOSCHANGING:
+        if (keepRect_) reinterpret_cast<WINDOWPOS*>(m->lParam)->flags |= SWP_NOSIZE | SWP_NOMOVE;
+        break;
     case WM_DPICHANGED: QTimer::singleShot(0, this, &MainWindow::applyFrame); break;
     case WM_WINDOWPOSCHANGED:
         // whatever took the window out of the topmost ones (full screen does, at times): back in at once
@@ -3285,7 +3339,7 @@ void MainWindow::dropEvent(QDropEvent* e) {
 }
 
 void MainWindow::bringToFront() {
-    if (isMinimized()) showNormal();
+    if (isMinimized()) setWindowState(windowState() & ~Qt::WindowMinimized);  // maximized again, if it was
     show();
     raise();
     activateWindow();
@@ -3301,6 +3355,7 @@ void MainWindow::closeEvent(QCloseEvent* e) {
         saveSession();
         saveSettings();
         hide();
+        if (startWith_ == "start") showStart();  // the tabs stay next to it
         return e->ignore();
     }
     // unsaved tabs come back next time; if they can't be kept (that is switched off, or other windows stay), ask about each
@@ -3355,13 +3410,115 @@ QJsonObject MainWindow::sessionState(const QString& dir, QSet<QString>* used, bo
     return root;
 }
 
-void MainWindow::restoreSession() {
-    const QString dir = dataDir() + "/session";
+QJsonObject MainWindow::readSession() {
     QByteArray data;
-    if (!textio::readFile(dir + "/session.json", &data, nullptr)) return;
-    const QJsonObject root = QJsonDocument::fromJson(data).object();
+    if (!textio::readFile(dataDir() + "/session/session.json", &data, nullptr)) return {};
+    return QJsonDocument::fromJson(data).object();
+}
+
+void MainWindow::restoreSession(bool everything) {
+    const QString dir = dataDir() + "/session";
+    QJsonObject root = readSession();
+    if (everything) {  // what waited as well
+        QJsonArray tabs = root["tabs"].toArray();
+        for (const auto& v : root["waiting"].toArray()) tabs.append(v);
+        root["tabs"] = tabs;
+    } else {
+        AppCore::get()->loadWaiting({{"waiting", root["waiting"]}});
+    }
     restoreState(root, dir);
     if (!root["more"].toArray().isEmpty()) QTimer::singleShot(0, this, [dir, root] { AppCore::get()->restoreMore(dir, root["more"].toArray()); });
+}
+
+Page* MainWindow::restoreTab(const QJsonObject& o, const QString& dir) {
+    const QString path = o["path"].toString();
+    if (!o.contains("buffer") && (path.isEmpty() || !QFileInfo::exists(path))) return nullptr;  // gone since
+    Page* p = o["kind"].toString() == "board" ? static_cast<Page*>(new BoardPage) : new TextPage;
+    if (!o["uid"].toString().isEmpty()) p->setUid(o["uid"].toString());
+    p->setUntitledName(o["name"].toString().isEmpty() ? freshName(tx("Untitled")) : o["name"].toString());
+    if (o["right"].toBool()) right_.insert(p);
+    addPage(p, false);
+    p->restore(o, dir);
+    p->savedRevision = p->revision;
+    refreshTab(p);
+    return p;
+}
+
+bool MainWindow::bringBack(const QString& uid) {
+    AppCore* core = AppCore::get();
+    QJsonObject o;
+    for (const auto& v : core->waiting())
+        if (v.toObject()["uid"].toString() == uid) o = v.toObject();
+    if (o.isEmpty()) {
+        fillStart();  // another window has it by now
+        return false;
+    }
+    Page* same = nullptr;
+    if (const QString path = o["path"].toString(); !path.isEmpty())
+        for (auto* p : std::as_const(pages_))
+            if (!p->path().isEmpty() && !p->twinOf() && QFileInfo(p->path()) == QFileInfo(path)) same = p;
+    if (same && same->isModified()) {  // two versions of the same file can't both go on
+        tabs_->setCurrentIndex(indexOf(same));
+        notify(tx("%1 is open with other changes. Save or close it first.").arg(same->title()), "warning");
+        return false;
+    }
+    o.remove("right");
+    Page* p = restoreTab(o, dataDir() + "/session");
+    if (!p) return false;
+    core->takeWaiting(uid);
+    if (stackOf(p)->indexOf(p) < 0) stackOf(p)->addWidget(p);
+    tabs_->setCurrentIndex(indexOf(p));
+    if (same) dropPage(same);
+    removeSpareStart();
+    pageChanged();
+    p->setFocus();
+    saveSession();
+    for (auto* w : core->windows()) w->fillStart();
+    return true;
+}
+
+void MainWindow::bringBackAll() {
+    AppCore* core = AppCore::get();
+    const QString folder = core->waitingFolder(), dir = dataDir() + "/session";
+    if (!folder.isEmpty() && folder_.isEmpty() && QFileInfo(folder).isDir()) {
+        const bool side = sideShown_;
+        const QString which = sideWhich_;
+        openFolder(folder);
+        sideShown_ = side;
+        sideWhich_ = which;
+    }
+    Page* current = nullptr;
+    for (const auto& v : core->takeAllWaiting()) {
+        QJsonObject o = v.toObject();
+        const QString path = o["path"].toString();
+        Page* same = nullptr;
+        for (auto* p : std::as_const(pages_))
+            if (!path.isEmpty() && !p->path().isEmpty() && QFileInfo(p->path()) == QFileInfo(path)) same = p;
+        if (same && !o.contains("buffer")) continue;  // it is here already
+        const bool replaces = same && !same->isModified();
+        if (same && !replaces) o["path"] = QString();  // other changes to the same file: as a note of its own
+        Page* p = restoreTab(o, dir);
+        if (p && replaces) dropPage(same);
+        if (p && (o["current"].toBool() || !current)) current = p;
+    }
+    if (right_.size() == pages_.size()) right_.clear();
+    for (auto* p : std::as_const(pages_))
+        if (stackOf(p)->indexOf(p) < 0) stackOf(p)->addWidget(p);
+    for (auto* w : core->windows()) w->fillStart();
+    if (!current) return notify("There are no tabs from last time.");  // gone since, all of them
+    tabs_->setCurrentIndex(indexOf(current));
+    removeSpareStart();
+    if (right_.size() == pages_.size()) right_.clear();
+    pageChanged();
+    current->setFocus();
+    saveSession();
+}
+
+void MainWindow::fillStart() {
+    auto* s = qobject_cast<WelcomePage*>(currentPage());
+    if (!s) return;
+    s->setWaiting(AppCore::get()->unsavedWaiting(), AppCore::get()->waitingNames());
+    s->setRecent(qs_->value("recent").toStringList(), qs_->value("recentFolders").toStringList());
 }
 
 void MainWindow::restoreState(const QJsonObject& root, const QString& dir) {
@@ -3380,20 +3537,8 @@ void MainWindow::restoreState(const QJsonObject& root, const QString& dir) {
         sideWhich_ = which;
     }
     Page* current = nullptr;
-    for (const auto& v : root["tabs"].toArray()) {
-        const QJsonObject o = v.toObject();
-        const QString path = o["path"].toString();
-        if (!o.contains("buffer") && (path.isEmpty() || !QFileInfo::exists(path))) continue;  // gone since
-        Page* p = o["kind"].toString() == "board" ? static_cast<Page*>(new BoardPage) : new TextPage;
-        if (!o["uid"].toString().isEmpty()) p->setUid(o["uid"].toString());
-        p->setUntitledName(o["name"].toString().isEmpty() ? freshName(tx("Untitled")) : o["name"].toString());
-        if (o["right"].toBool()) right_.insert(p);
-        addPage(p, false);
-        p->restore(o, dir);
-        p->savedRevision = p->revision;
-        refreshTab(p);
-        if (o["current"].toBool()) current = p;
-    }
+    for (const auto& v : root["tabs"].toArray())
+        if (Page* p = restoreTab(v.toObject(), dir); p && v.toObject()["current"].toBool()) current = p;
     if (right_.size() == pages_.size()) right_.clear();  // never an empty left side
     for (auto* p : std::as_const(pages_))
         if (stackOf(p)->indexOf(p) < 0) stackOf(p)->addWidget(p);
@@ -3418,7 +3563,7 @@ void MainWindow::loadSettings() {
     sideShown_ = qs_->value("ide/side", true).toBool();
     sideWhich_ = qs_->value("ide/panel", "files").toString();
     bottomShown_ = qs_->value("ide/bottom", false).toBool();
-    if (qs_->contains("ide/hsplit")) hsplit_->restoreState(qs_->value("ide/hsplit").toByteArray());
+    if (qs_->contains("ide/hsplit") && hsplit_->restoreState(qs_->value("ide/hsplit").toByteArray()) && hsplit_->sizes().value(0) > 60) sideWidth_ = hsplit_->sizes()[0];
     if (qs_->contains("ide/vsplit")) vsplit_->restoreState(qs_->value("ide/vsplit").toByteArray());
     Terminal::shell = qs_->value("ide/shell").toString();
     dock_->load(*qs_);
@@ -3469,10 +3614,8 @@ void MainWindow::saveSettings() {
     qs_->setValue("compact", compactMode_);
     qs_->setValue("throughOpacity", throughOpacity_);
     qs_->setValue("autosave", autosave_);
-    if (!sideOverlay_) {
-        qs_->setValue("ide/side", sideShown_);
-        if (ide_ && sideShown_) qs_->setValue("ide/hsplit", hsplit_->saveState());
-    }
+    qs_->setValue("ide/side", sideOverlay_ ? sideWide_ : sideShown_);
+    if (!sideOverlay_ && ide_ && sideShown_) qs_->setValue("ide/hsplit", hsplit_->saveState());
     qs_->setValue("ide/panel", sideWhich_);
     if (ide_ && bottomShown_) qs_->setValue("ide/vsplit", vsplit_->saveState());
     qs_->setValue("ide/shell", Terminal::shell);

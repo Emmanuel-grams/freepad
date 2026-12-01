@@ -52,6 +52,9 @@ public:
     TextPage* newCode();
     BoardPage* newBoard();
     WelcomePage* showStart();
+    bool bringBack(const QString& uid);  // one of the tabs that wait
+    void bringBackAll();
+    void fillStart();
     void openFiles(const QStringList& files);
     void openFolder(const QString& dir);
     bool savePage(Page* p, bool as = false);
@@ -210,13 +213,17 @@ private:
     void placeSideOverlay();
     void updateCompact();
     void applyFrame();
+    void setFrame(const QMargins& margins);
+    void toggleFullScreen();
     bool isCaption(const QPoint& local) const;
     void applyOpacity(bool preview = false);
     void keepOnTop();
     void checkDisk();
     void fillRecent(QMenu* m);
     void addRecent(const QString& path, const char* key = "recent");
-    void restoreSession();
+    static QJsonObject readSession();
+    void restoreSession(bool everything);
+    Page* restoreTab(const QJsonObject& o, const QString& dir);
     void loadSettings();
     void saveSettings();
     void openDialog();
@@ -306,6 +313,9 @@ private:
     bool onTop_ = false, fade_ = false, compact_ = false, showStatus_ = true, showMenu_ = false, restore_ = true, firstShow_ = true, checking_ = false, closing_ = false,
          altAlone_ = false;
     bool through_ = false, topBefore_ = false, closingAll_ = false, extra_ = false;
+    bool framed_ = false, keepRect_ = false, toFull_ = false, maxBefore_ = false;  // while the frame changes; before full screen
+    bool sideWide_ = false, sideNarrow_ = false;  // whether the side panel was open before the window got small, and big
+    int sideWidth_ = 246;
     int opacity_ = 100, throughOpacity_ = 70;
     QString autosave_ = "off";
     QTimer autosaveTimer_;

@@ -90,11 +90,13 @@ FindBar::FindBar(Editor* editor, QWidget* parent) : FloatingPanel(parent), ed_(e
     what_->installEventFilter(this);
     with_->installEventFilter(this);
     parent->installEventFilter(this);
+    body()->installEventFilter(this);
     hide();
 }
 
 bool FindBar::eventFilter(QObject* o, QEvent* e) {
     if (o == parent() && e->type() == QEvent::Resize) place();
+    if (o == body() && e->type() == QEvent::LayoutRequest) QTimer::singleShot(0, this, &FindBar::place);  // a bigger font, for instance
     if (e->type() == QEvent::KeyPress && (o == what_ || o == with_)) {
         auto* k = static_cast<QKeyEvent*>(e);
         if (k->key() == Qt::Key_Escape) {
@@ -114,7 +116,7 @@ void FindBar::place() {
     if (!isVisible()) return;
     const int room = parentWidget()->width();
     const int w = qMin(460 + 2 * SHADOW, room - 4);
-    resize(w, sizeHint().height());
+    resize(w, neededHeight());
     const int right = ed_->codeMode() && Editor::look.minimap && room > 700 ? 112 : 18;
     move(qMax(2, room - w - (room > 520 ? right - SHADOW : 2)), ed_->mapTo(parentWidget(), QPoint(0, 0)).y() - 2);
     raise();
@@ -125,7 +127,6 @@ void FindBar::showReplace(bool on) {
     expand_->setChecked(on);
     theme::setButtonIcon(expand_, on ? "down" : "right");
     replaceRow_->setVisible(on);
-    layout()->activate();
     place();
 }
 

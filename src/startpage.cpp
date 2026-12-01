@@ -256,6 +256,19 @@ WelcomePage::WelcomePage(QWidget* parent) : Page(parent) {
     v->addWidget(quick_);
     v->addSpacing(24);
 
+    waitBox_ = new QWidget;
+    auto* wb = new QVBoxLayout(waitBox_);
+    wb->setContentsMargins(0, 0, 0, 18);
+    wb->setSpacing(0);
+    auto* wl = theme::label("From last time", theme::Type::Strong, "dim");
+    wl->setContentsMargins(12, 0, 0, 6);
+    wb->addWidget(wl);
+    wait_ = new QVBoxLayout;
+    wait_->setSpacing(0);
+    wb->addLayout(wait_);
+    v->addWidget(waitBox_);
+    waitBox_->hide();
+
     recentBox_ = new QWidget;
     auto* rb = new QVBoxLayout(recentBox_);
     rb->setContentsMargins(0, 0, 0, 0);
@@ -282,6 +295,30 @@ WelcomePage::WelcomePage(QWidget* parent) : Page(parent) {
 
 QIcon WelcomePage::icon() const { return theme::icon("home", theme::Tint::Dim); }
 
+void WelcomePage::setWaiting(const QList<AppCore::Waiting>& unsaved, const QStringList& all) {
+    while (QLayoutItem* it = wait_->takeAt(0)) {
+        if (it->widget()) {
+            it->widget()->hide();
+            it->widget()->deleteLater();
+        }
+        delete it;
+    }
+    for (auto& u : unsaved) {
+        auto* r = new RecentRow(u.icon, u.title, u.detail, u.note);
+        r->setAccessibleName(u.title + ", " + u.note);
+        connect(r, &QAbstractButton::clicked, this, [this, id = u.uid] { emit bringBack(id); });
+        wait_->addWidget(r);
+    }
+    // all of them at once, unless that is the same
+    if (all.size() > unsaved.size() || all.size() > 1) {
+        const QString s = all.size() == 1 ? tx("Bring back the tab") : tx("Bring back all %1 tabs").arg(all.size());
+        auto* r = new RecentRow(theme::icon("history", theme::Tint::Dim), s, all.mid(0, 12).join(",  "), {});
+        connect(r, &QAbstractButton::clicked, this, &WelcomePage::bringBackAll);
+        wait_->addWidget(r);
+    }
+    waitBox_->setVisible(!all.isEmpty());
+}
+
 void WelcomePage::setRecent(const QStringList& files, const QStringList& folders) {
     while (QLayoutItem* it = recent_->takeAt(0)) {
         if (it->widget()) it->widget()->deleteLater();
@@ -305,7 +342,9 @@ QList<QWidget*> WelcomePage::parts() const {
     QList<QWidget*> l{head_};
     for (auto* c : cards_->findChildren<QAbstractButton*>(Qt::FindDirectChildrenOnly)) l << c;
     l << quick_;
-    for (auto* w : recentBox_->findChildren<QWidget*>(Qt::FindDirectChildrenOnly)) l << w;
+    for (auto* box : {waitBox_, recentBox_})
+        for (auto* w : box->findChildren<QWidget*>(Qt::FindDirectChildrenOnly))
+            if (!w->isHidden()) l << w;
     l << tips_;
     return l;
 }

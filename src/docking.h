@@ -71,6 +71,7 @@ private:
     bool gap_ = true, magnet_ = true;
     QString monitorName_;
     QRect restore_;  // visible rect from before docking (physical)
+    bool wasMax_ = false;  // and whether it was maximized
     QRect dragStart_;
     QMargins dragMargins_;
     bool inMove_ = false;

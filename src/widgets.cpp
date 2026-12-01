@@ -146,6 +146,14 @@ FloatingPanel::FloatingPanel(QWidget* parent) : QWidget(parent) {
     connect(theme::notifier(), &theme::Notifier::changed, this, [this] { update(); });
 }
 
+int FloatingPanel::neededHeight() {
+    // hiding something doesn't reach the layouts around it before the next round of events
+    if (body_->layout()) body_->layout()->activate();
+    layout()->invalidate();
+    layout()->activate();
+    return sizeHint().height();
+}
+
 // The shadow isn't part of the panel: what happens there is meant for what lies below.
 bool FloatingPanel::event(QEvent* e) {
     auto pass = [&](const QPointF& at) {

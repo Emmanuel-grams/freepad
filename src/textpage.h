@@ -64,6 +64,7 @@ public:
     const QVector<Symbol>& symbols() const { return symbols_; }
     bool isMarkdown() const;
     void setPreview(bool on);
+    void placePreview();
     bool previewShown() const { return previewOn_; }
     class MarkdownView* preview() const { return view_; }
     void format(const QString& what);  // "bold", "h1", "check", "table", …
@@ -105,6 +106,7 @@ private:
     QTimer viewTimer_, wordTimer_;
     int wordCount_ = 0, wordRev_ = -1;
     bool previewOn_ = false;
+    double share_ = .5;  // what the text has of the width, next to the preview
     FindBar* find_;
     QWidget* bar_;
     QHBoxLayout* crumbs_;

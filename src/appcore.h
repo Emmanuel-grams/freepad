@@ -3,6 +3,9 @@
 #pragma once
 #include <QAbstractNativeEventFilter>
 #include <QHash>
+#include <QIcon>
+#include <QJsonArray>
+#include <QJsonObject>
 #include <QKeySequence>
 #include <QObject>
 #include <QTimer>
@@ -36,7 +39,23 @@ public:
     class Updates* updates();
     bool quitting() const { return quitting_; }
     bool saveSession();
-    void restoreMore(const QString& dir, const class QJsonArray& more);
+    void restoreMore(const QString& dir, const QJsonArray& more);
+
+    // the tabs from last time, which wait on the start page. What isn't saved in a file is kept until it is brought
+    // back; the others only until something else has been open
+    struct Waiting {
+        QString uid, title, detail, note;
+        QIcon icon;
+    };
+    void loadWaiting(const QJsonObject& session);
+    const QJsonArray& waiting() const { return waiting_; }
+    QString waitingFolder() const { return waitingFolder_; }
+    QList<Waiting> unsavedWaiting() const;
+    QStringList waitingNames() const;
+    QString unsavedFor(const QString& path) const;  // its uid, when changes to that file wait
+    QJsonObject takeWaiting(const QString& uid);
+    QJsonArray takeAllWaiting();
+
 
     class NoteIndex* notes();
     class Reminders* reminders();
@@ -89,6 +108,8 @@ private:
     class Speech* speech_ = nullptr;
     class Updates* updates_ = nullptr;
     QVector<MainWindow*> windows_;
+    QJsonArray waiting_;
+    QString waitingFolder_;
     MainWindow* last_ = nullptr;
     QSystemTrayIcon* icon_ = nullptr;
     QMenu* menu_ = nullptr;

@@ -61,6 +61,7 @@ class FloatingPanel : public QWidget {
 public:
     explicit FloatingPanel(QWidget* parent = nullptr);
     QWidget* body() const { return body_; }
+    int neededHeight();  // as things are now: what was just shown or hidden counts already
     static constexpr int SHADOW = 14;  // room around the body
 
 protected:

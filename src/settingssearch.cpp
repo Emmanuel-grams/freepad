@@ -166,7 +166,7 @@ QString synonyms(const QString& title) {
         {"Compact layout", "small window, hide panels"},
         // notes
         {"Font", "typeface, text size, letters"},
-        {"Bring back open tabs", "session, restore, reopen, unsaved, startup"},
+        {"Keep what isn't saved", "session, restore, reopen, unsaved, close"},
         {"Check spelling", "spell check, spelling mistakes, dictionary"},
         {"Correct common mistakes while typing", "autocorrect, typos"},
         {"Show links", "URL, hyperlinks, web addresses"},
@@ -183,7 +183,7 @@ QString synonyms(const QString& title) {
         {"Lock protected notes when unused", "password, timeout, security, privacy"},
         {"Notes folder", "location, directory, path"},
         {"Save files by itself", "autosave, automatic saving"},
-        {"With nothing to bring back, show", "startup, launch, first page"},
+        {"When Freepad starts", "startup, launch, first page, start screen, restore, reopen, tabs, session"},
         // code
         {"Tab width", "indentation, indent size"},
         {"Indent with spaces", "indentation, tabs"},

@@ -427,6 +427,9 @@ BoardPage::BoardPage(QWidget* parent, class Board* shared) : Page(parent) {
     split_->setCollapsible(0, false);
     split_->setCollapsible(1, false);
     split_->setSizes({900, 248});
+    connect(split_, &QSplitter::splitterMoved, this, [this] {
+        if (!compact_ && layers_->isVisible()) layersWidth_ = layers_->width();
+    });
     v->addWidget(split_, 1);
 
     // tools, floating at the left
@@ -1686,16 +1689,15 @@ void BoardPage::setCompact(bool on) {
     historyPanel_->setVisible(!on);
     if (on != compact_) {
         compact_ = on;
-        overlayShown_ = false;
         if (on) {  // small window: the layers float above the canvas instead of taking its space
             layers_->setParent(this);
-            layers_->hide();
-            layersBtn_->setChecked(false);
+            layers_->setVisible(overlayShown_);
+            layersBtn_->setChecked(overlayShown_);
         } else {
             split_->addWidget(layers_);
             split_->setCollapsible(1, false);
             split_->setStretchFactor(1, 0);
-            split_->setSizes({qMax(100, split_->width() - 248), 248});
+            split_->setSizes({qMax(100, split_->width() - layersWidth_), layersWidth_});
             layers_->setVisible(showLayers_);
             layersBtn_->setChecked(showLayers_);
         }

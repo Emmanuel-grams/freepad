@@ -166,6 +166,7 @@ private:
     QList<QPair<Tool, QToolButton*>> toolButtons_;
     QTimer placeTimer_;
     bool compact_ = false, showLayers_ = true, overlayShown_ = false;
+    int layersWidth_ = 248;
 
     // options
     ColorButton *color_, *fill_, *sticky_, *textFill_;

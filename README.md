@@ -26,7 +26,7 @@ itself into any corner of the screen. It starts in about 0.35 s and uses about 7
   - Drag the window near a corner and it snaps in. Resize it there and it keeps that size, still in the corner.
   - It stays fitted when the taskbar, the resolution or the monitors change. `Ctrl+Alt+M` sends it to the next monitor.
   - In a small window the panels and bars fold away, so there is room for what you write.
-  - `Ctrl+Alt+Z` brings back the old size and place.
+  - `Ctrl+Alt+Z` brings back the old size and place; dragging it out of the corner brings back the size.
 - **Let clicks through** (Window menu, `Ctrl+Alt+Shift+X` from anywhere): the mouse reaches what is behind the window.
 - **Icon next to the clock**, start with Windows, and keys that work in every program (show or hide, new note, new board).
 - **Split view** and **several windows**; tabs move between them.
@@ -53,7 +53,8 @@ a key, a click or the wheel ends it. *Settings › Appearance › Animations* ma
 
 ## Notes
 
-Unsaved tabs come back the next time. Find and replace (with regular expressions), go to line, time and date, zoom,
+Freepad starts on the start page. What wasn't saved waits there, and one click brings back all the tabs from last time
+(*Settings › Notes* can do that by itself). Find and replace (with regular expressions), go to line, time and date, zoom,
 word wrap, print. Each file's encoding and line endings are kept, and can be changed.
 
 - **Markdown:** a formatting bar and a preview beside the text, checklists that can be ticked, tables with Tab, links.

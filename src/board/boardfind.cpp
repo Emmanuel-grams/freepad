@@ -74,7 +74,7 @@ void BoardFind::place() {
     if (!isVisible()) return;
     const int room = parentWidget()->width();
     const int w = qMin(400 + 2 * SHADOW, room - 4);
-    resize(w, sizeHint().height());
+    resize(w, neededHeight());
     move(qMax(2, room - w + SHADOW - 12), 50);
     raise();
 }

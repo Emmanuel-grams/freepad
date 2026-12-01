@@ -123,6 +123,10 @@ TextPage::TextPage(QWidget* parent) : Page(parent) {
     vsplit_ = new QSplitter(Qt::Horizontal);
     vsplit_->addWidget(ed_);
     vsplit_->setChildrenCollapsible(false);
+    connect(vsplit_, &QSplitter::splitterMoved, this, [this] {
+        const QList<int> s = vsplit_->sizes();
+        if (!compact_ && s.size() > 1 && s[0] > 0 && s[1] > 0) share_ = double(s[0]) / (s[0] + s[1]);
+    });
     v->addWidget(vsplit_, 1);
     bar_->hide();
     wordTimer_.setSingleShot(true);
@@ -494,9 +498,13 @@ void TextPage::print() {
 }
 
 void TextPage::setCompact(bool on) {
+    const bool was = compact_;
     compact_ = on;
     refreshBars();
-    if (previewOn_) setPreview(true);
+    if (previewOn_ && was != on) {
+        setPreview(true);
+        QTimer::singleShot(0, this, &TextPage::placePreview);  // when the width is the new one
+    }
     runBtn_->setToolButtonStyle(on ? Qt::ToolButtonIconOnly : Qt::ToolButtonTextBesideIcon);
     debugBtn_->setVisible(!on && Debugger::canDebug(ed_->language().name));
     crumbText_.clear();
@@ -676,6 +684,14 @@ void TextPage::refreshBars() {
     if (!isMarkdown() && previewOn_) setPreview(false);
 }
 
+void TextPage::placePreview() {
+    if (!previewOn_ || !view_) return;
+    const int w = vsplit_->width(), left = qRound(w * share_);
+    // in a small window the page takes all of it
+    vsplit_->setSizes(compact_ ? QList<int>{0, w} : QList<int>{left, w - left});
+    ed_->setVisible(!compact_);
+}
+
 void TextPage::setPreview(bool on) {
     if (on && !isMarkdown()) return;
     motion::Change change(vsplit_, on != previewOn_ && !compact_);
@@ -707,10 +723,7 @@ void TextPage::setPreview(bool on) {
     }
     if (view_) view_->setVisible(on);
     if (on) {
-        const int w = vsplit_->width();
-        // in a small window the page takes all of it
-        vsplit_->setSizes(compact_ ? QList<int>{0, w} : QList<int>{w / 2, w - w / 2});
-        ed_->setVisible(!compact_);
+        placePreview();
         updatePreview();
     } else {
         ed_->show();

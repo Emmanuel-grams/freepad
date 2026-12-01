@@ -676,6 +676,7 @@ private slots:
 
     void oldDataComesAlong() {
         // a session as version 1.0 wrote it: language ids instead of names
+        startWith("tabs");
         QDir().mkpath(dataDir->filePath("session"));
         QString err;
         QVERIFY(textio::writeFile(dataDir->filePath("session/u1.txt"), "print(1)", &err));
@@ -1460,6 +1461,199 @@ private slots:
     }
 
     // ------------------------------------------------------------ session
+    static QStringList buffers() {
+        return QDir(dataDir->filePath("session")).entryList({"*.txt", "*.freepad", "*.locked"}, QDir::Files);
+    }
+
+    // the next time it begins with the start page, and nothing is lost
+    void startsOnTheStartPage() {
+        QString err;
+        const QString plan = dataDir->filePath("Plan.md"), other = dataDir->filePath("other.txt");
+        QVERIFY(textio::writeFile(plan, "the plan", &err) && textio::writeFile(other, "other", &err));
+        startWith("start");
+        {
+            auto w = window({plan, other});
+            note(*w)->editor()->selectAll();
+            note(*w)->editor()->insertPlainText("other, changed");
+            w->newNote()->editor()->insertPlainText("\n  unsaved   words\nmore");
+            BoardPage* b = w->newBoard();
+            QTest::qWait(40);
+            b->canvas()->setTool(Tool::Pen);
+            drag(b->canvas(), {{40, 40}, {200, 120}});
+            QCOMPARE(w->pages().size(), 4);
+            w->close();
+        }
+        QCOMPARE(buffers().size(), 3);
+        // started and closed, with nothing done in between: it all waits on
+        for (int i = 0; i < 3; ++i) {
+            auto w = window();
+            QCOMPARE(w->pages().size(), 1);
+            QCOMPARE(w->currentPage()->kind(), Page::Start);
+            QCOMPARE(AppCore::get()->waiting().size(), 4);
+            const auto u = AppCore::get()->unsavedWaiting();
+            QCOMPARE(u.size(), 3);
+            QCOMPARE(u[0].title, QString("other.txt"));
+            QCOMPARE(u[0].note, QString("changes not saved"));
+            QCOMPARE(u[1].detail, QString("unsaved words"));
+            QCOMPARE(u[1].note, QString("not saved yet"));
+            QVERIFY(w->saveSession());
+            QCOMPARE(buffers().size(), 3);
+            w->close();
+            QCOMPARE(buffers().size(), 3);
+        }
+        {  // one of them, from the start page
+            auto w = window();
+            auto rows = w->currentPage()->findChildren<QAbstractButton*>();
+            QAbstractButton *one = nullptr, *all = nullptr;
+            for (auto* b : rows) {
+                if (b->isVisible() && b->accessibleName().startsWith("Untitled,")) one = b;
+                if (b->isVisible() && b->accessibleName().startsWith("Bring back all 4")) all = b;
+            }
+            QVERIFY(one && all);
+            shot(w.get(), "start_waiting");
+            one->click();
+            QTRY_COMPARE(w->currentPage()->kind(), Page::Text);
+            QCOMPARE(note(*w)->editor()->toPlainText(), QString("\n  unsaved   words\nmore"));
+            QVERIFY(note(*w)->isModified());
+            QCOMPARE(w->pages().size(), 1);  // the start page made room
+            QCOMPARE(AppCore::get()->waiting().size(), 3);
+            // a new note isn't called like one that waits
+            QCOMPARE(w->newNote()->title(), QString("Untitled 2"));
+            w->closePage(w->currentPage());
+            QCOMPARE(buffers().size(), 3);
+            w->close();
+        }
+        QCOMPARE(buffers().size(), 3);
+        {  // a file with changes that wait: those, and not what it was before
+            auto w = window({other});
+            QCOMPARE(w->pages().size(), 1);
+            QCOMPARE(note(*w)->editor()->toPlainText(), QString("other, changed"));
+            QVERIFY(note(*w)->isModified());
+            QCOMPARE(note(*w)->path(), other);
+            QVERIFY(w->savePage(note(*w)));
+            QVERIFY(w->saveSession());
+            QCOMPARE(buffers().size(), 2);
+            // Plan.md was only open; something else was open since
+            QCOMPARE(AppCore::get()->waiting().size(), 2);
+            w->close();
+        }
+        {  // all of them
+            auto w = window();
+            QCOMPARE(w->currentPage()->kind(), Page::Start);
+            QCOMPARE(AppCore::get()->waiting().size(), 3);
+            trigger(*w, "Bring back the tabs from last time");
+            QCOMPARE(w->pages().size(), 3);
+            QVERIFY(AppCore::get()->waiting().isEmpty());
+            int boards = 0, words = 0, files = 0;
+            for (auto* p : w->pages()) {
+                if (auto* b = qobject_cast<BoardPage*>(p); b && b->board()->itemCount() == 1 && b->isModified()) ++boards;
+                if (auto* t = qobject_cast<TextPage*>(p)) {
+                    if (t->editor()->toPlainText().contains("unsaved   words") && t->isModified()) ++words;
+                    if (t->path() == other && !t->isModified()) ++files;
+                }
+            }
+            QCOMPARE(boards, 1);
+            QCOMPARE(words, 1);
+            QCOMPARE(files, 1);
+            QCOMPARE(buffers().size(), 2);
+            w->close();
+        }
+        {  // with "Keep what isn't saved" switched off meanwhile, what waits is still there
+            QSettings qs(dataDir->filePath("settings.ini"), QSettings::IniFormat);
+            qs.setValue("restore", false);
+            qs.sync();
+            auto w = window();
+            QCOMPARE(AppCore::get()->unsavedWaiting().size(), 2);
+            w->close();
+            QCOMPARE(buffers().size(), 2);
+            qs.setValue("restore", true);
+            qs.sync();
+        }
+        {  // a restart in the middle of something brings everything back by itself
+            auto w = window({"--restore"});
+            QCOMPARE(w->currentPage()->kind(), Page::Start);  // nothing was open, so it waits on
+            QCOMPARE(AppCore::get()->waiting().size(), 3);
+            w->bringBackAll();
+            w->close();
+        }
+        {
+            auto w = window({"--restore"});
+            QCOMPARE(w->pages().size(), 3);
+            QVERIFY(AppCore::get()->waiting().isEmpty());
+            w->close();
+        }
+        startWith("tabs");
+        {
+            auto w = window();
+            QCOMPARE(w->pages().size(), 3);
+            QVERIFY(AppCore::get()->waiting().isEmpty());
+            w->close();
+        }
+        startWith("note");
+        {
+            auto w = window();
+            QCOMPARE(w->pages().size(), 1);
+            QVERIFY(note(*w) && note(*w)->isBlank());
+            QCOMPARE(AppCore::get()->waiting().size(), 3);
+            w->close();
+        }
+        startWith("tabs");
+        {  // "Last tabs" brings what waited, too
+            auto w = window();
+            QCOMPARE(w->pages().size(), 3);
+            const auto all = w->pages();
+            for (auto* p : all) {
+                if (auto* t = qobject_cast<TextPage*>(p)) t->editor()->document()->setModified(false);
+                if (auto* b = qobject_cast<BoardPage*>(p)) b->board()->setSaved();
+            }
+            for (auto* p : all) w->closePage(p);
+            QCOMPARE(w->currentPage()->kind(), Page::Start);
+            QCOMPARE(buffers().size(), 0);  // thrown away: gone
+            w->close();
+        }
+        startWith("start");
+        auto w = window();
+        QCOMPARE(AppCore::get()->waiting().size(), 0);
+        for (auto* b : w->currentPage()->findChildren<QAbstractButton*>()) QVERIFY(!b->isVisible() || !b->accessibleName().startsWith("Bring back"));
+        // the tabs of several windows wait together; files that are gone don't
+        auto tab = [](const QString& path) { return QJsonArray{QJsonObject{{"kind", "text"}, {"path", path}}}; };
+        AppCore::get()->loadWaiting({{"tabs", tab(plan)}, {"more", QJsonArray{QJsonObject{{"tabs", tab(other)}}, QJsonObject{{"tabs", tab(dataDir->filePath("gone.txt"))}}}}});
+        QCOMPARE(AppCore::get()->waitingNames(), QStringList({"Plan.md", "other.txt"}));
+        // one of them open already, with changes: both stay
+        w->openFiles({plan});
+        note(*w)->editor()->insertPlainText("mine ");
+        w->bringBackAll();
+        QCOMPARE(w->pages().size(), 2);
+        QCOMPARE(qobject_cast<TextPage*>(w->pages()[0])->editor()->toPlainText(), QString("mine the plan"));
+        qobject_cast<TextPage*>(w->pages()[0])->editor()->document()->setModified(false);
+        w->close();
+        startWith("note");
+    }
+
+    // closed with the cross while it stays next to the clock: the start page the next time it is shown, with the tabs next to it
+    void startPageFromTheTray() {
+        startWith("start");
+        auto w = window();
+        w->newNote()->editor()->insertPlainText("words");
+        AppCore* core = AppCore::get();
+        core->setTray(true);
+        core->setKeepsRunning(true);
+        if (core->trayUsable()) {
+            w->close();
+            QVERIFY(!w->isVisible());
+            QCOMPARE(w->currentPage()->kind(), Page::Start);
+            QCOMPARE(w->pages().size(), 2);
+            w->bringToFront();
+            QCOMPARE(w->currentPage()->kind(), Page::Start);
+        }
+        core->setKeepsRunning(false);
+        core->setTray(false);
+        for (auto* p : w->pages())
+            if (auto* t = qobject_cast<TextPage*>(p)) t->editor()->document()->setModified(false);
+        w->close();
+        startWith("note");
+    }
+
     void sessionComesBack() {
         {
             auto w = window();
@@ -1473,6 +1667,7 @@ private slots:
             w->setOnTop(true);
             w->close();
         }
+        startWith("tabs");
         auto w = window();
         QCOMPARE(w->pages().size(), 2);
         auto* t = qobject_cast<TextPage*>(w->pages()[0]);

@@ -6,6 +6,7 @@
 %1 exists already.	%1 ya existe.
 %1 failed	%1 con error
 %1 has commits that are nowhere else. Delete it anyway? They would be lost.	%1 tiene confirmaciones que no están en ningún otro sitio. ¿Eliminarla de todos modos? Se perderían.
+%1 is open with other changes. Save or close it first.	%1 está abierto con otros cambios. Guárdalo o ciérralo primero.
 %1 is used for “%2”. Use it for “%3” instead?	%1 se usa para «%2». ¿Usarlo para «%3»?
 %1 isn't installed.	%1 no está instalado.
 %1 minutes	%1 minutos
@@ -166,7 +167,9 @@ Breakpoint here	Punto de interrupción aquí
 Breakpoints	Puntos de interrupción
 Brightness	Brillo
 Brightness and contrast	Brillo y contraste
-Bring back open tabs	Recuperar las pestañas abiertas
+Bring back all %1 tabs	Recuperar las %1 pestañas
+Bring back the tab	Recuperar la pestaña
+Bring back the tabs from last time	Recuperar las pestañas de la última vez
 Bring forward	Traer adelante
 Bring to front	Traer al frente
 Brush	Pincel
@@ -446,6 +449,7 @@ Freepad %1 is out. You have %2.	Ha salido Freepad %1. Tienes %2.
 Freepad is free software: you may use, change and share it under the GNU General Public License v3.0. It comes without any warranty.	Freepad es software libre: puedes usarlo, modificarlo y compartirlo según la Licencia Pública General de GNU v3.0. Se ofrece sin ninguna garantía.
 Freepad's licence	Licencia de Freepad
 From Git, after the line you are on.	De Git, tras la línea en la que estás.
+From last time	De la última vez
 From the language server, the language and the file itself.	Del servidor de lenguaje, del lenguaje y del propio archivo.
 From the left	Por la izquierda
 From the right	Por la derecha
@@ -559,6 +563,7 @@ Keep headers in view	Mantener los encabezados a la vista
 Keep mine	Conservar la mía
 Keep running when the window is closed	Seguir en marcha al cerrar la ventana
 Keep the macro…	Guardar la macro…
+Keep what isn't saved	Conservar lo que no está guardado
 Keeping	Conservación
 Kept for this file. Running and debugging use it from now on.	Se guarda para este archivo. Desde ahora se usa al ejecutar y depurar.
 Kept in Windows' credential store, not in a file.	Se guarda en el almacén de credenciales de Windows, no en un archivo.
@@ -575,6 +580,7 @@ Language…	Lenguaje…
 Larger scroll bars, handles and rows	Barras de desplazamiento, tiradores y filas más grandes
 Laser pointer	Puntero láser
 Lasso: draw around what to select	Lazo: rodea lo que quieras seleccionar
+Last tabs	Últimas pestañas
 Later	Más tarde
 Layer	Capa
 Layer 1	Capa 1
@@ -1204,6 +1210,7 @@ The side panel goes with code. Open a code file or a folder to use it.	El panel 
 The sine of both sides	El seno de ambos lados
 The square root, with both signs	La raíz cuadrada, con ambos signos
 The sum needs a beginning and an end	La suma necesita un principio y un final
+The tabs from last time are always one click away on the start page.	Las pestañas de la última vez están siempre a un clic en la página de inicio.
 The tangent isn't defined here	La tangente no está definida aquí
 The tangent of both sides	La tangente de ambos lados
 The text cursor blinks	El cursor de texto parpadea
@@ -1213,6 +1220,7 @@ The upper limit put in, minus the lower one	Se pone el límite superior, menos e
 The whole file, very small, at the right edge.	Todo el archivo, muy pequeño, en el borde derecho.
 Theme	Tema
 There are no earlier versions yet. One is kept each time you save.	Aún no hay versiones anteriores. Se conserva una cada vez que guardas.
+There are no tabs from last time.	No hay pestañas de la última vez.
 There is a bracket too many	Sobra un paréntesis
 There is more than one unknown in it	Hay más de una incógnita
 There is no address to look for updates at.	No hay dirección donde buscar actualizaciones.
@@ -1311,7 +1319,6 @@ Ungroup	Desagrupar
 Ungroup objects	Desagrupar objetos
 Unlock	Desbloquear
 Unmarked	Sin marcar
-Unsaved notes included, the next time the app starts.	También las notas sin guardar, la próxima vez que se abra.
 Unstage	Quitar de preparados
 Unstage everything	Quitar todo de preparados
 Until clicked	Hasta hacer clic
@@ -1351,6 +1358,8 @@ What was read	Lo que se leyó
 What was sent isn't what it should be	Lo recibido no es lo que debería ser
 What went well, what didn't	Lo que fue bien y lo que no
 When	Cuándo
+When Freepad closes, unsaved notes are kept and wait on the start page. Otherwise it asks about each.	Al cerrar Freepad, las notas sin guardar se conservan y esperan en la página de inicio. Si no, pregunta por cada una.
+When Freepad starts	Al iniciar Freepad
 When selected	Al seleccionarlas
 When small	Cuando es pequeña
 When you leave	Al salir
@@ -1398,7 +1407,6 @@ With Ctrl+S, if the language server can.	Con Ctrl+S, si el servidor de lenguaje 
 With Windows	Con Windows
 With a pen tablet: press harder for a thicker line.	Con tableta: aprieta más para una línea más gruesa.
 With a tablet: press harder for a thicker line.	Con tableta: aprieta más para una línea más gruesa.
-With nothing to bring back, show	Si no hay nada que recuperar, mostrar
 With right angles	Con ángulos rectos
 Word wrap	Ajuste de línea
 Working…	Trabajando…
@@ -1438,6 +1446,7 @@ bottom bar, word count	barra inferior, número de palabras
 calculator, calculate, equation, solve, formula, algebra	calculadora, calcular, ecuación, resolver, fórmula, álgebra
 caret, cursor width	cursor de texto, grosor del cursor
 caret, flashing	cursor de texto, parpadeo
+changes not saved	cambios sin guardar
 check for updates, upgrade	buscar actualizaciones, actualizar
 click-through, global hotkey, shortcut	clics a través, atajo global
 click-through, transparency, transparent	clics a través, transparencia, transparente
@@ -1478,6 +1487,7 @@ license, licence, GPL, open source, free software, warranty	licencia, GPL, códi
 license, licence, Qt, LGPL, open source, third party, credits	licencia, Qt, LGPL, código abierto, terceros, créditos
 line spacing, line height	interlineado, espacio entre líneas
 location, directory, path	ubicación, carpeta, directorio, ruta
+locked	bloqueada
 lowercase	minúsculas
 magnet, dock	imán, acoplar
 margin, border, dock	margen, borde, acoplar
@@ -1502,7 +1512,7 @@ read aloud, voice, speech rate	leer en voz alta, voz, velocidad de lectura
 read aloud, voice, volume	leer en voz alta, voz, volumen
 screenshot, capture, OCR, global hotkey, shortcut	captura, pantalla, OCR, atajo global
 semantic highlighting, syntax colours	resaltado semántico, colores de sintaxis
-session, restore, reopen, unsaved, startup	sesión, restaurar, reabrir, sin guardar, inicio
+session, restore, reopen, unsaved, close	sesión, restaurar, reabrir, sin guardar, cerrar
 shortcuts, hotkeys, key bindings, remap	atajos, teclas rápidas, combinaciones, reasignar
 sin 30 means 30 of these. sin 30° is always in degrees.	sin 30 significa 30 de estos. sin 30° siempre está en grados.
 sin u · cos u = sin(2u) / 2	sin u · cos u = sin(2u) / 2
@@ -1512,7 +1522,7 @@ smooth caret, smooth cursor, animation	cursor suave, animación
 snap, dock, resize, fit	acoplar, anclar, ajustar, tamaño
 spell check, spelling mistakes, dictionary	corrector ortográfico, ortografía, faltas, diccionario
 stabiliser, steady lines, shaky hand, drawing	estabilizador, trazo firme, pulso, dibujo
-startup, launch, first page	inicio, arranque, primera página
+startup, launch, first page, start screen, restore, reopen, tabs, session	inicio, arranque, primera página, pantalla de inicio, restaurar, reabrir, pestañas, sesión
 sticky scroll	encabezados fijos
 stylus, graphics tablet, Wacom	lápiz óptico, tableta gráfica, Wacom
 system tray, notification area, taskbar	bandeja del sistema, área de notificación, barra de tareas

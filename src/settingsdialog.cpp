@@ -478,7 +478,7 @@ void SettingsDialog::notes() {
         Editor::look.noteLineNumbers = on;
         w_->applyLook();
     });
-    toggle(c, "Bring back open tabs", "Unsaved notes included, the next time the app starts.", w_->restores(), [this](bool on) { w_->setRestores(on); });
+    toggle(c, "Keep what isn't saved", "When Freepad closes, unsaved notes are kept and wait on the start page. Otherwise it asks about each.", w_->restores(), [this](bool on) { w_->setRestores(on); });
     auto* wr = card(p, "Writing");
     auto flag = [&](const QString& title, const QString& text, bool* v) {
         toggle(wr, title, text, *v, [this, v](bool on) {
@@ -595,9 +595,10 @@ void SettingsDialog::notes() {
     auto* seg = new Segmented;
     seg->addOption("Start page", "start");
     seg->addOption("Blank note", "note");
+    seg->addOption("Last tabs", "tabs");
     seg->setCurrent(w_->startWith());
     connect(seg, &Segmented::picked, this, [this](const QString& id) { w_->setStartWith(id); });
-    row(c, "With nothing to bring back, show", {}, seg);
+    row(c, "When Freepad starts", "The tabs from last time are always one click away on the start page.", seg);
     p->addStretch(1);
 }
 

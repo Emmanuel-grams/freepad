@@ -22,6 +22,7 @@
 #include <QSettings>
 #include <QStandardPaths>
 #include <QSystemTrayIcon>
+#include <QUuid>
 #ifndef NOMINMAX
 #define NOMINMAX
 #endif
@@ -202,7 +203,7 @@ void AppCore::quit() {
 
 void AppCore::restart() {
     const QString exe = QCoreApplication::applicationFilePath();
-    const QStringList args{QString("--after=%1").arg(QCoreApplication::applicationPid())};
+    const QStringList args{QString("--after=%1").arg(QCoreApplication::applicationPid()), "--restore"};  // in the middle of something
     connect(qApp, &QCoreApplication::aboutToQuit, this, [exe, args] { QProcess::startDetached(exe, args); });
     quit();
 }
@@ -251,6 +252,16 @@ bool AppCore::saveSession() {
         if (!o["tabs"].toArray().isEmpty()) more.append(o);
     }
     if (!more.isEmpty()) root["more"] = more;
+    const bool open = !root["tabs"].toArray().isEmpty() || !more.isEmpty();
+    QJsonArray wait;
+    for (const auto& v : std::as_const(waiting_)) {
+        const QJsonObject o = v.toObject();
+        if (o.contains("buffer")) used.insert(o["buffer"].toString());
+        else if (open) continue;  // what is open now is what comes next time
+        wait.append(o);
+    }
+    if (!wait.isEmpty()) root["waiting"] = wait;
+    if (!open && root["folder"].toString().isEmpty() && !waitingFolder_.isEmpty()) root["folder"] = waitingFolder_;
     QString err;
     if (!textio::writeFile(dir + "/session.json", QJsonDocument(root).toJson(), &err)) return false;
     if (!ok) return false;
@@ -258,6 +269,78 @@ bool AppCore::saveSession() {
     for (auto& f : QDir(dir).entryList({"*.txt", "*.freepad", "*.egboard", "*.locked"}, QDir::Files))
         if (!used.contains(f)) QFile::remove(dir + "/" + f);
     return true;
+}
+
+void AppCore::loadWaiting(const QJsonObject& session) {
+    waiting_ = {};
+    auto add = [this](const QJsonArray& tabs) {
+        for (const auto& v : tabs) {
+            QJsonObject o = v.toObject();
+            if (o["uid"].toString().isEmpty()) o["uid"] = QUuid::createUuid().toString(QUuid::Id128).left(12);
+            if (o.contains("buffer") || QFileInfo::exists(o["path"].toString())) waiting_.append(o);
+        }
+    };
+    add(session["tabs"].toArray());
+    for (const auto& w : session["more"].toArray()) add(w.toObject()["tabs"].toArray());
+    add(session["waiting"].toArray());
+    waitingFolder_ = session["folder"].toString();
+}
+
+QList<AppCore::Waiting> AppCore::unsavedWaiting() const {
+    QList<Waiting> l;
+    for (const auto& v : waiting_) {
+        const QJsonObject o = v.toObject();
+        const QString buffer = o["buffer"].toString(), path = o["path"].toString(), lang = o["language"].toString();
+        if (buffer.isEmpty()) continue;
+        Waiting w;
+        w.uid = o["uid"].toString();
+        w.title = !path.isEmpty() ? QFileInfo(path).fileName() : o["name"].toString().isEmpty() ? tx("Untitled") : o["name"].toString();
+        const bool locked = buffer.endsWith(".locked"), board = o["kind"].toString() == "board";
+        w.note = locked ? tx("locked") : path.isEmpty() ? tx("not saved yet") : tx("changes not saved");
+        w.icon = locked ? theme::icon("key", theme::Tint::Dim) : board ? theme::icon("board", theme::Tint::Dim) : !path.isEmpty() ? theme::fileIcon(path) : theme::icon(lang.isEmpty() || lang == "Markdown" ? "note" : "code", theme::Tint::Dim);
+        QFile f(dataDir() + "/session/" + buffer);
+        if (!locked && !board && f.open(QIODevice::ReadOnly)) {  // how it begins
+            const auto lines = QString::fromUtf8(f.read(2000)).split('\n');
+            for (auto& s : lines)
+                if (const QString x = s.simplified(); !x.isEmpty()) {
+                    w.detail = x.left(120);
+                    break;
+                }
+        }
+        l << w;
+    }
+    return l;
+}
+
+QStringList AppCore::waitingNames() const {
+    QStringList l;
+    for (const auto& v : waiting_) {
+        const QJsonObject o = v.toObject();
+        const QString path = o["path"].toString();
+        l << (path.isEmpty() ? o["name"].toString() : QFileInfo(path).fileName());
+    }
+    return l;
+}
+
+QString AppCore::unsavedFor(const QString& path) const {
+    for (const auto& v : waiting_) {
+        const QJsonObject o = v.toObject();
+        if (o.contains("buffer") && !o["path"].toString().isEmpty() && QFileInfo(o["path"].toString()) == QFileInfo(path)) return o["uid"].toString();
+    }
+    return {};
+}
+
+QJsonObject AppCore::takeWaiting(const QString& uid) {
+    for (int i = 0; i < waiting_.size(); ++i)
+        if (waiting_[i].toObject()["uid"].toString() == uid) return waiting_.takeAt(i).toObject();
+    return {};
+}
+
+QJsonArray AppCore::takeAllWaiting() {
+    const QJsonArray a = waiting_;
+    waiting_ = {};
+    waitingFolder_.clear();
+    return a;
 }
 
 void AppCore::restoreMore(const QString& dir, const QJsonArray& more) {

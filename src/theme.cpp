@@ -742,6 +742,7 @@ public:
 
     QPixmap pixmap(const QSize& size, QIcon::Mode mode, QIcon::State state) override {
         QPixmap pm(size);
+        if (pm.isNull()) return pm;
         pm.fill(Qt::transparent);
         QPainter p(&pm);
         paint(&p, pm.rect(), mode, state);
@@ -772,6 +773,7 @@ public:
     }
     QPixmap pixmap(const QSize& s, QIcon::Mode m, QIcon::State st) override {
         QPixmap pm(s);
+        if (pm.isNull()) return pm;
         pm.fill(Qt::transparent);
         QPainter p(&pm);
         paint(&p, pm.rect(), m, st);

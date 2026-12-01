@@ -162,6 +162,7 @@ private slots:
             AppCore::get()->quit();
         }
         QTest::qWait(20);
+        startWith("tabs");
         auto w = window();
         QTRY_COMPARE(AppCore::get()->windows().size(), 2);
         QCOMPARE(note(*w)->editor()->toPlainText(), QString("first"));
@@ -421,6 +422,7 @@ private slots:
         // and come back with the tab
         w->close();
         w.reset();
+        startWith("tabs");
         w = window();
         QCOMPARE(note(*w)->editor()->bookmarks(), QList<int>({7}));
     }
@@ -571,6 +573,15 @@ private slots:
             shot(w.get(), "locked");
             w->close();
         }
+        {  // it waits on the start page, and that doesn't say what is in it
+            auto w = window();
+            const auto u = AppCore::get()->unsavedWaiting();
+            QCOMPARE(u.size(), 1);
+            QCOMPARE(u[0].note, QString("locked"));
+            QVERIFY(u[0].detail.isEmpty());
+            w->close();
+        }
+        startWith("tabs");
         auto w = window();
         TextPage* p = nullptr;
         for (auto* x : w->pages())

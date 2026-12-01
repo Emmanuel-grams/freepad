@@ -63,6 +63,13 @@ void freshData() {
     QSettings(dataDir->path() + "/settings.ini", QSettings::IniFormat).setValue("startWith", "note");
 }
 
+// what the next window begins with: "start", "note" or "tabs", those from last time
+void startWith(const QString& s) {
+    QSettings qs(dataDir->filePath("settings.ini"), QSettings::IniFormat);
+    qs.setValue("startWith", s);
+    qs.sync();
+}
+
 std::unique_ptr<MainWindow> window(const QStringList& files = {}) {
     auto w = std::make_unique<MainWindow>(files);
     w->show();

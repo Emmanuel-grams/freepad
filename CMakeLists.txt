@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(Freepad VERSION 3.4.2 LANGUAGES CXX)
+project(Freepad VERSION 3.5.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -127,7 +127,7 @@ add_executable(Freepad WIN32 src/main.cpp src/syntax/syntax.qrc src/ui/ui.qrc sr
 target_link_libraries(Freepad PRIVATE freepadcore)
 
 enable_testing()
-foreach(t tests features moving maths)
+foreach(t tests features moving maths sizes)
   if(t STREQUAL "tests")
     set(exe freepadtests)
   else()
