@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE language>
+<language name="Rockstar" section="Sources" version="1" kateversion="5.79" extensions="*.rock;*.rockstar" casesensitive="0" author="Freepad" license="MIT" priority="2">
+<highlighting>
+<list name="keywords"><item>takes</item><item>taking</item><item>give</item><item>back</item><item>return</item><item>put</item><item>into</item><item>let</item><item>be</item><item>is</item><item>was</item><item>were</item><item>are</item><item>say</item><item>says</item><item>shout</item><item>whisper</item><item>scream</item><item>listen</item><item>to</item><item>build</item><item>up</item><item>knock</item><item>down</item><item>while</item><item>until</item><item>if</item><item>else</item><item>when</item><item>break</item><item>it</item><item>take</item><item>from</item><item>top</item><item>continue</item><item>and</item><item>or</item><item>nor</item><item>not</item><item>with</item><item>without</item><item>of</item><item>over</item><item>times</item><item>plus</item><item>minus</item><item>between</item><item>than</item><item>greater</item><item>less</item><item>higher</item><item>bigger</item><item>stronger</item><item>lower</item><item>smaller</item><item>weaker</item><item>high</item><item>big</item><item>as</item><item>cast</item><item>join</item><item>split</item><item>rock</item><item>roll</item><item>turn</item><item>round</item><item>around</item><item>like</item><item>using</item></list>
+<list name="types"><item>my</item><item>your</item><item>the</item><item>a</item><item>an</item><item>our</item></list>
+<list name="constants"><item>mysterious</item><item>null</item><item>nothing</item><item>nowhere</item><item>nobody</item><item>gone</item><item>true</item><item>right</item><item>yes</item><item>ok</item><item>false</item><item>wrong</item><item>no</item><item>lies</item><item>empty</item><item>silence</item><item>silent</item></list>
+<contexts>
+<context name="Normal" attribute="Normal Text" lineEndContext="#stay"><DetectSpaces/>
+<StringDetect attribute="Comment" context="Block0" String="(" beginRegion="Comment0"/>
+<DetectChar attribute="String" context="Str0" char="&quot;"/>
+<keyword attribute="Keyword" String="keywords"/>
+<keyword attribute="Type" String="types"/>
+<keyword attribute="Constant" String="constants"/>
+<HlCHex attribute="Number"/>
+<RegExpr attribute="Number" String="\b0[bB][01_]+\w*"/>
+<Float attribute="Number"/>
+<RegExpr attribute="Number" String="\b\d[\d_]*[A-Za-z]{0,3}\d*\b"/>
+<RegExpr attribute="Function" String="\b[A-Za-z_]\w*(?=\s*\()"/>
+<RegExpr attribute="Type" String="\b[A-Z][A-Za-z0-9]*[a-z][A-Za-z0-9]*\b"/>
+<DetectIdentifier/>
+<AnyChar attribute="Operator" String="+-*/%=&lt;&gt;!&amp;|^~?:.,;()[]{}@#\"/></context>
+<context name="Line" attribute="Comment" lineEndContext="#pop"><DetectSpaces/>
+<IncludeRules context="##Comments"/>
+<DetectIdentifier/></context>
+<context name="Block0" attribute="Comment" lineEndContext="#stay"><DetectSpaces/>
+<StringDetect attribute="Comment" context="#pop" String=")" endRegion="Comment0"/>
+<IncludeRules context="##Comments"/>
+<DetectIdentifier/></context>
+<context name="Str0" attribute="String" lineEndContext="#pop"><RegExpr attribute="Escape" String="\\."/>
+<DetectChar attribute="String" context="#pop" char="&quot;"/></context>
+<context name="Triple0" attribute="String" lineEndContext="#stay"><RegExpr attribute="Escape" String="\\."/>
+<StringDetect attribute="String" context="#pop" String="&quot;&quot;&quot;" endRegion="Triple0"/></context>
+<context name="Triple1" attribute="String" lineEndContext="#stay"><RegExpr attribute="Escape" String="\\."/>
+<StringDetect attribute="String" context="#pop" String="'''" endRegion="Triple1"/></context>
+<context name="Tick" attribute="String" lineEndContext="#stay"><RegExpr attribute="Escape" String="\\."/>
+<DetectChar attribute="String" context="#pop" char="`"/></context>
+</contexts><itemDatas>
+<itemData name="Normal Text" defStyleNum="dsNormal" spellChecking="false"/>
+<itemData name="Keyword" defStyleNum="dsControlFlow" spellChecking="false"/>
+<itemData name="Type" defStyleNum="dsDataType" spellChecking="false"/>
+<itemData name="Constant" defStyleNum="dsConstant" spellChecking="false"/>
+<itemData name="Comment" defStyleNum="dsComment"/>
+<itemData name="String" defStyleNum="dsString"/>
+<itemData name="Escape" defStyleNum="dsSpecialChar" spellChecking="false"/>
+<itemData name="Number" defStyleNum="dsDecVal" spellChecking="false"/>
+<itemData name="Function" defStyleNum="dsFunction" spellChecking="false"/>
+<itemData name="Operator" defStyleNum="dsOperator" spellChecking="false"/>
+<itemData name="Attribute" defStyleNum="dsAttribute" spellChecking="false"/>
+<itemData name="Variable" defStyleNum="dsVariable" spellChecking="false"/>
+<itemData name="Preprocessor" defStyleNum="dsPreprocessor" spellChecking="false"/>
+<itemData name="Region" defStyleNum="dsRegionMarker" spellChecking="false"/>
+</itemDatas></highlighting><general>
+<comments><comment name="multiLine" start="(" end=")"/></comments>
+<keywords casesensitive="0" weakDeliminator="!-" additionalDeliminator="@"/></general></language>

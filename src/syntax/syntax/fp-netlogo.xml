@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE language>
+<language name="NetLogo" section="Scientific" version="1" kateversion="5.79" extensions="*.nlogo;*.nls" casesensitive="0" author="Freepad" license="MIT" priority="2">
+<highlighting>
+<list name="keywords"><item>to</item><item>to-report</item><item>end</item><item>globals</item><item>breed</item><item>turtles-own</item><item>patches-own</item><item>links-own</item><item>extensions</item><item>__includes</item><item>let</item><item>set</item><item>ask</item><item>if</item><item>ifelse</item><item>while</item><item>repeat</item><item>foreach</item><item>loop</item><item>report</item><item>stop</item><item>tick</item><item>reset-ticks</item><item>clear-all</item><item>ca</item><item>create-turtles</item><item>crt</item><item>hatch</item><item>sprout</item><item>die</item><item>with</item><item>of</item><item>other</item><item>any?</item><item>all?</item><item>one-of</item><item>n-of</item><item>min-one-of</item><item>max-one-of</item><item>in-radius</item><item>and</item><item>or</item><item>not</item><item>xor</item><item>carefully</item><item>error</item><item>run</item><item>runresult</item></list>
+<list name="types"><item>turtles</item><item>patches</item><item>links</item><item>self</item><item>myself</item><item>color</item><item>xcor</item><item>ycor</item><item>heading</item><item>size</item><item>shape</item><item>label</item><item>pcolor</item><item>pxcor</item><item>pycor</item><item>who</item><item>forward</item><item>fd</item><item>back</item><item>bk</item><item>right</item><item>rt</item><item>left</item><item>lt</item><item>setxy</item><item>move-to</item><item>face</item><item>distance</item><item>count</item><item>sum</item><item>mean</item><item>random</item><item>random-float</item><item>list</item><item>item</item><item>fput</item><item>lput</item><item>sort</item><item>map</item><item>filter</item><item>reduce</item><item>show</item><item>print</item><item>type</item></list>
+<list name="constants"><item>true</item><item>false</item><item>nobody</item><item>red</item><item>green</item><item>blue</item><item>white</item><item>black</item><item>yellow</item><item>orange</item><item>brown</item></list>
+<contexts>
+<context name="Normal" attribute="Normal Text" lineEndContext="#stay"><DetectSpaces/>
+<StringDetect attribute="Comment" context="Line" String=";"/>
+<DetectChar attribute="String" context="Str0" char="&quot;"/>
+<keyword attribute="Keyword" String="keywords"/>
+<keyword attribute="Type" String="types"/>
+<keyword attribute="Constant" String="constants"/>
+<HlCHex attribute="Number"/>
+<RegExpr attribute="Number" String="\b0[bB][01_]+\w*"/>
+<Float attribute="Number"/>
+<RegExpr attribute="Number" String="\b\d[\d_]*[A-Za-z]{0,3}\d*\b"/>
+<RegExpr attribute="Type" String="\b[A-Z][A-Za-z0-9]*[a-z][A-Za-z0-9]*\b"/>
+<DetectIdentifier/>
+<DetectChar attribute="Operator" char="(" beginRegion="parens"/>
+<DetectChar attribute="Operator" char=")" endRegion="parens"/>
+<AnyChar attribute="Operator" String="+-*/%=&lt;&gt;!&amp;|^~?:.,;()[]{}@#\"/></context>
+<context name="Line" attribute="Comment" lineEndContext="#pop"><DetectSpaces/>
+<IncludeRules context="##Comments"/>
+<DetectIdentifier/></context>
+<context name="Str0" attribute="String" lineEndContext="#pop"><RegExpr attribute="Escape" String="\\."/>
+<DetectChar attribute="String" context="#pop" char="&quot;"/></context>
+<context name="Triple0" attribute="String" lineEndContext="#stay"><RegExpr attribute="Escape" String="\\."/>
+<StringDetect attribute="String" context="#pop" String="&quot;&quot;&quot;" endRegion="Triple0"/></context>
+<context name="Triple1" attribute="String" lineEndContext="#stay"><RegExpr attribute="Escape" String="\\."/>
+<StringDetect attribute="String" context="#pop" String="'''" endRegion="Triple1"/></context>
+<context name="Tick" attribute="String" lineEndContext="#stay"><RegExpr attribute="Escape" String="\\."/>
+<DetectChar attribute="String" context="#pop" char="`"/></context>
+</contexts><itemDatas>
+<itemData name="Normal Text" defStyleNum="dsNormal" spellChecking="false"/>
+<itemData name="Keyword" defStyleNum="dsControlFlow" spellChecking="false"/>
+<itemData name="Type" defStyleNum="dsDataType" spellChecking="false"/>
+<itemData name="Constant" defStyleNum="dsConstant" spellChecking="false"/>
+<itemData name="Comment" defStyleNum="dsComment"/>
+<itemData name="String" defStyleNum="dsString"/>
+<itemData name="Escape" defStyleNum="dsSpecialChar" spellChecking="false"/>
+<itemData name="Number" defStyleNum="dsDecVal" spellChecking="false"/>
+<itemData name="Function" defStyleNum="dsFunction" spellChecking="false"/>
+<itemData name="Operator" defStyleNum="dsOperator" spellChecking="false"/>
+<itemData name="Attribute" defStyleNum="dsAttribute" spellChecking="false"/>
+<itemData name="Variable" defStyleNum="dsVariable" spellChecking="false"/>
+<itemData name="Preprocessor" defStyleNum="dsPreprocessor" spellChecking="false"/>
+<itemData name="Region" defStyleNum="dsRegionMarker" spellChecking="false"/>
+</itemDatas></highlighting><general>
+<comments><comment name="singleLine" start=";"/></comments>
+<keywords casesensitive="0" weakDeliminator="!-" additionalDeliminator="@"/></general></language>

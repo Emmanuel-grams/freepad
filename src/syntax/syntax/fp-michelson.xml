@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE language>
+<language name="Michelson" section="Sources" version="1" kateversion="5.79" extensions="*.tz;*.michelson" casesensitive="1" author="Freepad" license="MIT" priority="2">
+<highlighting>
+<list name="keywords"><item>parameter</item><item>storage</item><item>code</item><item>view</item><item>IF</item><item>IF_NONE</item><item>IF_LEFT</item><item>IF_CONS</item><item>LOOP</item><item>LOOP_LEFT</item><item>ITER</item><item>MAP</item><item>DIP</item><item>DUP</item><item>SWAP</item><item>DROP</item><item>DIG</item><item>DUG</item><item>PUSH</item><item>PAIR</item><item>UNPAIR</item><item>CAR</item><item>CDR</item><item>LEFT</item><item>RIGHT</item><item>SOME</item><item>NONE</item><item>NIL</item><item>CONS</item><item>ADD</item><item>SUB</item><item>MUL</item><item>EDIV</item><item>NEG</item><item>ABS</item><item>COMPARE</item><item>EQ</item><item>NEQ</item><item>LT</item><item>GT</item><item>LE</item><item>GE</item><item>AND</item><item>OR</item><item>XOR</item><item>NOT</item><item>EXEC</item><item>APPLY</item><item>LAMBDA</item><item>FAILWITH</item><item>TRANSFER_TOKENS</item><item>SENDER</item><item>SOURCE</item><item>AMOUNT</item><item>BALANCE</item><item>NOW</item><item>SELF</item><item>CONTRACT</item><item>UPDATE</item><item>GET</item><item>MEM</item><item>SIZE</item><item>CONCAT</item><item>SLICE</item><item>PACK</item><item>UNPACK</item><item>HASH_KEY</item><item>CHECK_SIGNATURE</item></list>
+<list name="types"><item>int</item><item>nat</item><item>string</item><item>bytes</item><item>mutez</item><item>bool</item><item>key_hash</item><item>key</item><item>signature</item><item>timestamp</item><item>address</item><item>operation</item><item>unit</item><item>option</item><item>list</item><item>set</item><item>map</item><item>big_map</item><item>lambda</item><item>pair</item><item>or</item><item>contract</item><item>chain_id</item></list>
+<list name="constants"><item>Unit</item><item>True</item><item>False</item><item>None</item><item>Some</item><item>Left</item><item>Right</item><item>Pair</item><item>Elt</item></list>
+<contexts>
+<context name="Normal" attribute="Normal Text" lineEndContext="#stay"><DetectSpaces/>
+<StringDetect attribute="Comment" context="Line" String="#"/>
+<DetectChar attribute="String" context="Str0" char="&quot;"/>
+<DetectChar attribute="String" context="Str1" char="'"/>
+<keyword attribute="Keyword" String="keywords"/>
+<keyword attribute="Type" String="types"/>
+<keyword attribute="Constant" String="constants"/>
+<HlCHex attribute="Number"/>
+<RegExpr attribute="Number" String="\b0[bB][01_]+\w*"/>
+<Float attribute="Number"/>
+<RegExpr attribute="Number" String="\b\d[\d_]*[A-Za-z]{0,3}\d*\b"/>
+<RegExpr attribute="Function" String="\b[A-Za-z_]\w*(?=\s*\()"/>
+<RegExpr attribute="Type" String="\b[A-Z][A-Za-z0-9]*[a-z][A-Za-z0-9]*\b"/>
+<DetectIdentifier/>
+<DetectChar attribute="Operator" char="{" beginRegion="braces"/>
+<DetectChar attribute="Operator" char="}" endRegion="braces"/>
+<AnyChar attribute="Operator" String="+-*/%=&lt;&gt;!&amp;|^~?:.,;()[]{}@#\"/></context>
+<context name="Line" attribute="Comment" lineEndContext="#pop"><DetectSpaces/>
+<IncludeRules context="##Comments"/>
+<DetectIdentifier/></context>
+<context name="Str0" attribute="String" lineEndContext="#pop"><RegExpr attribute="Escape" String="\\."/>
+<DetectChar attribute="String" context="#pop" char="&quot;"/></context>
+<context name="Str1" attribute="String" lineEndContext="#pop"><RegExpr attribute="Escape" String="\\."/>
+<DetectChar attribute="String" context="#pop" char="'"/></context>
+<context name="Triple0" attribute="String" lineEndContext="#stay"><RegExpr attribute="Escape" String="\\."/>
+<StringDetect attribute="String" context="#pop" String="&quot;&quot;&quot;" endRegion="Triple0"/></context>
+<context name="Triple1" attribute="String" lineEndContext="#stay"><RegExpr attribute="Escape" String="\\."/>
+<StringDetect attribute="String" context="#pop" String="'''" endRegion="Triple1"/></context>
+<context name="Tick" attribute="String" lineEndContext="#stay"><RegExpr attribute="Escape" String="\\."/>
+<DetectChar attribute="String" context="#pop" char="`"/></context>
+</contexts><itemDatas>
+<itemData name="Normal Text" defStyleNum="dsNormal" spellChecking="false"/>
+<itemData name="Keyword" defStyleNum="dsControlFlow" spellChecking="false"/>
+<itemData name="Type" defStyleNum="dsDataType" spellChecking="false"/>
+<itemData name="Constant" defStyleNum="dsConstant" spellChecking="false"/>
+<itemData name="Comment" defStyleNum="dsComment"/>
+<itemData name="String" defStyleNum="dsString"/>
+<itemData name="Escape" defStyleNum="dsSpecialChar" spellChecking="false"/>
+<itemData name="Number" defStyleNum="dsDecVal" spellChecking="false"/>
+<itemData name="Function" defStyleNum="dsFunction" spellChecking="false"/>
+<itemData name="Operator" defStyleNum="dsOperator" spellChecking="false"/>
+<itemData name="Attribute" defStyleNum="dsAttribute" spellChecking="false"/>
+<itemData name="Variable" defStyleNum="dsVariable" spellChecking="false"/>
+<itemData name="Preprocessor" defStyleNum="dsPreprocessor" spellChecking="false"/>
+<itemData name="Region" defStyleNum="dsRegionMarker" spellChecking="false"/>
+</itemDatas></highlighting><general>
+<comments><comment name="singleLine" start="#"/></comments>
+<keywords casesensitive="1" weakDeliminator="!-" additionalDeliminator="@"/></general></language>

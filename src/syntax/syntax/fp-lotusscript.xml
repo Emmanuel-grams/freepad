@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE language>
+<language name="LotusScript" section="Scripts" version="1" kateversion="5.79" extensions="*.lss" casesensitive="0" author="Freepad" license="MIT" priority="2">
+<highlighting>
+<list name="keywords"><item>And</item><item>As</item><item>Call</item><item>Case</item><item>Class</item><item>Const</item><item>Dim</item><item>Do</item><item>Else</item><item>ElseIf</item><item>End</item><item>Exit</item><item>For</item><item>Forall</item><item>Function</item><item>GoTo</item><item>If</item><item>In</item><item>Is</item><item>Let</item><item>Loop</item><item>Mod</item><item>New</item><item>Next</item><item>Not</item><item>On</item><item>Error</item><item>Option</item><item>Public</item><item>Or</item><item>Print</item><item>Private</item><item>Property</item><item>ReDim</item><item>Resume</item><item>Return</item><item>Select</item><item>Set</item><item>Static</item><item>Step</item><item>Sub</item><item>Then</item><item>To</item><item>Type</item><item>Until</item><item>Use</item><item>Wend</item><item>While</item><item>With</item><item>Xor</item></list>
+<list name="types"><item>Boolean</item><item>Byte</item><item>Currency</item><item>Double</item><item>Integer</item><item>Long</item><item>Single</item><item>String</item><item>Variant</item><item>NotesSession</item><item>NotesDatabase</item><item>NotesDocument</item></list>
+<list name="constants"><item>True</item><item>False</item><item>Nothing</item><item>Null</item><item>Empty</item></list>
+<contexts>
+<context name="Normal" attribute="Normal Text" lineEndContext="#stay"><DetectSpaces/>
+<RegExpr attribute="Preprocessor" String="#\s*[A-Za-z_]\w*" firstNonSpace="1"/>
+<RegExpr attribute="Preprocessor" String="#[A-Za-z_]\w*"/>
+<StringDetect attribute="Comment" context="Line" String="'"/>
+<DetectChar attribute="String" context="Str0" char="&quot;"/>
+<keyword attribute="Keyword" String="keywords"/>
+<keyword attribute="Type" String="types"/>
+<keyword attribute="Constant" String="constants"/>
+<HlCHex attribute="Number"/>
+<RegExpr attribute="Number" String="\b0[bB][01_]+\w*"/>
+<Float attribute="Number"/>
+<RegExpr attribute="Number" String="\b\d[\d_]*[A-Za-z]{0,3}\d*\b"/>
+<RegExpr attribute="Function" String="\b[A-Za-z_]\w*(?=\s*\()"/>
+<RegExpr attribute="Type" String="\b[A-Z][A-Za-z0-9]*[a-z][A-Za-z0-9]*\b"/>
+<DetectIdentifier/>
+<AnyChar attribute="Operator" String="+-*/%=&lt;&gt;!&amp;|^~?:.,;()[]{}@#\"/></context>
+<context name="Line" attribute="Comment" lineEndContext="#pop"><DetectSpaces/>
+<IncludeRules context="##Comments"/>
+<DetectIdentifier/></context>
+<context name="Str0" attribute="String" lineEndContext="#pop"><Detect2Chars attribute="Escape" char="&quot;" char1="&quot;"/>
+<DetectChar attribute="String" context="#pop" char="&quot;"/></context>
+<context name="Triple0" attribute="String" lineEndContext="#stay"><RegExpr attribute="Escape" String="\\."/>
+<StringDetect attribute="String" context="#pop" String="&quot;&quot;&quot;" endRegion="Triple0"/></context>
+<context name="Triple1" attribute="String" lineEndContext="#stay"><RegExpr attribute="Escape" String="\\."/>
+<StringDetect attribute="String" context="#pop" String="'''" endRegion="Triple1"/></context>
+<context name="Tick" attribute="String" lineEndContext="#stay"><RegExpr attribute="Escape" String="\\."/>
+<DetectChar attribute="String" context="#pop" char="`"/></context>
+</contexts><itemDatas>
+<itemData name="Normal Text" defStyleNum="dsNormal" spellChecking="false"/>
+<itemData name="Keyword" defStyleNum="dsControlFlow" spellChecking="false"/>
+<itemData name="Type" defStyleNum="dsDataType" spellChecking="false"/>
+<itemData name="Constant" defStyleNum="dsConstant" spellChecking="false"/>
+<itemData name="Comment" defStyleNum="dsComment"/>
+<itemData name="String" defStyleNum="dsString"/>
+<itemData name="Escape" defStyleNum="dsSpecialChar" spellChecking="false"/>
+<itemData name="Number" defStyleNum="dsDecVal" spellChecking="false"/>
+<itemData name="Function" defStyleNum="dsFunction" spellChecking="false"/>
+<itemData name="Operator" defStyleNum="dsOperator" spellChecking="false"/>
+<itemData name="Attribute" defStyleNum="dsAttribute" spellChecking="false"/>
+<itemData name="Variable" defStyleNum="dsVariable" spellChecking="false"/>
+<itemData name="Preprocessor" defStyleNum="dsPreprocessor" spellChecking="false"/>
+<itemData name="Region" defStyleNum="dsRegionMarker" spellChecking="false"/>
+</itemDatas></highlighting><general>
+<comments><comment name="singleLine" start="'"/></comments>
+<keywords casesensitive="0" weakDeliminator="!-" additionalDeliminator="@"/></general></language>

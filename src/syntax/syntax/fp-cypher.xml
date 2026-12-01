@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE language>
+<language name="Cypher" section="Database" version="1" kateversion="5.79" extensions="*.cypher;*.cql.neo" casesensitive="0" author="Freepad" license="MIT" priority="2">
+<highlighting>
+<list name="keywords"><item>ALL</item><item>AND</item><item>AS</item><item>ASC</item><item>BY</item><item>CALL</item><item>CASE</item><item>CONTAINS</item><item>CREATE</item><item>DELETE</item><item>DESC</item><item>DETACH</item><item>DISTINCT</item><item>ELSE</item><item>END</item><item>ENDS</item><item>EXISTS</item><item>FOREACH</item><item>IN</item><item>IS</item><item>LIMIT</item><item>MATCH</item><item>MERGE</item><item>NOT</item><item>NULL</item><item>ON</item><item>OPTIONAL</item><item>OR</item><item>ORDER</item><item>REMOVE</item><item>RETURN</item><item>SET</item><item>SKIP</item><item>STARTS</item><item>THEN</item><item>UNION</item><item>UNWIND</item><item>USING</item><item>WHEN</item><item>WHERE</item><item>WITH</item><item>XOR</item><item>YIELD</item></list>
+<list name="types"><item>count</item><item>sum</item><item>avg</item><item>min</item><item>max</item><item>collect</item><item>size</item><item>length</item><item>type</item><item>id</item><item>labels</item><item>keys</item><item>nodes</item><item>relationships</item><item>range</item><item>toInteger</item><item>toString</item></list>
+<list name="constants"><item>true</item><item>false</item><item>null</item></list>
+<contexts>
+<context name="Normal" attribute="Normal Text" lineEndContext="#stay"><DetectSpaces/>
+<StringDetect attribute="Comment" context="Block0" String="/*" beginRegion="Comment0"/>
+<StringDetect attribute="Comment" context="Line" String="//"/>
+<DetectChar attribute="String" context="Str0" char="&quot;"/>
+<DetectChar attribute="String" context="Str1" char="'"/>
+<keyword attribute="Keyword" String="keywords"/>
+<keyword attribute="Type" String="types"/>
+<keyword attribute="Constant" String="constants"/>
+<HlCHex attribute="Number"/>
+<RegExpr attribute="Number" String="\b0[bB][01_]+\w*"/>
+<Float attribute="Number"/>
+<RegExpr attribute="Number" String="\b\d[\d_]*[A-Za-z]{0,3}\d*\b"/>
+<RegExpr attribute="Function" String="\b[A-Za-z_]\w*(?=\s*\()"/>
+<RegExpr attribute="Type" String="\b[A-Z][A-Za-z0-9]*[a-z][A-Za-z0-9]*\b"/>
+<DetectIdentifier/>
+<DetectChar attribute="Operator" char="{" beginRegion="braces"/>
+<DetectChar attribute="Operator" char="}" endRegion="braces"/>
+<AnyChar attribute="Operator" String="+-*/%=&lt;&gt;!&amp;|^~?:.,;()[]{}@#\"/></context>
+<context name="Line" attribute="Comment" lineEndContext="#pop"><DetectSpaces/>
+<IncludeRules context="##Comments"/>
+<DetectIdentifier/></context>
+<context name="Block0" attribute="Comment" lineEndContext="#stay"><DetectSpaces/>
+<StringDetect attribute="Comment" context="#pop" String="*/" endRegion="Comment0"/>
+<IncludeRules context="##Comments"/>
+<DetectIdentifier/></context>
+<context name="Str0" attribute="String" lineEndContext="#pop"><RegExpr attribute="Escape" String="\\."/>
+<DetectChar attribute="String" context="#pop" char="&quot;"/></context>
+<context name="Str1" attribute="String" lineEndContext="#pop"><RegExpr attribute="Escape" String="\\."/>
+<DetectChar attribute="String" context="#pop" char="'"/></context>
+<context name="Triple0" attribute="String" lineEndContext="#stay"><RegExpr attribute="Escape" String="\\."/>
+<StringDetect attribute="String" context="#pop" String="&quot;&quot;&quot;" endRegion="Triple0"/></context>
+<context name="Triple1" attribute="String" lineEndContext="#stay"><RegExpr attribute="Escape" String="\\."/>
+<StringDetect attribute="String" context="#pop" String="'''" endRegion="Triple1"/></context>
+<context name="Tick" attribute="String" lineEndContext="#stay"><RegExpr attribute="Escape" String="\\."/>
+<DetectChar attribute="String" context="#pop" char="`"/></context>
+</contexts><itemDatas>
+<itemData name="Normal Text" defStyleNum="dsNormal" spellChecking="false"/>
+<itemData name="Keyword" defStyleNum="dsControlFlow" spellChecking="false"/>
+<itemData name="Type" defStyleNum="dsDataType" spellChecking="false"/>
+<itemData name="Constant" defStyleNum="dsConstant" spellChecking="false"/>
+<itemData name="Comment" defStyleNum="dsComment"/>
+<itemData name="String" defStyleNum="dsString"/>
+<itemData name="Escape" defStyleNum="dsSpecialChar" spellChecking="false"/>
+<itemData name="Number" defStyleNum="dsDecVal" spellChecking="false"/>
+<itemData name="Function" defStyleNum="dsFunction" spellChecking="false"/>
+<itemData name="Operator" defStyleNum="dsOperator" spellChecking="false"/>
+<itemData name="Attribute" defStyleNum="dsAttribute" spellChecking="false"/>
+<itemData name="Variable" defStyleNum="dsVariable" spellChecking="false"/>
+<itemData name="Preprocessor" defStyleNum="dsPreprocessor" spellChecking="false"/>
+<itemData name="Region" defStyleNum="dsRegionMarker" spellChecking="false"/>
+</itemDatas></highlighting><general>
+<comments><comment name="singleLine" start="//"/><comment name="multiLine" start="/*" end="*/"/></comments>
+<keywords casesensitive="0" weakDeliminator="!-" additionalDeliminator="@"/></general></language>

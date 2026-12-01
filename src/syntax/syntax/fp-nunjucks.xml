@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE language>
+<language name="Nunjucks" section="Markup" version="1" kateversion="5.79" extensions="*.njk" casesensitive="1" author="Freepad" license="MIT" priority="2">
+<highlighting>
+<list name="keywords"><item>if</item><item>elif</item><item>else</item><item>endif</item><item>for</item><item>endfor</item><item>in</item><item>set</item><item>endset</item><item>block</item><item>endblock</item><item>extends</item><item>include</item><item>import</item><item>from</item><item>macro</item><item>endmacro</item><item>call</item><item>endcall</item><item>filter</item><item>endfilter</item><item>raw</item><item>endraw</item><item>as</item><item>with</item><item>without</item><item>context</item><item>not</item><item>and</item><item>or</item><item>is</item></list>
+<list name="types"><item>loop</item><item>range</item><item>cycler</item><item>joiner</item></list>
+<list name="constants"><item>true</item><item>false</item><item>none</item></list>
+<contexts>
+<context name="Normal" attribute="Normal Text" lineEndContext="#stay"><RegExpr attribute="Preprocessor" context="Liquid" String="\{%-?|\{\{-?"/>
+<IncludeRules context="##HTML" includeAttrib="true"/></context>
+<context name="Expr" attribute="Normal Text" lineEndContext="#stay"><DetectChar attribute="Operator" context="Expr" char="{" beginRegion="expr"/>
+<DetectChar attribute="Operator" context="#pop" char="}" endRegion="expr"/>
+<RegExpr attribute="Keyword" String="[#:/@](if|else|each|await|then|catch|key|html|const|snippet|render|debug)\b"/>
+<IncludeRules context="##TypeScript" includeAttrib="true"/></context>
+<context name="Front" attribute="Normal Text" lineEndContext="#stay"><RegExpr attribute="Region" context="#pop" String="^---\s*$" column="0"/>
+<IncludeRules context="##TypeScript" includeAttrib="true"/></context>
+<context name="Ejs" attribute="Normal Text" lineEndContext="#stay"><RegExpr attribute="Preprocessor" context="#pop" String="[-_]?%&gt;"/>
+<IncludeRules context="##JavaScript" includeAttrib="true"/></context>
+<context name="Liquid" attribute="Normal Text" lineEndContext="#stay"><RegExpr attribute="Preprocessor" context="#pop" String="-?%\}|-?\}\}"/>
+<keyword attribute="Keyword" String="keywords"/>
+<keyword attribute="Type" String="types"/>
+<keyword attribute="Constant" String="constants"/>
+<RangeDetect attribute="String" char="&quot;" char1="&quot;"/>
+<RangeDetect attribute="String" char="'" char1="'"/>
+<Float attribute="Number"/>
+<Int attribute="Number"/>
+<RegExpr attribute="Function" String="\|\s*[a-z_]+"/>
+<DetectIdentifier/></context>
+<context name="BladeC" attribute="Comment" lineEndContext="#stay"><StringDetect attribute="Comment" context="#pop" String="--}}"/></context>
+<context name="BladeE" attribute="Normal Text" lineEndContext="#stay"><RegExpr attribute="Preprocessor" context="#pop" String="\}\}|!!\}"/>
+<IncludeRules context="##PHP/PHP" includeAttrib="true"/></context>
+<context name="Line" attribute="Comment" lineEndContext="#pop"><DetectSpaces/>
+<IncludeRules context="##Comments"/>
+<DetectIdentifier/></context>
+<context name="Block0" attribute="Comment" lineEndContext="#stay"><DetectSpaces/>
+<StringDetect attribute="Comment" context="#pop" String="--&gt;" endRegion="Comment0"/>
+<IncludeRules context="##Comments"/>
+<DetectIdentifier/></context>
+<context name="Str0" attribute="String" lineEndContext="#pop"><RegExpr attribute="Escape" String="\\."/>
+<DetectChar attribute="String" context="#pop" char="&quot;"/></context>
+<context name="Str1" attribute="String" lineEndContext="#pop"><RegExpr attribute="Escape" String="\\."/>
+<DetectChar attribute="String" context="#pop" char="'"/></context>
+<context name="Triple0" attribute="String" lineEndContext="#stay"><RegExpr attribute="Escape" String="\\."/>
+<StringDetect attribute="String" context="#pop" String="&quot;&quot;&quot;" endRegion="Triple0"/></context>
+<context name="Triple1" attribute="String" lineEndContext="#stay"><RegExpr attribute="Escape" String="\\."/>
+<StringDetect attribute="String" context="#pop" String="'''" endRegion="Triple1"/></context>
+<context name="Tick" attribute="String" lineEndContext="#stay"><RegExpr attribute="Escape" String="\\."/>
+<DetectChar attribute="String" context="#pop" char="`"/></context>
+</contexts><itemDatas>
+<itemData name="Normal Text" defStyleNum="dsNormal" spellChecking="false"/>
+<itemData name="Keyword" defStyleNum="dsControlFlow" spellChecking="false"/>
+<itemData name="Type" defStyleNum="dsDataType" spellChecking="false"/>
+<itemData name="Constant" defStyleNum="dsConstant" spellChecking="false"/>
+<itemData name="Comment" defStyleNum="dsComment"/>
+<itemData name="String" defStyleNum="dsString"/>
+<itemData name="Escape" defStyleNum="dsSpecialChar" spellChecking="false"/>
+<itemData name="Number" defStyleNum="dsDecVal" spellChecking="false"/>
+<itemData name="Function" defStyleNum="dsFunction" spellChecking="false"/>
+<itemData name="Operator" defStyleNum="dsOperator" spellChecking="false"/>
+<itemData name="Attribute" defStyleNum="dsAttribute" spellChecking="false"/>
+<itemData name="Variable" defStyleNum="dsVariable" spellChecking="false"/>
+<itemData name="Preprocessor" defStyleNum="dsPreprocessor" spellChecking="false"/>
+<itemData name="Region" defStyleNum="dsRegionMarker" spellChecking="false"/>
+</itemDatas></highlighting><general>
+<comments><comment name="multiLine" start="&lt;!--" end="--&gt;"/></comments>
+<keywords casesensitive="1" weakDeliminator="!-" additionalDeliminator="@"/></general></language>

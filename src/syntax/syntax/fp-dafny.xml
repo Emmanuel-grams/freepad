@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE language>
+<language name="Dafny" section="Sources" version="1" kateversion="5.79" extensions="*.dfy" casesensitive="1" author="Freepad" license="MIT" priority="2">
+<highlighting>
+<list name="keywords"><item>abstract</item><item>allocated</item><item>assert</item><item>assume</item><item>as</item><item>break</item><item>by</item><item>calc</item><item>case</item><item>class</item><item>codatatype</item><item>constructor</item><item>copredicate</item><item>datatype</item><item>decreases</item><item>else</item><item>ensures</item><item>exists</item><item>export</item><item>extends</item><item>forall</item><item>fresh</item><item>function</item><item>ghost</item><item>if</item><item>import</item><item>in</item><item>include</item><item>inductive</item><item>invariant</item><item>is</item><item>iterator</item><item>label</item><item>least</item><item>lemma</item><item>match</item><item>method</item><item>modifies</item><item>modify</item><item>module</item><item>newtype</item><item>old</item><item>opened</item><item>predicate</item><item>print</item><item>provides</item><item>reads</item><item>refines</item><item>requires</item><item>return</item><item>returns</item><item>reveal</item><item>reveals</item><item>static</item><item>then</item><item>this</item><item>trait</item><item>twostate</item><item>type</item><item>var</item><item>while</item><item>witness</item><item>yield</item><item>yields</item></list>
+<list name="types"><item>int</item><item>nat</item><item>real</item><item>bool</item><item>char</item><item>string</item><item>seq</item><item>set</item><item>map</item><item>multiset</item><item>object</item><item>ORDINAL</item><item>array</item></list>
+<list name="constants"><item>true</item><item>false</item><item>null</item></list>
+<contexts>
+<context name="Normal" attribute="Normal Text" lineEndContext="#stay"><DetectSpaces/>
+<StringDetect attribute="Comment" context="Block0" String="/*" beginRegion="Comment0"/>
+<StringDetect attribute="Comment" context="Line" String="//"/>
+<DetectChar attribute="String" context="Str0" char="&quot;"/>
+<DetectChar attribute="String" context="Str1" char="'"/>
+<keyword attribute="Keyword" String="keywords"/>
+<keyword attribute="Type" String="types"/>
+<keyword attribute="Constant" String="constants"/>
+<HlCHex attribute="Number"/>
+<RegExpr attribute="Number" String="\b0[bB][01_]+\w*"/>
+<Float attribute="Number"/>
+<RegExpr attribute="Number" String="\b\d[\d_]*[A-Za-z]{0,3}\d*\b"/>
+<RegExpr attribute="Function" String="\b[A-Za-z_]\w*(?=\s*\()"/>
+<RegExpr attribute="Type" String="\b[A-Z][A-Za-z0-9]*[a-z][A-Za-z0-9]*\b"/>
+<DetectIdentifier/>
+<DetectChar attribute="Operator" char="{" beginRegion="braces"/>
+<DetectChar attribute="Operator" char="}" endRegion="braces"/>
+<AnyChar attribute="Operator" String="+-*/%=&lt;&gt;!&amp;|^~?:.,;()[]{}@#\"/></context>
+<context name="Line" attribute="Comment" lineEndContext="#pop"><DetectSpaces/>
+<IncludeRules context="##Comments"/>
+<DetectIdentifier/></context>
+<context name="Block0" attribute="Comment" lineEndContext="#stay"><DetectSpaces/>
+<StringDetect attribute="Comment" context="#pop" String="*/" endRegion="Comment0"/>
+<IncludeRules context="##Comments"/>
+<DetectIdentifier/></context>
+<context name="Str0" attribute="String" lineEndContext="#pop"><RegExpr attribute="Escape" String="\\."/>
+<DetectChar attribute="String" context="#pop" char="&quot;"/></context>
+<context name="Str1" attribute="String" lineEndContext="#pop"><RegExpr attribute="Escape" String="\\."/>
+<DetectChar attribute="String" context="#pop" char="'"/></context>
+<context name="Triple0" attribute="String" lineEndContext="#stay"><RegExpr attribute="Escape" String="\\."/>
+<StringDetect attribute="String" context="#pop" String="&quot;&quot;&quot;" endRegion="Triple0"/></context>
+<context name="Triple1" attribute="String" lineEndContext="#stay"><RegExpr attribute="Escape" String="\\."/>
+<StringDetect attribute="String" context="#pop" String="'''" endRegion="Triple1"/></context>
+<context name="Tick" attribute="String" lineEndContext="#stay"><RegExpr attribute="Escape" String="\\."/>
+<DetectChar attribute="String" context="#pop" char="`"/></context>
+</contexts><itemDatas>
+<itemData name="Normal Text" defStyleNum="dsNormal" spellChecking="false"/>
+<itemData name="Keyword" defStyleNum="dsControlFlow" spellChecking="false"/>
+<itemData name="Type" defStyleNum="dsDataType" spellChecking="false"/>
+<itemData name="Constant" defStyleNum="dsConstant" spellChecking="false"/>
+<itemData name="Comment" defStyleNum="dsComment"/>
+<itemData name="String" defStyleNum="dsString"/>
+<itemData name="Escape" defStyleNum="dsSpecialChar" spellChecking="false"/>
+<itemData name="Number" defStyleNum="dsDecVal" spellChecking="false"/>
+<itemData name="Function" defStyleNum="dsFunction" spellChecking="false"/>
+<itemData name="Operator" defStyleNum="dsOperator" spellChecking="false"/>
+<itemData name="Attribute" defStyleNum="dsAttribute" spellChecking="false"/>
+<itemData name="Variable" defStyleNum="dsVariable" spellChecking="false"/>
+<itemData name="Preprocessor" defStyleNum="dsPreprocessor" spellChecking="false"/>
+<itemData name="Region" defStyleNum="dsRegionMarker" spellChecking="false"/>
+</itemDatas></highlighting><general>
+<comments><comment name="singleLine" start="//"/><comment name="multiLine" start="/*" end="*/"/></comments>
+<keywords casesensitive="1" weakDeliminator="!-" additionalDeliminator="@"/></general></language>

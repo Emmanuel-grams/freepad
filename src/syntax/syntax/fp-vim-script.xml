@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE language>
+<language name="Vim Script" section="Scripts" version="1" kateversion="5.79" extensions="*.vim;*.vimrc;.vimrc;_vimrc;.gvimrc" casesensitive="1" author="Freepad" license="MIT" priority="2">
+<highlighting>
+<list name="keywords"><item>if</item><item>else</item><item>elseif</item><item>endif</item><item>for</item><item>endfor</item><item>while</item><item>endwhile</item><item>function</item><item>endfunction</item><item>return</item><item>call</item><item>let</item><item>unlet</item><item>const</item><item>try</item><item>catch</item><item>finally</item><item>endtry</item><item>throw</item><item>execute</item><item>echo</item><item>echom</item><item>echoerr</item><item>normal</item><item>set</item><item>setlocal</item><item>setglobal</item><item>map</item><item>nmap</item><item>vmap</item><item>imap</item><item>noremap</item><item>nnoremap</item><item>vnoremap</item><item>inoremap</item><item>xnoremap</item><item>autocmd</item><item>augroup</item><item>command</item><item>highlight</item><item>syntax</item><item>filetype</item><item>source</item><item>runtime</item><item>finish</item><item>break</item><item>continue</item><item>def</item><item>enddef</item><item>import</item><item>export</item><item>vim9script</item><item>var</item><item>final</item><item>class</item><item>endclass</item></list>
+<list name="types"><item>has</item><item>exists</item><item>expand</item><item>len</item><item>line</item><item>col</item><item>getline</item><item>setline</item><item>append</item><item>search</item><item>substitute</item><item>matchstr</item><item>split</item><item>join</item><item>map</item><item>filter</item><item>sort</item><item>system</item><item>string</item><item>printf</item><item>empty</item><item>get</item><item>keys</item><item>values</item><item>type</item><item>range</item><item>bufnr</item><item>winnr</item></list>
+<list name="constants"><item>v:true</item><item>v:false</item><item>v:null</item></list>
+<contexts>
+<context name="Normal" attribute="Normal Text" lineEndContext="#stay"><DetectSpaces/>
+<StringDetect attribute="Comment" context="Line" String="&quot;" firstNonSpace="1"/>
+<DetectChar attribute="String" context="Str0" char="&quot;"/>
+<DetectChar attribute="String" context="Str1" char="'"/>
+<keyword attribute="Keyword" String="keywords"/>
+<keyword attribute="Type" String="types"/>
+<keyword attribute="Constant" String="constants"/>
+<HlCHex attribute="Number"/>
+<RegExpr attribute="Number" String="\b0[bB][01_]+\w*"/>
+<Float attribute="Number"/>
+<RegExpr attribute="Number" String="\b\d[\d_]*[A-Za-z]{0,3}\d*\b"/>
+<RegExpr attribute="Function" String="\b[A-Za-z_]\w*(?=\s*\()"/>
+<RegExpr attribute="Type" String="\b[A-Z][A-Za-z0-9]*[a-z][A-Za-z0-9]*\b"/>
+<DetectIdentifier/>
+<AnyChar attribute="Operator" String="+-*/%=&lt;&gt;!&amp;|^~?:.,;()[]{}@#\"/></context>
+<context name="Line" attribute="Comment" lineEndContext="#pop"><DetectSpaces/>
+<IncludeRules context="##Comments"/>
+<DetectIdentifier/></context>
+<context name="Str0" attribute="String" lineEndContext="#pop"><RegExpr attribute="Escape" String="\\."/>
+<DetectChar attribute="String" context="#pop" char="&quot;"/></context>
+<context name="Str1" attribute="String" lineEndContext="#pop"><RegExpr attribute="Escape" String="\\."/>
+<DetectChar attribute="String" context="#pop" char="'"/></context>
+<context name="Triple0" attribute="String" lineEndContext="#stay"><RegExpr attribute="Escape" String="\\."/>
+<StringDetect attribute="String" context="#pop" String="&quot;&quot;&quot;" endRegion="Triple0"/></context>
+<context name="Triple1" attribute="String" lineEndContext="#stay"><RegExpr attribute="Escape" String="\\."/>
+<StringDetect attribute="String" context="#pop" String="'''" endRegion="Triple1"/></context>
+<context name="Tick" attribute="String" lineEndContext="#stay"><RegExpr attribute="Escape" String="\\."/>
+<DetectChar attribute="String" context="#pop" char="`"/></context>
+</contexts><itemDatas>
+<itemData name="Normal Text" defStyleNum="dsNormal" spellChecking="false"/>
+<itemData name="Keyword" defStyleNum="dsControlFlow" spellChecking="false"/>
+<itemData name="Type" defStyleNum="dsDataType" spellChecking="false"/>
+<itemData name="Constant" defStyleNum="dsConstant" spellChecking="false"/>
+<itemData name="Comment" defStyleNum="dsComment"/>
+<itemData name="String" defStyleNum="dsString"/>
+<itemData name="Escape" defStyleNum="dsSpecialChar" spellChecking="false"/>
+<itemData name="Number" defStyleNum="dsDecVal" spellChecking="false"/>
+<itemData name="Function" defStyleNum="dsFunction" spellChecking="false"/>
+<itemData name="Operator" defStyleNum="dsOperator" spellChecking="false"/>
+<itemData name="Attribute" defStyleNum="dsAttribute" spellChecking="false"/>
+<itemData name="Variable" defStyleNum="dsVariable" spellChecking="false"/>
+<itemData name="Preprocessor" defStyleNum="dsPreprocessor" spellChecking="false"/>
+<itemData name="Region" defStyleNum="dsRegionMarker" spellChecking="false"/>
+</itemDatas></highlighting><general>
+<comments><comment name="singleLine" start="&quot;"/></comments>
+<folding indentationsensitive="1"/>
+<keywords casesensitive="1" weakDeliminator="!-" additionalDeliminator="@"/></general></language>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE language>
+<language name="Mojo" section="Sources" version="1" kateversion="5.79" extensions="*.mojo;*.🔥" casesensitive="1" author="Freepad" license="MIT" priority="2">
+<highlighting>
+<list name="keywords"><item>alias</item><item>and</item><item>as</item><item>assert</item><item>async</item><item>await</item><item>break</item><item>class</item><item>comptime</item><item>continue</item><item>def</item><item>del</item><item>elif</item><item>else</item><item>except</item><item>finally</item><item>fn</item><item>for</item><item>from</item><item>global</item><item>if</item><item>import</item><item>in</item><item>inout</item><item>is</item><item>lambda</item><item>let</item><item>match</item><item>not</item><item>or</item><item>owned</item><item>borrowed</item><item>mut</item><item>read</item><item>ref</item><item>out</item><item>pass</item><item>raise</item><item>raises</item><item>return</item><item>struct</item><item>trait</item><item>try</item><item>var</item><item>while</item><item>with</item><item>yield</item></list>
+<list name="types"><item>Int</item><item>Float64</item><item>Float32</item><item>String</item><item>Bool</item><item>List</item><item>Dict</item><item>Optional</item><item>SIMD</item><item>DType</item><item>Tensor</item><item>Pointer</item><item>print</item><item>len</item><item>range</item><item>object</item><item>Error</item></list>
+<list name="constants"><item>True</item><item>False</item><item>None</item><item>self</item><item>Self</item></list>
+<contexts>
+<context name="Normal" attribute="Normal Text" lineEndContext="#stay"><DetectSpaces/>
+<StringDetect attribute="Comment" context="Line" String="#"/>
+<StringDetect attribute="String" context="Triple0" String="&quot;&quot;&quot;" beginRegion="Triple0"/>
+<StringDetect attribute="String" context="Triple1" String="'''" beginRegion="Triple1"/>
+<DetectChar attribute="String" context="Str0" char="&quot;"/>
+<DetectChar attribute="String" context="Str1" char="'"/>
+<RegExpr attribute="Attribute" String="@[A-Za-z_][\w.]*"/>
+<keyword attribute="Keyword" String="keywords"/>
+<keyword attribute="Type" String="types"/>
+<keyword attribute="Constant" String="constants"/>
+<HlCHex attribute="Number"/>
+<RegExpr attribute="Number" String="\b0[bB][01_]+\w*"/>
+<Float attribute="Number"/>
+<RegExpr attribute="Number" String="\b\d[\d_]*[A-Za-z]{0,3}\d*\b"/>
+<RegExpr attribute="Function" String="\b[A-Za-z_]\w*(?=\s*\()"/>
+<RegExpr attribute="Type" String="\b[A-Z][A-Za-z0-9]*[a-z][A-Za-z0-9]*\b"/>
+<DetectIdentifier/>
+<DetectChar attribute="Operator" char="{" beginRegion="braces"/>
+<DetectChar attribute="Operator" char="}" endRegion="braces"/>
+<AnyChar attribute="Operator" String="+-*/%=&lt;&gt;!&amp;|^~?:.,;()[]{}@#\"/></context>
+<context name="Line" attribute="Comment" lineEndContext="#pop"><DetectSpaces/>
+<IncludeRules context="##Comments"/>
+<DetectIdentifier/></context>
+<context name="Str0" attribute="String" lineEndContext="#pop"><RegExpr attribute="Escape" String="\\."/>
+<DetectChar attribute="String" context="#pop" char="&quot;"/></context>
+<context name="Str1" attribute="String" lineEndContext="#pop"><RegExpr attribute="Escape" String="\\."/>
+<DetectChar attribute="String" context="#pop" char="'"/></context>
+<context name="Triple0" attribute="String" lineEndContext="#stay"><RegExpr attribute="Escape" String="\\."/>
+<StringDetect attribute="String" context="#pop" String="&quot;&quot;&quot;" endRegion="Triple0"/></context>
+<context name="Triple1" attribute="String" lineEndContext="#stay"><RegExpr attribute="Escape" String="\\."/>
+<StringDetect attribute="String" context="#pop" String="'''" endRegion="Triple1"/></context>
+<context name="Tick" attribute="String" lineEndContext="#stay"><RegExpr attribute="Escape" String="\\."/>
+<DetectChar attribute="String" context="#pop" char="`"/></context>
+</contexts><itemDatas>
+<itemData name="Normal Text" defStyleNum="dsNormal" spellChecking="false"/>
+<itemData name="Keyword" defStyleNum="dsControlFlow" spellChecking="false"/>
+<itemData name="Type" defStyleNum="dsDataType" spellChecking="false"/>
+<itemData name="Constant" defStyleNum="dsConstant" spellChecking="false"/>
+<itemData name="Comment" defStyleNum="dsComment"/>
+<itemData name="String" defStyleNum="dsString"/>
+<itemData name="Escape" defStyleNum="dsSpecialChar" spellChecking="false"/>
+<itemData name="Number" defStyleNum="dsDecVal" spellChecking="false"/>
+<itemData name="Function" defStyleNum="dsFunction" spellChecking="false"/>
+<itemData name="Operator" defStyleNum="dsOperator" spellChecking="false"/>
+<itemData name="Attribute" defStyleNum="dsAttribute" spellChecking="false"/>
+<itemData name="Variable" defStyleNum="dsVariable" spellChecking="false"/>
+<itemData name="Preprocessor" defStyleNum="dsPreprocessor" spellChecking="false"/>
+<itemData name="Region" defStyleNum="dsRegionMarker" spellChecking="false"/>
+</itemDatas></highlighting><general>
+<comments><comment name="singleLine" start="#"/></comments>
+<folding indentationsensitive="1"/>
+<keywords casesensitive="1" weakDeliminator="!-" additionalDeliminator="@"/></general></language>

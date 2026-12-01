@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE language>
+<language name="Coq" section="Scientific" version="1" kateversion="5.79" extensions="*.v.coq;*.coq" casesensitive="1" author="Freepad" license="MIT" priority="2">
+<highlighting>
+<list name="keywords"><item>Abort</item><item>About</item><item>Admitted</item><item>Arguments</item><item>Axiom</item><item>Canonical</item><item>Check</item><item>Class</item><item>Coercion</item><item>CoFixpoint</item><item>CoInductive</item><item>Compute</item><item>Corollary</item><item>Context</item><item>Declare</item><item>Defined</item><item>Definition</item><item>End</item><item>Eval</item><item>Example</item><item>Existing</item><item>Export</item><item>Extraction</item><item>Fact</item><item>Fixpoint</item><item>Function</item><item>Generalizable</item><item>Global</item><item>Goal</item><item>Hint</item><item>Hypothesis</item><item>Implicit</item><item>Import</item><item>Inductive</item><item>Instance</item><item>Lemma</item><item>Let</item><item>Local</item><item>Ltac</item><item>Module</item><item>Next</item><item>Notation</item><item>Obligation</item><item>Open</item><item>Parameter</item><item>Print</item><item>Program</item><item>Proof</item><item>Proposition</item><item>Qed</item><item>Record</item><item>Remark</item><item>Require</item><item>Reserved</item><item>Scope</item><item>Search</item><item>Section</item><item>Set</item><item>Structure</item><item>Theorem</item><item>Variable</item><item>as</item><item>at</item><item>cofix</item><item>else</item><item>end</item><item>exists</item><item>fix</item><item>for</item><item>forall</item><item>fun</item><item>if</item><item>in</item><item>let</item><item>match</item><item>return</item><item>then</item><item>where</item><item>with</item><item>intros</item><item>apply</item><item>rewrite</item><item>simpl</item><item>reflexivity</item><item>induction</item><item>destruct</item><item>auto</item><item>exact</item><item>split</item><item>left</item><item>right</item><item>unfold</item><item>assumption</item><item>inversion</item></list>
+<list name="types"><item>Prop</item><item>Set</item><item>Type</item><item>nat</item><item>bool</item><item>list</item><item>option</item><item>Z</item><item>string</item><item>unit</item></list>
+<list name="constants"><item>true</item><item>false</item><item>None</item><item>Some</item><item>nil</item></list>
+<contexts>
+<context name="Normal" attribute="Normal Text" lineEndContext="#stay"><DetectSpaces/>
+<StringDetect attribute="Comment" context="Block0" String="(*" beginRegion="Comment0"/>
+<DetectChar attribute="String" context="Str0" char="&quot;"/>
+<keyword attribute="Keyword" String="keywords"/>
+<keyword attribute="Type" String="types"/>
+<keyword attribute="Constant" String="constants"/>
+<HlCHex attribute="Number"/>
+<RegExpr attribute="Number" String="\b0[bB][01_]+\w*"/>
+<Float attribute="Number"/>
+<RegExpr attribute="Number" String="\b\d[\d_]*[A-Za-z]{0,3}\d*\b"/>
+<RegExpr attribute="Function" String="\b[A-Za-z_]\w*(?=\s*\()"/>
+<RegExpr attribute="Type" String="\b[A-Z][A-Za-z0-9]*[a-z][A-Za-z0-9]*\b"/>
+<DetectIdentifier/>
+<AnyChar attribute="Operator" String="+-*/%=&lt;&gt;!&amp;|^~?:.,;()[]{}@#\"/></context>
+<context name="Line" attribute="Comment" lineEndContext="#pop"><DetectSpaces/>
+<IncludeRules context="##Comments"/>
+<DetectIdentifier/></context>
+<context name="Block0" attribute="Comment" lineEndContext="#stay"><DetectSpaces/>
+<StringDetect attribute="Comment" context="#pop" String="*)" endRegion="Comment0"/>
+<IncludeRules context="##Comments"/>
+<DetectIdentifier/></context>
+<context name="Str0" attribute="String" lineEndContext="#pop"><RegExpr attribute="Escape" String="\\."/>
+<DetectChar attribute="String" context="#pop" char="&quot;"/></context>
+<context name="Triple0" attribute="String" lineEndContext="#stay"><RegExpr attribute="Escape" String="\\."/>
+<StringDetect attribute="String" context="#pop" String="&quot;&quot;&quot;" endRegion="Triple0"/></context>
+<context name="Triple1" attribute="String" lineEndContext="#stay"><RegExpr attribute="Escape" String="\\."/>
+<StringDetect attribute="String" context="#pop" String="'''" endRegion="Triple1"/></context>
+<context name="Tick" attribute="String" lineEndContext="#stay"><RegExpr attribute="Escape" String="\\."/>
+<DetectChar attribute="String" context="#pop" char="`"/></context>
+</contexts><itemDatas>
+<itemData name="Normal Text" defStyleNum="dsNormal" spellChecking="false"/>
+<itemData name="Keyword" defStyleNum="dsControlFlow" spellChecking="false"/>
+<itemData name="Type" defStyleNum="dsDataType" spellChecking="false"/>
+<itemData name="Constant" defStyleNum="dsConstant" spellChecking="false"/>
+<itemData name="Comment" defStyleNum="dsComment"/>
+<itemData name="String" defStyleNum="dsString"/>
+<itemData name="Escape" defStyleNum="dsSpecialChar" spellChecking="false"/>
+<itemData name="Number" defStyleNum="dsDecVal" spellChecking="false"/>
+<itemData name="Function" defStyleNum="dsFunction" spellChecking="false"/>
+<itemData name="Operator" defStyleNum="dsOperator" spellChecking="false"/>
+<itemData name="Attribute" defStyleNum="dsAttribute" spellChecking="false"/>
+<itemData name="Variable" defStyleNum="dsVariable" spellChecking="false"/>
+<itemData name="Preprocessor" defStyleNum="dsPreprocessor" spellChecking="false"/>
+<itemData name="Region" defStyleNum="dsRegionMarker" spellChecking="false"/>
+</itemDatas></highlighting><general>
+<comments><comment name="multiLine" start="(*" end="*)"/></comments>
+<keywords casesensitive="1" weakDeliminator="!-" additionalDeliminator="@"/></general></language>

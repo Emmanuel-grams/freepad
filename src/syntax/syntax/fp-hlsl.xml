@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE language>
+<language name="HLSL" section="3D" version="1" kateversion="5.79" extensions="*.hlsl;*.hlsli;*.fx;*.fxh" casesensitive="1" author="Freepad" license="MIT" priority="2">
+<highlighting>
+<list name="keywords"><item>AppendStructuredBuffer</item><item>Buffer</item><item>cbuffer</item><item>tbuffer</item><item>break</item><item>case</item><item>centroid</item><item>class</item><item>column_major</item><item>compile</item><item>const</item><item>continue</item><item>default</item><item>discard</item><item>do</item><item>else</item><item>export</item><item>extern</item><item>for</item><item>groupshared</item><item>if</item><item>in</item><item>inline</item><item>inout</item><item>interface</item><item>linear</item><item>namespace</item><item>nointerpolation</item><item>noperspective</item><item>numthreads</item><item>out</item><item>packoffset</item><item>pass</item><item>precise</item><item>register</item><item>return</item><item>row_major</item><item>sample</item><item>shared</item><item>static</item><item>struct</item><item>switch</item><item>technique</item><item>typedef</item><item>uniform</item><item>volatile</item><item>while</item></list>
+<list name="types"><item>bool</item><item>int</item><item>uint</item><item>dword</item><item>half</item><item>float</item><item>double</item><item>float2</item><item>float3</item><item>float4</item><item>float2x2</item><item>float3x3</item><item>float4x4</item><item>int2</item><item>int3</item><item>int4</item><item>uint2</item><item>uint3</item><item>uint4</item><item>min16float</item><item>Texture2D</item><item>Texture3D</item><item>TextureCube</item><item>SamplerState</item><item>RWTexture2D</item><item>StructuredBuffer</item><item>RWStructuredBuffer</item><item>void</item><item>matrix</item><item>vector</item><item>abs</item><item>clamp</item><item>cos</item><item>cross</item><item>dot</item><item>lerp</item><item>max</item><item>min</item><item>mul</item><item>normalize</item><item>pow</item><item>saturate</item><item>sin</item><item>sqrt</item><item>step</item></list>
+<list name="constants"><item>true</item><item>false</item><item>SV_Position</item><item>SV_Target</item><item>SV_VertexID</item></list>
+<contexts>
+<context name="Normal" attribute="Normal Text" lineEndContext="#stay"><DetectSpaces/>
+<RegExpr attribute="Preprocessor" String="#\s*[A-Za-z_]\w*" firstNonSpace="1"/>
+<RegExpr attribute="Preprocessor" String="#[A-Za-z_]\w*"/>
+<StringDetect attribute="Comment" context="Block0" String="/*" beginRegion="Comment0"/>
+<StringDetect attribute="Comment" context="Line" String="//"/>
+<DetectChar attribute="String" context="Str0" char="&quot;"/>
+<DetectChar attribute="String" context="Str1" char="'"/>
+<keyword attribute="Keyword" String="keywords"/>
+<keyword attribute="Type" String="types"/>
+<keyword attribute="Constant" String="constants"/>
+<HlCHex attribute="Number"/>
+<RegExpr attribute="Number" String="\b0[bB][01_]+\w*"/>
+<Float attribute="Number"/>
+<RegExpr attribute="Number" String="\b\d[\d_]*[A-Za-z]{0,3}\d*\b"/>
+<RegExpr attribute="Function" String="\b[A-Za-z_]\w*(?=\s*\()"/>
+<RegExpr attribute="Type" String="\b[A-Z][A-Za-z0-9]*[a-z][A-Za-z0-9]*\b"/>
+<DetectIdentifier/>
+<DetectChar attribute="Operator" char="{" beginRegion="braces"/>
+<DetectChar attribute="Operator" char="}" endRegion="braces"/>
+<AnyChar attribute="Operator" String="+-*/%=&lt;&gt;!&amp;|^~?:.,;()[]{}@#\"/></context>
+<context name="Line" attribute="Comment" lineEndContext="#pop"><DetectSpaces/>
+<IncludeRules context="##Comments"/>
+<DetectIdentifier/></context>
+<context name="Block0" attribute="Comment" lineEndContext="#stay"><DetectSpaces/>
+<StringDetect attribute="Comment" context="#pop" String="*/" endRegion="Comment0"/>
+<IncludeRules context="##Comments"/>
+<DetectIdentifier/></context>
+<context name="Str0" attribute="String" lineEndContext="#pop"><RegExpr attribute="Escape" String="\\."/>
+<DetectChar attribute="String" context="#pop" char="&quot;"/></context>
+<context name="Str1" attribute="String" lineEndContext="#pop"><RegExpr attribute="Escape" String="\\."/>
+<DetectChar attribute="String" context="#pop" char="'"/></context>
+<context name="Triple0" attribute="String" lineEndContext="#stay"><RegExpr attribute="Escape" String="\\."/>
+<StringDetect attribute="String" context="#pop" String="&quot;&quot;&quot;" endRegion="Triple0"/></context>
+<context name="Triple1" attribute="String" lineEndContext="#stay"><RegExpr attribute="Escape" String="\\."/>
+<StringDetect attribute="String" context="#pop" String="'''" endRegion="Triple1"/></context>
+<context name="Tick" attribute="String" lineEndContext="#stay"><RegExpr attribute="Escape" String="\\."/>
+<DetectChar attribute="String" context="#pop" char="`"/></context>
+</contexts><itemDatas>
+<itemData name="Normal Text" defStyleNum="dsNormal" spellChecking="false"/>
+<itemData name="Keyword" defStyleNum="dsControlFlow" spellChecking="false"/>
+<itemData name="Type" defStyleNum="dsDataType" spellChecking="false"/>
+<itemData name="Constant" defStyleNum="dsConstant" spellChecking="false"/>
+<itemData name="Comment" defStyleNum="dsComment"/>
+<itemData name="String" defStyleNum="dsString"/>
+<itemData name="Escape" defStyleNum="dsSpecialChar" spellChecking="false"/>
+<itemData name="Number" defStyleNum="dsDecVal" spellChecking="false"/>
+<itemData name="Function" defStyleNum="dsFunction" spellChecking="false"/>
+<itemData name="Operator" defStyleNum="dsOperator" spellChecking="false"/>
+<itemData name="Attribute" defStyleNum="dsAttribute" spellChecking="false"/>
+<itemData name="Variable" defStyleNum="dsVariable" spellChecking="false"/>
+<itemData name="Preprocessor" defStyleNum="dsPreprocessor" spellChecking="false"/>
+<itemData name="Region" defStyleNum="dsRegionMarker" spellChecking="false"/>
+</itemDatas></highlighting><general>
+<comments><comment name="singleLine" start="//"/><comment name="multiLine" start="/*" end="*/"/></comments>
+<keywords casesensitive="1" weakDeliminator="!-" additionalDeliminator="@"/></general></language>

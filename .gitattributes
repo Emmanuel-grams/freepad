@@ -1,0 +1,6 @@
+# the same line ends everywhere: the translations and syntax files are read as they are
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.gif binary
+*.bin binary

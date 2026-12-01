@@ -1,0 +1,38 @@
+Freepad uses these, unchanged, as separate DLLs next to the program; they can be replaced by other builds of the
+same version.
+
+Qt 6 (Core, Gui, Widgets, Network, PrintSupport)
+  Copyright (C) The Qt Company Ltd and other contributors. GNU Lesser General Public License v3.
+  https://www.qt.io   Source: https://download.qt.io/official_releases/qt/
+  Licence text: https://www.gnu.org/licenses/lgpl-3.0.html
+
+KSyntaxHighlighting (KDE Frameworks 6)
+  Copyright (C) Volker Krause, Dominik Haumann, Jonathan Poelen, Christoph Cullmann and others. MIT licence.
+  https://invent.kde.org/frameworks/syntax-highlighting
+  The language definitions in it carry their own licences (MIT, BSD, LGPL, GPL and others), named in each of them.
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+  documentation files (the "Software"), to deal in the Software without restriction, including without limitation the
+  rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit
+  persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice
+  and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS
+  PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+  MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+  HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+  ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+GCC runtime libraries (libgcc, libstdc++) and winpthreads, from MinGW-w64
+  GNU General Public License v3 with the GCC Runtime Library Exception; winpthreads: MIT licence.
+  https://www.mingw-w64.org
+
+The small formula reader (reader.bin, inside the program) was made by Freepad itself. It contains information from:
+  HWRT database of handwritten symbols, Martin Thoma and Daniel Kirsch, made available under the Open Database License
+  (https://opendatacommons.org/licenses/odbl/1-0/), https://zenodo.org/records/50022
+  UJI Pen Characters (Version 2), F. Prat, M. J. Castro, D. Llorens, A. Marzal, J. M. Vilar, CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/), https://archive.ics.uci.edu/dataset/177
+  Pen-Based Recognition of Handwritten Digits, E. Alpaydin and F. Alimoglu, CC BY 4.0, https://archive.ics.uci.edu/dataset/81
+  EMNIST, G. Cohen, S. Afshar, J. Tapson, A. van Schaik, 2017, from NIST's Special Database 19
+  tools/reader says how.
+
+Not part of Freepad; fetched only when somebody asks for it in the settings, and run by Windows' own ONNX runtime:
+  Pix2Text MFR 1.5, Breezedeus, MIT licence, https://huggingface.co/breezedeus/pix2text-mfr-1.5

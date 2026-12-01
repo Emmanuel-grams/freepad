@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE language>
+<language name="Emacs Lisp" section="Sources" version="1" kateversion="5.79" extensions="*.el;.emacs;*.emacs" casesensitive="1" author="Freepad" license="MIT" priority="2">
+<highlighting>
+<list name="keywords"><item>defun</item><item>defmacro</item><item>defvar</item><item>defconst</item><item>defcustom</item><item>defgroup</item><item>defface</item><item>defsubst</item><item>defalias</item><item>defadvice</item><item>define-derived-mode</item><item>define-minor-mode</item><item>let</item><item>let*</item><item>if</item><item>when</item><item>unless</item><item>cond</item><item>case</item><item>while</item><item>dolist</item><item>dotimes</item><item>progn</item><item>prog1</item><item>prog2</item><item>lambda</item><item>function</item><item>quote</item><item>setq</item><item>setq-default</item><item>setf</item><item>push</item><item>pop</item><item>and</item><item>or</item><item>not</item><item>condition-case</item><item>unwind-protect</item><item>save-excursion</item><item>save-restriction</item><item>interactive</item><item>provide</item><item>require</item><item>with-current-buffer</item><item>pcase</item><item>cl-defun</item><item>cl-loop</item><item>cl-case</item><item>catch</item><item>throw</item><item>eval-when-compile</item><item>use-package</item><item>add-hook</item></list>
+<list name="types"><item>list</item><item>cons</item><item>car</item><item>cdr</item><item>append</item><item>mapcar</item><item>mapc</item><item>concat</item><item>format</item><item>message</item><item>insert</item><item>point</item><item>buffer-string</item><item>length</item><item>nth</item><item>member</item><item>assoc</item><item>gethash</item><item>puthash</item><item>make-hash-table</item><item>string-match</item><item>looking-at</item><item>re-search-forward</item><item>goto-char</item><item>forward-line</item><item>kill-line</item></list>
+<list name="constants"><item>t</item><item>nil</item></list>
+<contexts>
+<context name="Normal" attribute="Normal Text" lineEndContext="#stay"><DetectSpaces/>
+<StringDetect attribute="Comment" context="Line" String=";"/>
+<DetectChar attribute="String" context="Str0" char="&quot;"/>
+<keyword attribute="Keyword" String="keywords"/>
+<keyword attribute="Type" String="types"/>
+<keyword attribute="Constant" String="constants"/>
+<HlCHex attribute="Number"/>
+<RegExpr attribute="Number" String="\b0[bB][01_]+\w*"/>
+<Float attribute="Number"/>
+<RegExpr attribute="Number" String="\b\d[\d_]*[A-Za-z]{0,3}\d*\b"/>
+<RegExpr attribute="Type" String="\b[A-Z][A-Za-z0-9]*[a-z][A-Za-z0-9]*\b"/>
+<DetectIdentifier/>
+<DetectChar attribute="Operator" char="(" beginRegion="parens"/>
+<DetectChar attribute="Operator" char=")" endRegion="parens"/>
+<AnyChar attribute="Operator" String="+-*/%=&lt;&gt;!&amp;|^~?:.,;()[]{}@#\"/></context>
+<context name="Line" attribute="Comment" lineEndContext="#pop"><DetectSpaces/>
+<IncludeRules context="##Comments"/>
+<DetectIdentifier/></context>
+<context name="Str0" attribute="String" lineEndContext="#pop"><RegExpr attribute="Escape" String="\\."/>
+<DetectChar attribute="String" context="#pop" char="&quot;"/></context>
+<context name="Triple0" attribute="String" lineEndContext="#stay"><RegExpr attribute="Escape" String="\\."/>
+<StringDetect attribute="String" context="#pop" String="&quot;&quot;&quot;" endRegion="Triple0"/></context>
+<context name="Triple1" attribute="String" lineEndContext="#stay"><RegExpr attribute="Escape" String="\\."/>
+<StringDetect attribute="String" context="#pop" String="'''" endRegion="Triple1"/></context>
+<context name="Tick" attribute="String" lineEndContext="#stay"><RegExpr attribute="Escape" String="\\."/>
+<DetectChar attribute="String" context="#pop" char="`"/></context>
+</contexts><itemDatas>
+<itemData name="Normal Text" defStyleNum="dsNormal" spellChecking="false"/>
+<itemData name="Keyword" defStyleNum="dsControlFlow" spellChecking="false"/>
+<itemData name="Type" defStyleNum="dsDataType" spellChecking="false"/>
+<itemData name="Constant" defStyleNum="dsConstant" spellChecking="false"/>
+<itemData name="Comment" defStyleNum="dsComment"/>
+<itemData name="String" defStyleNum="dsString"/>
+<itemData name="Escape" defStyleNum="dsSpecialChar" spellChecking="false"/>
+<itemData name="Number" defStyleNum="dsDecVal" spellChecking="false"/>
+<itemData name="Function" defStyleNum="dsFunction" spellChecking="false"/>
+<itemData name="Operator" defStyleNum="dsOperator" spellChecking="false"/>
+<itemData name="Attribute" defStyleNum="dsAttribute" spellChecking="false"/>
+<itemData name="Variable" defStyleNum="dsVariable" spellChecking="false"/>
+<itemData name="Preprocessor" defStyleNum="dsPreprocessor" spellChecking="false"/>
+<itemData name="Region" defStyleNum="dsRegionMarker" spellChecking="false"/>
+</itemDatas></highlighting><general>
+<comments><comment name="singleLine" start=";"/></comments>
+<keywords casesensitive="1" weakDeliminator="!-" additionalDeliminator="@"/></general></language>

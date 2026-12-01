@@ -1,0 +1,5 @@
+<RCC>
+    <qresource prefix="/math">
+        <file>reader.bin</file>
+    </qresource>
+</RCC>

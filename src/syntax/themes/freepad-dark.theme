@@ -1,0 +1,194 @@
+{
+ "_comments": [
+  "The app's own colours"
+ ],
+ "metadata": {
+  "copyright": [
+   "Freepad"
+  ],
+  "license": "MIT",
+  "name": "Freepad Dark",
+  "revision": 1
+ },
+ "text-styles": {
+  "Normal": {
+   "text-color": "#dcdce1",
+   "selected-text-color": "#dcdce1"
+  },
+  "Keyword": {
+   "text-color": "#ff9666",
+   "selected-text-color": "#ff9666"
+  },
+  "ControlFlow": {
+   "text-color": "#ff9666",
+   "selected-text-color": "#ff9666"
+  },
+  "Function": {
+   "text-color": "#f2c97d",
+   "selected-text-color": "#f2c97d"
+  },
+  "Variable": {
+   "text-color": "#d9c2b0",
+   "selected-text-color": "#d9c2b0"
+  },
+  "Operator": {
+   "text-color": "#a9a9b3",
+   "selected-text-color": "#a9a9b3"
+  },
+  "BuiltIn": {
+   "text-color": "#7cc4ff",
+   "selected-text-color": "#7cc4ff"
+  },
+  "Extension": {
+   "text-color": "#7cc4ff",
+   "selected-text-color": "#7cc4ff"
+  },
+  "Preprocessor": {
+   "text-color": "#c99bf0",
+   "selected-text-color": "#c99bf0"
+  },
+  "Attribute": {
+   "text-color": "#7fd1e0",
+   "selected-text-color": "#7fd1e0"
+  },
+  "Char": {
+   "text-color": "#98d08f",
+   "selected-text-color": "#98d08f"
+  },
+  "SpecialChar": {
+   "text-color": "#5cc4c4",
+   "selected-text-color": "#5cc4c4"
+  },
+  "String": {
+   "text-color": "#98d08f",
+   "selected-text-color": "#98d08f"
+  },
+  "VerbatimString": {
+   "text-color": "#98d08f",
+   "selected-text-color": "#98d08f"
+  },
+  "SpecialString": {
+   "text-color": "#b8d48a",
+   "selected-text-color": "#b8d48a"
+  },
+  "Import": {
+   "text-color": "#c99bf0",
+   "selected-text-color": "#c99bf0"
+  },
+  "DataType": {
+   "text-color": "#7cb8ff",
+   "selected-text-color": "#7cb8ff"
+  },
+  "DecVal": {
+   "text-color": "#8fb8ff",
+   "selected-text-color": "#8fb8ff"
+  },
+  "BaseN": {
+   "text-color": "#8fb8ff",
+   "selected-text-color": "#8fb8ff"
+  },
+  "Float": {
+   "text-color": "#8fb8ff",
+   "selected-text-color": "#8fb8ff"
+  },
+  "Constant": {
+   "text-color": "#ff8f85",
+   "selected-text-color": "#ff8f85"
+  },
+  "Comment": {
+   "text-color": "#82828d",
+   "selected-text-color": "#82828d",
+   "italic": true
+  },
+  "Documentation": {
+   "text-color": "#86988d",
+   "selected-text-color": "#86988d",
+   "italic": true
+  },
+  "Annotation": {
+   "text-color": "#c99bf0",
+   "selected-text-color": "#c99bf0"
+  },
+  "CommentVar": {
+   "text-color": "#9a9aa6",
+   "selected-text-color": "#9a9aa6",
+   "italic": true
+  },
+  "RegionMarker": {
+   "text-color": "#7cb8ff",
+   "selected-text-color": "#7cb8ff"
+  },
+  "Information": {
+   "text-color": "#f0b95c",
+   "selected-text-color": "#f0b95c"
+  },
+  "Warning": {
+   "text-color": "#f0b13c",
+   "selected-text-color": "#f0b13c"
+  },
+  "Alert": {
+   "text-color": "#ffb03d",
+   "selected-text-color": "#ffb03d",
+   "bold": true
+  },
+  "Others": {
+   "text-color": "#98d08f",
+   "selected-text-color": "#98d08f"
+  },
+  "Error": {
+   "text-color": "#ff6b5e",
+   "selected-text-color": "#ff6b5e",
+   "underline": true
+  }
+ },
+ "editor-colors": {
+  "BackgroundColor": "#111113",
+  "BracketMatching": "#111113",
+  "CodeFolding": "#111113",
+  "CurrentLine": "#111113",
+  "CurrentLineNumber": "#111113",
+  "IconBorder": "#111113",
+  "IndentationLine": "#111113",
+  "LineNumbers": "#111113",
+  "MarkBookmark": "#111113",
+  "MarkBreakpointActive": "#111113",
+  "MarkBreakpointDisabled": "#111113",
+  "MarkBreakpointReached": "#111113",
+  "MarkError": "#111113",
+  "MarkExecution": "#111113",
+  "MarkWarning": "#111113",
+  "ModifiedLines": "#111113",
+  "ReplaceHighlight": "#111113",
+  "SavedLines": "#111113",
+  "SearchHighlight": "#111113",
+  "Separator": "#111113",
+  "SpellChecking": "#111113",
+  "TabMarker": "#111113",
+  "TemplateBackground": "#111113",
+  "TemplateFocusedPlaceholder": "#111113",
+  "TemplatePlaceholder": "#111113",
+  "TemplateReadOnlyPlaceholder": "#111113",
+  "TextSelection": "#111113",
+  "WordWrapMarker": "#111113"
+ },
+ "custom-styles": {
+  "Diff": {
+   "Added line": {
+    "text-color": "#7fcf96",
+    "selected-text-color": "#7fcf96"
+   },
+   "Removed line": {
+    "text-color": "#ff8f85",
+    "selected-text-color": "#ff8f85"
+   },
+   "Changed line (new)": {
+    "text-color": "#7fcf96",
+    "selected-text-color": "#7fcf96"
+   },
+   "Changed line (old)": {
+    "text-color": "#ff8f85",
+    "selected-text-color": "#ff8f85"
+   }
+  }
+ }
+}

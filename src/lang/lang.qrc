@@ -1,0 +1,7 @@
+<RCC>
+  <qresource prefix="/lang">
+    <file>es.tsv</file>
+    <file>fr.tsv</file>
+    <file>de.tsv</file>
+  </qresource>
+</RCC>
