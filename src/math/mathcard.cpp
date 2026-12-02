@@ -315,8 +315,8 @@ void MathCard::setAnswer(const cas::Answer& a) {
                 l->setWordWrap(true);
                 g->addWidget(l, row, 1);
                 ++row;
-                if (a.steps[i].math) {
-                    g->addWidget(math(cas::fromEx(a.steps[i].math), 17), row, 1);
+                if (a.steps[i].math || a.steps[i].tree) {
+                    g->addWidget(math(a.steps[i].tree ? a.steps[i].tree : cas::fromEx(a.steps[i].math), 17), row, 1);
                     ++row;
                 }
                 if (i + 1 < a.steps.size()) g->setRowMinimumHeight(row++, 4);
@@ -384,7 +384,7 @@ QString MathCard::copySteps() const {
     QStringList l;
     if (answer_.problem) l << cas::plain(answer_.problem, ask_.options);
     int n = 0;
-    for (auto& s : answer_.steps) l << QString("%1. %2").arg(++n).arg(tx(s.text)) + (s.math ? ": " + cas::plain(s.math, ask_.options) : QString());
+    for (auto& s : answer_.steps) l << QString("%1. %2").arg(++n).arg(tx(s.text)) + (s.tree ? ": " + cas::plain(s.tree, ask_.options) : s.math ? ": " + cas::plain(s.math, ask_.options) : QString());
     l << "= " + answer_.text;
     return l.join('\n');
 }

@@ -41,6 +41,8 @@ public:
     bool codeMode() const { return lang_->isCode(); }
     QString rawText() const;  // toPlainText() turns no-break spaces into spaces; this doesn't
     void loadText(const QString& s);
+    std::function<bool(const QMimeData* md)> pasteWanted;  // something else than text: taken care of
+    std::function<bool(const QMimeData* md)> pastePossible;
 
     // appearance (shared settings, applied to every editor)
     struct Look {
@@ -50,7 +52,7 @@ public:
         bool spaces = true, pairs = true, complete = true, guides = true, whitespace = false, lineNumbers = true,
              noteLineNumbers = false, minimap = true, folding = true, hover = true,
              spelling = true, spellCode = false, autocorrect = true, links = true, sticky = true, inlays = true, semantic = true,
-             blame = false, formatOnSave = false;
+             blame = false, formatOnSave = false, swatches = true;
         int math = 2;  // answers in notes: 0 none, 1 after "=", 2 wherever there is something to work out
         int handwriting = 2;  // math written by hand on whiteboards: 0 isn't read, 1 when it is selected, 2 while it is written
         bool mathDegrees = false;
@@ -109,6 +111,10 @@ public:
     int positionOf(int line, int col) const;
     QString wordAt(int position) const;
     void insertSnippet(const QString& text, int removeBefore);
+    bool expandSnippet();  // the word before the cursor is one's own snippet
+    QString fileName;      // for snippets
+    int swatchAt(const QPoint& p, int* line) const;  // which colour of the line; -1
+    void pickSwatch(int line, int n, const QColor& c);
 
     void setFindSelections(const QList<QTextEdit::ExtraSelection>& s);
     QSize contentSize() const;
@@ -204,6 +210,7 @@ protected:
     void dragMoveEvent(QDragMoveEvent* e) override;
     void dropEvent(QDropEvent* e) override;
     void insertFromMimeData(const QMimeData* md) override;
+    bool canInsertFromMimeData(const QMimeData* md) const override;
     void contextMenuEvent(QContextMenuEvent* e) override;
     void inputMethodEvent(QInputMethodEvent* e) override;
 
@@ -212,6 +219,9 @@ private:
     friend class SyntaxHl;
     friend class StickyLines;
     bool hl_off() const;
+    double swatchRoom() const;
+    QRectF swatchRect(const QTextBlock& b, int col) const;
+    bool style_ = false;  // a language of looks
     void rehighlightLines(const QList<int>& lines);
     void writingKey(QKeyEvent* e);
     bool continueList();

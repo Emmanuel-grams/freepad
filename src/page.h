@@ -1,4 +1,4 @@
-// One tab: a text document, a whiteboard or the start page.
+// One tab: a text document, a whiteboard, a PDF or the start page.
 #pragma once
 #include <QDateTime>
 #include <QJsonObject>
@@ -11,7 +11,7 @@ class QToolButton;
 class Page : public QWidget {
     Q_OBJECT
 public:
-    enum Kind { Text, Board, Start, Compare };
+    enum Kind { Text, Board, Start, Compare, Pdf };
 
     explicit Page(QWidget* parent = nullptr);
 
@@ -61,6 +61,7 @@ public:
     Page* twinOf() const { return twin_; }  // another view of the same document
     bool changedOnDisk() const;  // since it was last read or written
     void stampDisk();
+    bool pinned = false;         // its tab: small, first, and there again the next time
     int revision = 0;            // grows with every edit; the session saver compares it
     int savedRevision = -1;
 

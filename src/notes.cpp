@@ -1,4 +1,5 @@
 #include "notes.h"
+#include "todos.h"
 
 #include <QCborArray>
 #include <QCborMap>
@@ -185,6 +186,27 @@ NotesPanel::NotesPanel(NoteIndex* index, QWidget* parent) : QWidget(parent), ind
     auto* add = theme::iconButton("add", "New note", 13);
     auto* fol = theme::iconButton("folder_open", "Choose the notes folder", 14);
     v->addWidget(panelHeader("Notes", {add, fol}));
+    which_ = new Segmented;
+    which_->addOption("Notes", "notes");
+    which_->addOption("To-dos", "todos");
+    which_->setCurrent("notes");
+    auto* wrow = new QHBoxLayout;
+    wrow->setContentsMargins(10, 0, 10, 8);
+    wrow->addWidget(which_);
+    wrow->addStretch(1);
+    v->addLayout(wrow);
+    both_ = new QStackedWidget;
+    auto* notesPage = new QWidget;
+    auto* nv = new QVBoxLayout(notesPage);
+    nv->setContentsMargins(0, 0, 0, 0);
+    nv->setSpacing(0);
+    both_->addWidget(notesPage);
+    todos_ = new TodoPanel(index);
+    both_->addWidget(todos_);
+    v->addWidget(both_, 1);
+    connect(which_, &Segmented::picked, this, [this](const QString& id) { showTodos(id == "todos"); });
+    connect(todos_, &TodoPanel::openNote, this, &NotesPanel::openNote);
+    connect(todos_, &TodoPanel::said, this, &NotesPanel::said);
     auto* box = new QWidget;
     auto* bv = new QVBoxLayout(box);
     bv->setContentsMargins(10, 0, 10, 6);
@@ -207,7 +229,7 @@ NotesPanel::NotesPanel(NoteIndex* index, QWidget* parent) : QWidget(parent), ind
     scroll->setWidget(tags);
     tagBox_ = scroll;
     bv->addWidget(scroll);
-    v->addWidget(box);
+    nv->addWidget(box);
     stack_ = new QStackedWidget;
     tree_ = new QTreeWidget;
     tree_->setHeaderHidden(true);
@@ -220,7 +242,7 @@ NotesPanel::NotesPanel(NoteIndex* index, QWidget* parent) : QWidget(parent), ind
     empty_ = new EmptyState("note", "No notes here yet", "Notes and whiteboards saved in the notes folder are listed here. #tags and [[links]] in them work too.", "Choose folder…");
     connect(empty_, &EmptyState::clicked, this, &NotesPanel::chooseFolder);
     stack_->addWidget(empty_);
-    v->addWidget(stack_, 1);
+    nv->addWidget(stack_, 1);
     timer_.setSingleShot(true);
     timer_.setInterval(120);
     connect(&timer_, &QTimer::timeout, this, &NotesPanel::refresh);
@@ -234,6 +256,15 @@ NotesPanel::NotesPanel(NoteIndex* index, QWidget* parent) : QWidget(parent), ind
     connect(tree_, &QTreeWidget::itemClicked, this, go);
     connect(tree_, &QTreeWidget::itemActivated, this, go);
 }
+
+void NotesPanel::showTodos(bool on) {
+    which_->setCurrent(on ? "todos" : "notes");
+    both_->setCurrentIndex(on ? 1 : 0);
+    todos_->openNotes = openNotes;
+    if (on) todos_->refresh();
+}
+
+bool NotesPanel::todosShown() const { return both_->currentIndex() == 1; }
 
 void NotesPanel::focusSearch(const QString& text) {
     if (!text.isEmpty()) field_->setText(text);

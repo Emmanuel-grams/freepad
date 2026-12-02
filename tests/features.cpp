@@ -1,5 +1,6 @@
 // The newer features: floating, several windows, writing, notes, painting, debugging, accessibility.
 #include "common.h"
+#include "version.h"
 
 #include "appcore.h"
 #include "comparepage.h"
@@ -666,7 +667,7 @@ private slots:
         QCOMPARE(n->tags().value("home"), 2);
         w->showNotes();
         QTRY_COMPARE(w->notesPanel()->shown(), 4);
-        auto* field = w->notesPanel()->findChild<QLineEdit*>();
+        auto* field = w->notesPanel()->findChild<SearchField*>();
         field->setText("budget");
         QTRY_COMPARE(w->notesPanel()->shown(), 1);
         field->setText("kitchen");  // on the whiteboard
@@ -3062,6 +3063,10 @@ private slots:
         QSettings q(dataDir->path() + "/u.ini", QSettings::IniFormat);
         Updates u(&q);
         QSignalSpy said(&u, &Updates::said), found(&u, &Updates::found), ready(&u, &Updates::ready);
+        QCOMPARE(u.address(), QString(FREEPAD_UPDATE_URL));
+        u.setAddress("  ");  // emptied: the one it was built with
+        QCOMPARE(u.address(), QString(FREEPAD_UPDATE_URL));
+        if (*FREEPAD_UPDATE_URL) QSKIP("built with an address, which isn't asked by a test");
         u.check(false);  // no address: says so, asks nobody
         QCOMPARE(said.count(), 1);
         QCOMPARE(m.got.size(), 0);

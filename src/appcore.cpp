@@ -34,6 +34,10 @@
 #include "math/screenbox.h"
 #include "notes.h"
 #include "reminders.h"
+#include "screendraw.h"
+#include "ide/editor.h"
+#include "stickynote.h"
+#include "textpage.h"
 #include "textio.h"
 #include "theme.h"
 
@@ -137,6 +141,9 @@ AppCore::AppCore() {
     hot("through", "Let clicks through, on and off", "Ctrl+Alt+Shift+X", false);
     hot("top", "Always on top, on and off", "", true);
     hot("math", "Read math on the screen", "Ctrl+Alt+Shift+M", true);
+    hot("draw", "Draw on the screen", "Ctrl+Alt+Shift+D", true);
+    hot("sticky", "New sticky note", "Ctrl+Alt+Shift+K", true);
+    hot("words", "Copy text from the screen", "Ctrl+Alt+Shift+T", true);
     QCoreApplication::instance()->installNativeEventFilter(this);
     registerKeys();
     QTimer::singleShot(0, this, [this] {
@@ -147,6 +154,7 @@ AppCore::AppCore() {
 }
 
 AppCore::~AppCore() {
+    dropStickies();
     QCoreApplication::instance()->removeNativeEventFilter(this);
     for (auto& h : hot_) release(h);
     delete icon_;
@@ -198,6 +206,7 @@ void AppCore::quit() {
             return;
         }
     }
+    dropStickies();
     if (qApp->property("main").toBool()) QCoreApplication::quit();
 }
 
@@ -252,21 +261,32 @@ bool AppCore::saveSession() {
         if (!o["tabs"].toArray().isEmpty()) more.append(o);
     }
     if (!more.isEmpty()) root["more"] = more;
-    const bool open = !root["tabs"].toArray().isEmpty() || !more.isEmpty();
+    bool open = !more.isEmpty();  // pinned ones are always
+    for (const auto& v : root["tabs"].toArray()) open = open || !v.toObject()["pinned"].toBool();
     QJsonArray wait;
     for (const auto& v : std::as_const(waiting_)) {
         const QJsonObject o = v.toObject();
+        if (o.contains("base")) used.insert(o["base"].toString());
         if (o.contains("buffer")) used.insert(o["buffer"].toString());
         else if (open) continue;  // what is open now is what comes next time
         wait.append(o);
     }
     if (!wait.isEmpty()) root["waiting"] = wait;
+    QJsonArray notes;
+    for (auto* n : std::as_const(stickies_)) {
+        const QJsonObject o = n->state(dir);
+        if (o.isEmpty() || n->page()->isBlank()) continue;
+        if (o.contains("failed")) ok = false;
+        if (o.contains("buffer")) used.insert(o["buffer"].toString());
+        notes.append(o);
+    }
+    if (!notes.isEmpty()) root["stickies"] = notes;
     if (!open && root["folder"].toString().isEmpty() && !waitingFolder_.isEmpty()) root["folder"] = waitingFolder_;
     QString err;
     if (!textio::writeFile(dir + "/session.json", QJsonDocument(root).toJson(), &err)) return false;
     if (!ok) return false;
     // only then forget what is no longer needed
-    for (auto& f : QDir(dir).entryList({"*.txt", "*.freepad", "*.egboard", "*.locked"}, QDir::Files))
+    for (auto& f : QDir(dir).entryList({"*.txt", "*.freepad", "*.egboard", "*.locked", "*.pdf"}, QDir::Files))
         if (!used.contains(f)) QFile::remove(dir + "/" + f);
     return true;
 }
@@ -286,6 +306,74 @@ void AppCore::loadWaiting(const QJsonObject& session) {
     waitingFolder_ = session["folder"].toString();
 }
 
+void AppCore::addWaiting(Page* p) {
+    QJsonObject o = p->state(dataDir() + "/session");
+    if (!o.contains("buffer")) return;
+    o["uid"] = p->uid();
+    o["name"] = p->untitledName();
+    waiting_.append(o);
+    for (auto* w : std::as_const(windows_)) w->fillStart();
+}
+
+// ---------------------------------------------------------------- sticky notes
+StickyNote* AppCore::addSticky(TextPage* p, const QJsonObject& how) {
+    auto* s = new StickyNote(p, how);
+    stickies_ << s;
+    connect(s, &StickyNote::changed, this, [this] { saveSession(); });
+    s->show();
+    return s;
+}
+
+StickyNote* AppCore::newSticky(const QString& text) {
+    auto* p = new TextPage;
+    QStringList names;
+    for (auto* s : std::as_const(stickies_))
+        if (s->page()) names << s->page()->untitledName();
+    for (const auto& v : std::as_const(waiting_)) names << v.toObject()["name"].toString();
+    QString name = tx("Sticky note");
+    for (int n = 2; names.contains(name); ++n) name = QString("%1 %2").arg(tx("Sticky note")).arg(n);
+    p->setUntitledName(name);
+    p->setLanguage("Markdown", true);
+    p->editor()->document()->setModified(false);
+    StickyNote* s = addSticky(p);
+    if (!text.isEmpty()) p->editor()->insertPlainText(text);
+    s->bringUp();
+    return s;
+}
+
+StickyNote* AppCore::stickyFor(const QString& path) const {
+    for (auto* s : stickies_)
+        if (s->page() && !s->page()->path().isEmpty() && QFileInfo(s->page()->path()) == QFileInfo(path)) return s;
+    return nullptr;
+}
+
+void AppCore::restoreStickies(const QJsonArray& a) {
+    for (const auto& v : a) {
+        const QJsonObject o = v.toObject();
+        const QString path = o["path"].toString();
+        if (!o.contains("buffer") && (path.isEmpty() || !QFileInfo::exists(path))) continue;  // gone since
+        auto* p = new TextPage;
+        if (!o["uid"].toString().isEmpty()) p->setUid(o["uid"].toString());
+        p->setUntitledName(o["name"].toString());
+        p->restore(o, dataDir() + "/session");
+        addSticky(p, o);
+    }
+}
+
+void AppCore::dropStickies() {
+    const auto all = stickies_;
+    stickies_.clear();
+    qDeleteAll(all);
+}
+
+TextPage* AppCore::openText(const QString& path) const {
+    for (auto* w : windows_)
+        for (auto* p : w->pages())
+            if (auto* x = qobject_cast<TextPage*>(p); x && !x->twinOf() && !x->path().isEmpty() && QFileInfo(x->path()) == QFileInfo(path)) return x;
+    StickyNote* s = stickyFor(path);
+    return s ? s->page() : nullptr;
+}
+
 QList<AppCore::Waiting> AppCore::unsavedWaiting() const {
     QList<Waiting> l;
     for (const auto& v : waiting_) {
@@ -295,11 +383,11 @@ QList<AppCore::Waiting> AppCore::unsavedWaiting() const {
         Waiting w;
         w.uid = o["uid"].toString();
         w.title = !path.isEmpty() ? QFileInfo(path).fileName() : o["name"].toString().isEmpty() ? tx("Untitled") : o["name"].toString();
-        const bool locked = buffer.endsWith(".locked"), board = o["kind"].toString() == "board";
+        const bool locked = buffer.endsWith(".locked"), board = o["kind"].toString() == "board", pdf = o["kind"].toString() == "pdf";
         w.note = locked ? tx("locked") : path.isEmpty() ? tx("not saved yet") : tx("changes not saved");
-        w.icon = locked ? theme::icon("key", theme::Tint::Dim) : board ? theme::icon("board", theme::Tint::Dim) : !path.isEmpty() ? theme::fileIcon(path) : theme::icon(lang.isEmpty() || lang == "Markdown" ? "note" : "code", theme::Tint::Dim);
+        w.icon = locked ? theme::icon("key", theme::Tint::Dim) : board ? theme::icon("board", theme::Tint::Dim) : pdf ? theme::icon("pdf", theme::Tint::Dim) : !path.isEmpty() ? theme::fileIcon(path) : theme::icon(lang.isEmpty() || lang == "Markdown" ? "note" : "code", theme::Tint::Dim);
         QFile f(dataDir() + "/session/" + buffer);
-        if (!locked && !board && f.open(QIODevice::ReadOnly)) {  // how it begins
+        if (!locked && !board && !pdf && f.open(QIODevice::ReadOnly)) {  // how it begins
             const auto lines = QString::fromUtf8(f.read(2000)).split('\n');
             for (auto& s : lines)
                 if (const QString x = s.simplified(); !x.isEmpty()) {
@@ -394,8 +482,12 @@ void AppCore::buildTray() {
             menu_->addAction(tx(w && w->isVisible() && !w->isMinimized() ? "Hide Freepad" : "Show Freepad"), this, &AppCore::toggleShown);
             menu_->addSeparator();
             menu_->addAction(theme::icon("note"), tx("New note"), this, on([](MainWindow* x) { x->newNote(); }));
+            menu_->addAction(theme::icon("sticky"), tx("New sticky note"), this, [this] { newSticky(); });
             menu_->addAction(theme::icon("code"), tx("New code file"), this, on([](MainWindow* x) { x->newCode(); }));
             menu_->addAction(theme::icon("board"), tx("New whiteboard"), this, on([](MainWindow* x) { x->newBoard(); }));
+            menu_->addSeparator();
+            menu_->addAction(theme::icon("pen"), tx("Draw on the screen"), this, [w] { ScreenDraw::start(w); });
+            menu_->addAction(theme::icon("font"), tx("Copy text from the screen"), this, [w] { ScreenBox::start(w, true, ScreenBox::Words); });
             menu_->addSeparator();
             if (w) {
                 QAction* a = menu_->addAction(tx("Always on top"), this, [w] { w->setOnTop(!w->onTop()); });
@@ -568,6 +660,9 @@ void AppCore::pressed(const QString& id) {
             }
         if (!any) w->setClickThrough(true);
     } else if (id == "math") ScreenBox::start(w, false);
+    else if (id == "words") ScreenBox::start(w, false, ScreenBox::Words);
+    else if (id == "draw") ScreenDraw::start(w);
+    else if (id == "sticky") newSticky();
     else if (id == "top") w->setOnTop(!w->onTop());
     else if (id == "note" || id == "board") {
         if (w->clickThrough()) w->setClickThrough(false);

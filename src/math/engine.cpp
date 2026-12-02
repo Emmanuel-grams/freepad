@@ -1,4 +1,5 @@
 #include "engine.h"
+#include "matrix.h"
 
 #include <QRegularExpression>
 #include <algorithm>
@@ -706,6 +707,8 @@ Answer Engine::run(const QString& problem) {
     if (!s.endsWith("!=") && !s.endsWith("<=") && !s.endsWith(">=")) s.remove(tail);
     if (s.endsWith('.') && !s.endsWith("..")) s.chop(1);
     if (s.isEmpty()) return failed("There is nothing to work out");
+    if (matrix::looks(s, names))
+        if (const Answer a = matrix::answer(s, this); !a.kind.isEmpty() || a.ok || !a.error.isEmpty()) return a;
     static const QRegularExpression ask = starts(ASK);
     bool question = false;
     if (const auto m = ask.match(s); m.hasMatch()) {
@@ -1368,6 +1371,35 @@ Found find(const QString& whole, const Engine& e) {
         f.length = length;
         f.problem = problem.trimmed();
     };
+    if (matrix::looks(text, e.names)) {
+        static const QRegularExpression ends(R"(\s*=\s*\??\s*$)");
+        const auto m = ends.match(text);
+        const bool asked = m.hasMatch() && m.capturedLength() > 0;
+        const QString body = asked ? text.left(m.capturedStart()) : text;
+        QString name, right;
+        bool works = false;
+        static const QRegularExpression ax(R"(^(?:solve\s+)?(.+?)\s*\*?\s*([\p{Ll}])\s*=\s*(.+)$)", QRegularExpression::UseUnicodePropertiesOption | QRegularExpression::CaseInsensitiveOption);
+        if (!asked && matrix::defines(body, &name, &right) && matrix::readable(right, e.names, e.options, &works)) {
+            hit(0, int(line.size()), body);
+            f.defines = !works;
+            return f;
+        }
+        if (const auto q = ax.match(body); !asked && q.hasMatch() && matrix::readable(q.captured(1), e.names, e.options) && matrix::readable(q.captured(3), e.names, e.options)) {
+            hit(0, int(line.size()), body);
+            return f;
+        }
+        // it may follow some words
+        static const QRegularExpression word(R"(\s+|:\s*)");
+        QList<int> begins{0};
+        for (auto it = word.globalMatch(body); it.hasNext() && begins.size() < 10;) begins << int(it.next().capturedEnd());
+        for (int b : std::as_const(begins)) {
+            if (!matrix::readable(body.mid(b), e.names, e.options, &works) || !(works || asked)) continue;
+            if (b > 0 && !asked) break;  // a sentence
+            hit(b, int(line.size()) - b, body.mid(b));
+            f.asks = asked;
+            return f;
+        }
+    }
     auto knownNames = [&](const Reading& r) {  // every letter has a value
         for (auto& n : r.names)
             if (!e.names.values.contains(n)) return false;

@@ -1,14 +1,26 @@
+%1 can't be written.	%1 ne peut être écrit.
+%1 cells	%1 cellules
+%1 cells  ·  sum %2  ·  average %3  ·  from %4 to %5	%1 cellules  ·  somme %2  ·  moyenne %3  ·  de %4 à %5
 %1 cursors	%1 curseurs
+%1 days late	%1 jours de retard
 %1 differences	%1 différences
 %1 doesn't exist.	%1 n'existe pas.
+%1 entries	%1 éléments
+%1 entry	%1 élément
 %1 error	%1 erreur
 %1 errors	%1 erreurs
 %1 exists already.	%1 existe déjà.
 %1 failed	%1 en échec
+%1 files	%1 fichiers
+%1 files saved	%1 fichiers enregistrés
+%1 found, looking on…	%1 trouvés, recherche en cours…
 %1 has commits that are nowhere else. Delete it anyway? They would be lost.	%1 contient des commits qui n'existent nulle part ailleurs. La supprimer quand même ? Ils seraient perdus.
 %1 is open with other changes. Save or close it first.	%1 est ouvert avec d'autres modifications. Enregistrez-le ou fermez-le d'abord.
+%1 is pinned.	%1 est épinglé.
 %1 is used for “%2”. Use it for “%3” instead?	%1 sert à « %2 ». L'utiliser pour « %3 » à la place ?
 %1 isn't installed.	%1 n'est pas installé.
+%1 key	%1 clé
+%1 keys	%1 clés
 %1 minutes	%1 minutes
 %1 models	%1 modèles
 %1 more	%1 de plus
@@ -17,23 +29,36 @@
 %1 objects on 1 layer	%1 objets sur 1 calque
 %1 of %2	%1 sur %2
 %1 of %2 tests failed.	%1 tests sur %2 ont échoué.
+%1 page. Write on it; its layer is locked.	%1 page. Écrivez dessus ; son calque est verrouillé.
+%1 pages deleted	%1 pages supprimées
+%1 pages. Write on them; their layer is locked.	%1 pages. Écrivez dessus ; leur calque est verrouillé.
 %1 passed	%1 réussis
 %1 percent	%1 pour cent
+%1 places are to be blacked out.	%1 endroits sont à noircir.
 %1 settings found	%1 réglages trouvés
 %1 skipped	%1 ignorés
 %1 tests	%1 tests
 %1 to solve	%1 à résoudre
 %1 warning	%1 avertissement
 %1 warnings	%1 avertissements
+%1 words read. They can be found and copied now, and are saved with the PDF.	%1 mots lus. On peut les chercher et les copier, et ils sont enregistrés avec le PDF.
+%1, pinned	%1, épinglé
+%L1 of %L2 rows	%L1 lignes sur %L2
+%L1 rows, %L2 columns	%L1 lignes, %L2 colonnes
 %L1 selected	%L1 sélectionnés
 %L1 word, %L2 characters	%L1 mot, %L2 caractères
 %L1 words, %L2 characters	%L1 mots, %L2 caractères
 %L1 words, %L2 selected	%L1 mots, %L2 sélectionnés
 1 difference	1 différence
 1 hour	1 heure
+1 note	1 note
 1 object on %1 layers	1 objet sur %1 calques
 1 object on 1 layer	1 objet sur 1 calque
+1 page deleted	1 page supprimée
+1 place is to be blacked out.	1 endroit est à noircir.
 1 setting found	1 réglage trouvé
+A PDF is being read already.	Un PDF est déjà en cours de lecture.
+A PDF needs at least one page.	Un PDF a besoin d'au moins une page.
 A bracket is missing	Il manque une parenthèse
 A command, or “off”	Une commande, ou « off »
 A command; {file} is the file	Une commande ; {file} est le fichier
@@ -41,18 +66,26 @@ A compiler is needed: gcc or clang.	Il faut un compilateur : gcc ou clang.
 A known derivative	Une dérivée connue
 A known integral	Une intégrale connue
 A known integral with a square root	Une intégrale connue avec une racine carrée
+A loop over numbers	Une boucle sur des nombres
+A matrix can't be an exponent	Une matrice ne peut pas être un exposant
 A moment	Un instant
 A negative number has no factorial	Un nombre négatif n'a pas de factorielle
 A new unknown makes it simpler	Une nouvelle inconnue simplifie
+A number can't be added to a matrix	On ne peut pas ajouter un nombre à une matrice
 A page that says what is newest, for instance a GitHub repository's latest release. Empty: nowhere.	Une page qui indique la dernière version, par exemple celle d'un dépôt GitHub. Vide : nulle part.
 A phone and a web page to lay out	Un téléphone et une page web à composer
+A photo or scan of it, on white paper	Une photo ou un scan, sur papier blanc
+A picture would lie next to the note without its password, so it isn't kept.	Une image resterait à côté de la note sans son mot de passe, elle n'est donc pas gardée.
 A product is zero when one of its factors is	Un produit est nul quand l'un de ses facteurs l'est
+A protected note stays in the window.	Une note protégée reste dans la fenêtre.
 A quadratic equation for a power of the unknown	Une équation du second degré pour une puissance de l'inconnue
 A question?	Une question ?
 A quick one is pleasanter.	Un modèle rapide est plus agréable.
 A sign is missing between these	Il manque un signe entre ces éléments
 A small IDE, any language	Un petit IDE, tous langages
+A smaller copy	Une copie plus petite
 A sound when something fails	Un son quand quelque chose échoue
+A square before each one. Click it to pick another.	Un carré devant chacune. Cliquez pour en choisir une autre.
 A step	Une étape
 A thick frame around what has the keyboard	Un cadre épais autour de ce qui a le clavier
 A word counts as right if it is right in one of them.	Un mot est juste s'il l'est dans l'une d'elles.
@@ -62,6 +95,7 @@ AI, autocomplete	IA, autocomplétion
 AI, autocomplete, ghost text, Copilot	IA, autocomplétion, texte fantôme, Copilot
 AI, provider, Ollama, OpenAI, local model	IA, fournisseur, Ollama, OpenAI, modèle local
 API key, token, password	clé d'API, jeton, mot de passe
+APPROVED	APPROUVÉ
 About	À propos
 About %1 minutes to read	Environ %1 minutes de lecture
 About Freepad	À propos de Freepad
@@ -73,12 +107,18 @@ Accessibility settings…	Réglages d'accessibilité…
 Across	Horizontal
 Active layer	Calque actif
 Activity bar	Barre d'activité
+Add	Ajouter
+Add a heading for this page…	Ajouter un titre pour cette page…
+Add a heading here…	Ajouter un titre ici…
 Add a mask, or paint on it	Ajouter un masque, ou peindre dessus
+Add a row	Ajouter une ligne
+Add a to-do	Ajouter une tâche
 Add or paint mask	Ajouter ou peindre un masque
 Add to the last commit	Ajouter au dernier commit
 Add “%1” to the dictionary	Ajouter « %1 » au dictionnaire
 Add, everything hidden	Ajouter, tout masqué
 Add, everything shown	Ajouter, tout visible
+Add: call Mum tomorrow	Ajouter : appeler maman demain
 Added to the last commit.	Ajouté au dernier commit.
 Address	Adresse
 Address of the repository on the server:	Adresse du dépôt sur le serveur :
@@ -99,7 +139,10 @@ All	Tout
 All %1 tests passed.	Les %1 tests ont réussi.
 All digits	Tous les chiffres
 All notes	Toutes les notes
+All pages	Toutes les pages
+All, or like 1-3, 7, 9-	Toutes, ou comme 1-3, 7, 9-
 Almost there	Presque prêt
+Along the first row: each entry times the determinant of what is left without its row and column	Le long de la première ligne : chaque élément fois le déterminant de ce qui reste sans sa ligne et sa colonne
 Alt+F6 goes from area to area.	Alt+F6 passe d'une zone à l'autre.
 Always	Toujours
 Always on top	Toujours visible
@@ -108,9 +151,13 @@ Always on top: on	Toujours visible : activé
 Always the same	Toujours les mêmes
 Amber	Ambre
 Angle	Angle
+Angle in degrees:	Angle en degrés :
 Angles without a sign	Angles sans signe
+Angle…	Angle…
 Animations	Animations
 Another model for that	Un autre modèle pour cela
+Another one…	Une autre…
+Another password, that allows everything	Un autre mot de passe, qui permet tout
 Another terminal beside this one	Un autre terminal à côté de celui-ci
 Answer	Réponse
 Answer: %1	Réponse : %1
@@ -119,11 +166,16 @@ Appearance	Apparence
 Apply	Appliquer
 Arguments	Arguments
 Arrange	Disposition
+Arrow	Flèche
 Arrow (A)	Flèche (A)
 Arrow keys turn the page, L: laser pointer, Esc: end	Les flèches tournent la page, L : pointeur laser, Échap : terminer
+As a table	En tableau
+As a tree	En arborescence
 As in Photoshop.	Comme dans Photoshop.
 As it was	Comme avant
 As one fraction	En une seule fraction
+As small as possible (72 dots an inch)	Le plus petit possible (72 points par pouce)
+As wide as the window	Largeur de la fenêtre
 Ask something. Enter sends, Shift+Enter makes a new line.	Posez une question. Entrée envoie, Maj+Entrée fait une nouvelle ligne.
 Ask the assistant	Demander à l'assistant
 Asking…	Demande en cours…
@@ -132,15 +184,24 @@ Assistant settings	Réglages de l'assistant
 At %1, %2; %3 by %4; on %5	À %1, %2 ; %3 sur %4 ; sur %5
 At infinity only the highest powers count	À l'infini, seules les plus hautes puissances comptent
 At most. Exact answers, such as 1/3 and √2, are shown as well.	Au maximum. Les réponses exactes, comme 1/3 et √2, sont affichées aussi.
+At the headings of its contents	Aux titres de son sommaire
 Attach to what it touches, and follow when that moves	Attacher à ce qu'elle touche, et le suivre
+Attached files	Fichiers joints
+Author	Auteur
 Average	Moyenne
 Back to how it was.	Retour à l'état d'avant.
+Back to where I was	Revenir où j'étais
+Back to where I was in the PDF	Revenir où j'étais dans le PDF
 Background and grid	Fond et grille
 Better reading of formulas	Meilleure lecture des formules
 Binary	Binaire
 Black and white	Noir et blanc
 Black and white with clear edges.	Noir et blanc avec des bords nets.
 Black on white	Noir sur blanc
+Black out	Noircir
+Black out for good	Noircir définitivement
+Blacked out. %1 pages are pictures now; what was below is gone when you save.	Noirci. %1 pages sont maintenant des images ; ce qui était dessous disparaît à l'enregistrement.
+Blacked out. The page is a picture now; what was below is gone when you save.	Noirci. La page est maintenant une image ; ce qui était dessous disparaît à l'enregistrement.
 Blank note	Note vierge
 Blend mode	Mode de fusion
 Blue	Bleu
@@ -149,11 +210,16 @@ Board	Tableau
 Bold	Gras
 Bookmarks	Signets
 Both changed the same lines. Solve the files under “To solve”, then continue.	Les deux ont modifié les mêmes lignes. Résolvez les fichiers sous « À résoudre », puis continuez.
+Both sides beside each other	Les deux côtés l'un à côté de l'autre
+Both sides need the same number of rows	Les deux côtés doivent avoir le même nombre de lignes
 Both sides squared	Les deux membres au carré
 Both sides to the power that undoes the root	Les deux membres à la puissance qui annule la racine
 Both you and the server have new commits.	Vous et le serveur avez de nouveaux commits.
+Bottom left	En bas à gauche
 Bottom left corner	Coin inférieur gauche
+Bottom right	En bas à droite
 Bottom right corner	Coin inférieur droit
+Bottom, in the middle	En bas au milieu
 Box	Cadre
 Box background	Fond du cadre
 Branch five	Branche cinq
@@ -177,6 +243,8 @@ Build	Compiler
 Bullets	Puces
 Button	Bouton
 By parts again and again: each time the power becomes one less	Par parties à plusieurs reprises : la puissance diminue de un à chaque fois
+CONFIDENTIAL	CONFIDENTIEL
+COPY	COPIE
 Calculation	Calcul
 Call stack	Pile d'appels
 Calligraphy	Calligraphie
@@ -186,6 +254,8 @@ Centre	Centrer
 Chain rule: f(u)' = f'(u)·u'	Règle de la chaîne : f(u)' = f'(u)·u'
 Chalk	Craie
 Change a value	Modifier une valeur
+Change the password…	Changer le mot de passe…
+Changed	Modifié
 Changes	Modifications
 Change…	Modifier…
 Characters	Caractères
@@ -196,12 +266,14 @@ Check spelling	Vérifier l'orthographe
 Check: put in, both sides are the same	Vérification : après remplacement, les deux membres sont égaux
 Checklist	Liste à cocher
 Choose a model in the settings first.	Choisissez d'abord un modèle dans les réglages.
+Choose a picture…	Choisir une image…
 Choose folder…	Choisir un dossier…
 Choose the notes folder	Choisir le dossier des notes
 Choose the notes folder…	Choisir le dossier des notes…
 Choose…	Choisir…
 Circles, boxes, triangles and lines drawn by hand become neat. Without it: hold still at the end of a stroke.	Les cercles, cadres, triangles et lignes tracés à la main deviennent nets. Sinon : restez immobile à la fin du trait.
 Clear	Effacer
+Clear everything	Tout effacer
 Clear layer	Vider le calque
 Clear list	Vider la liste
 Click a shortcut to change it.	Cliquez sur un raccourci pour le modifier.
@@ -209,6 +281,7 @@ Click an object on any layer to select it. Off: only objects on the active layer
 Click left of a line number to set a breakpoint, then start.	Cliquez à gauche d'un numéro de ligne pour poser un point d'arrêt, puis démarrez.
 Click to see how it is worked out	Cliquez pour voir le calcul
 Click to see how it is worked out. Tab writes the answer.	Cliquez pour voir le calcul. Tab écrit la réponse.
+Click where it should stand	Cliquez où elle doit être
 Click, then press the keys. Backspace clears it, Esc leaves it.	Cliquez, puis appuyez sur les touches. Retour arrière efface, Échap abandonne.
 Clicking picks objects on every layer; off, only on the active one.	Un clic choisit les objets de tous les calques ; désactivé, seulement de l'actif.
 Clicks can't go through now: there would be no way to get the window back. Turn on the icon next to the clock first.	Les clics ne peuvent pas traverser maintenant : impossible de récupérer la fenêtre. Activez d'abord l'icône près de l'horloge.
@@ -218,6 +291,7 @@ Clipboard	Presse-papiers
 Clipping mask: show this layer only where the one below has something	Masque d'écrêtage : n'afficher ce calque que là où celui du dessous a du contenu
 Close	Fermer
 Close brackets and quotes	Fermer parenthèses et guillemets
+Close everything	Tout fermer
 Close folder	Fermer le dossier
 Close others	Fermer les autres
 Close split	Fermer la vue divisée
@@ -235,7 +309,10 @@ Colour balance	Balance des couleurs
 Colour over it	Couleur par-dessus
 Colours for good and bad	Couleurs pour bien et mal
 Colours from the language server	Couleurs du serveur de langage
+Colours in code	Couleurs dans le code
 Coming up	À venir
+Comment	Commentaire
+Comment on it	Le commenter
 Commit	Valider
 Commit and push	Valider et envoyer
 Commit message	Message de commit
@@ -251,6 +328,7 @@ Compare with the saved file	Comparer avec le fichier enregistré
 Compare with which tab?	Comparer avec quel onglet ?
 Completed the square below the line	Carré complété au dénominateur
 Condition…	Condition…
+Contents	Sommaire
 Continue	Continuer
 Contrast	Contraste
 Contrast colours	Couleurs de contraste
@@ -258,6 +336,7 @@ Conversation	Conversation
 Conversion	Conversion
 Copied	Copié
 Copied.	Copié.
+Copied. It can be corrected here.	Copié. Il peut être corrigé ici.
 Copy	Copier
 Copy a repository	Copier un dépôt
 Copy a repository from a server (clone)…	Copier un dépôt depuis un serveur (clone)…
@@ -266,6 +345,9 @@ Copy as LaTeX	Copier en LaTeX
 Copy as a picture	Copier comme image
 Copy its number	Copier son numéro
 Copy path	Copier le chemin
+Copy text from the screen	Copier du texte à l'écran
+Copy text from the screen…	Copier du texte à l'écran…
+Copy the path	Copier le chemin
 Copy the problem as LaTeX	Copier le problème en LaTeX
 Copy the value	Copier la valeur
 Copy what was read as LaTeX	Copier ce qui a été lu en LaTeX
@@ -278,13 +360,21 @@ Could be better	À améliorer
 Couldn't look for updates: %1	Impossible de rechercher des mises à jour : %1
 Couldn't save %1 by itself. %2	Impossible d'enregistrer %1 automatiquement. %2
 Counts several times	Compte plusieurs fois
+Cover something	Couvrir quelque chose
+Covered	Couvert
 Crop	Rogner
+Crop the page	Rogner la page
+Crop to this?	Rogner à ceci ?
+Cross	Croix
 Crosses the y axis at	Coupe l'axe y en
 Curved	Courbe
 Custom	Personnalisé
 Cut	Couper
+DO NOT COPY	NE PAS COPIER
+DRAFT	BROUILLON
 Daily	Chaque jour
 Dark	Sombre
+Dark pages	Pages sombres
 Dart isn't installed.	Dart n'est pas installé.
 Dashed	Pointillé
 De l'Hôpital's rule: above and below are replaced by their derivatives	Règle de L'Hôpital : numérateur et dénominateur sont remplacés par leurs dérivées
@@ -305,6 +395,7 @@ Debugging this needs lldb-dap (part of LLVM) or gdb 14 or newer.	Ce débogage de
 Decimal	Décimal
 Decimal places	Décimales
 Decimal, rounded	Décimal, arrondi
+Decisions	Décisions
 Definition	Définition
 Degrees	Degrés
 Delete	Supprimer
@@ -312,7 +403,11 @@ Delete a branch	Supprimer une branche
 Delete all earlier versions that were kept? This can't be undone.	Supprimer toutes les versions antérieures conservées ? C'est irréversible.
 Delete layer	Supprimer le calque
 Delete line	Supprimer la ligne
+Delete pages of the PDF	Supprimer des pages du PDF
+Delete the selected rows	Supprimer les lignes sélectionnées
 Delete them	Les supprimer
+Delete these %1 pages	Supprimer ces %1 pages
+Delete this page	Supprimer cette page
 Delete what was put aside? This can't be undone.	Supprimer ce qui a été mis de côté ? C'est irréversible.
 Deleted %1.	%1 supprimé.
 Delete…	Supprimer…
@@ -321,6 +416,8 @@ Diamond	Losange
 Digits	Chiffres
 Discard changes…	Abandonner les modifications…
 Divided by what stands in front of it	Divisé par ce qui se trouve devant
+Dividing by a matrix isn't possible; multiply by its inverse	On ne peut pas diviser par une matrice ; multipliez par son inverse
+Dividing by zero isn't possible	On ne peut pas diviser par zéro
 Dividing line	Ligne de séparation
 Division by zero	Division par zéro
 Do now	À faire maintenant
@@ -329,6 +426,7 @@ Doing	En cours
 Done	Terminé
 Done with the mask	Terminé avec le masque
 Done.	Terminé.
+Double-click a value to change it.	Double-cliquez sur une valeur pour la modifier.
 Double-click to rename, drag to move, Alt-click for a clipping mask	Double-clic pour renommer, glisser pour déplacer, Alt+clic pour un masque d'écrêtage
 Down	Vertical
 Download	Télécharger
@@ -336,39 +434,65 @@ Download (%1)	Télécharger (%1)
 Downloading… %1 %	Téléchargement… %1 %
 Drag a box around it, in any program. Its keys are under Window. The picture isn't kept or sent.	Tracez un cadre autour, dans n'importe quel programme. Ses touches sont sous Fenêtre. L'image n'est ni gardée ni envoyée.
 Drag a box around the math. Esc cancels.	Tracez un cadre autour des maths. Échap annule.
+Drag a box around the text. Esc cancels.	Tracez un cadre autour du texte. Échap annule.
 Drag the corners; drag inside to move the picture. Shift keeps the proportions.	Faites glisser les coins ; à l'intérieur, déplacez l'image. Maj garde les proportions.
 Drag to move, turn the wheel to zoom, double-click to see everything	Glissez pour déplacer, molette pour zoomer, double-clic pour tout voir
+Draw	Dessiner
 Draw and type anywhere	Dessinez et écrivez partout
 Draw frames (F) around parts of the board: each becomes a page.	Dessinez des cadres (F) autour de parties du tableau : chacun devient une page.
+Draw on the screen	Dessiner sur l'écran
+Draw your signature	Dessinez votre signature
+Drawing	Dessin
+Drawing on the screen. Esc stops.	Dessin sur l'écran. Échap arrête.
 Drop it to open it	Déposez-le pour l'ouvrir
 Drop them to open them	Déposez-les pour les ouvrir
+Due next Monday	Pour lundi prochain
+Due on…	Pour le…
+Due today	Pour aujourd'hui
+Due tomorrow	Pour demain
 Duplicate	Dupliquer
+Duplicate in the PDF	Dupliquer dans le PDF
 Duplicate layer	Dupliquer le calque
 Duplicate layer / layer via copy	Dupliquer le calque / calque par copie
 Duplicate line	Dupliquer la ligne
 E-mail	E-mail
+Each part becomes a file of its own. This one stays as it is.	Chaque partie devient un fichier. Celui-ci reste tel quel.
 Each time a file is saved. Notes › Earlier versions shows them.	À chaque enregistrement. Notes › Versions antérieures les affiche.
 Earlier versions take up %1	Les versions antérieures occupent %1
 Earlier versions…	Versions antérieures…
 Easier letters	Lettres plus lisibles
 Edit	Édition
+Edit the text	Modifier le texte
 Editor	Éditeur
+Edit…	Modifier…
+Eigenvalues	Valeurs propres
+Eigenvector	Vecteur propre
+Ellipse	Ellipse
 Ellipse (O)	Ellipse (O)
 Emboss	Relief
+Empty the form	Vider le formulaire
 Empty: the usual one.	Vide : l'adresse habituelle.
 Encoding used when saving	Encodage à l'enregistrement
 End	Fin
 Ended with code %1.	Terminé avec le code %1.
+Enter	Entrée
 Enter copies it	Entrée le copie
+Enter the owner's password…	Entrer le mot de passe du propriétaire…
+Enter the password…	Entrer le mot de passe…
 Environment	Environnement
 Equation	Équation
 Equations	Équations
 Erase everything touched at once, instead of only the pixels under the eraser	Effacer d'un coup tout ce qui est touché, au lieu des seuls pixels sous la gomme
 Eraser	Gomme
+Eraser, for what was drawn	Gomme, pour ce qui est dessiné
 Errors and warnings in your code are listed here.	Les erreurs et avertissements de votre code s'affichent ici.
 Evaluate an expression	Évaluer une expression
 Every command and its keys.	Toutes les commandes et leurs touches.
 Every command can have the keys that suit you	Chaque commande peut avoir les touches qui vous conviennent
+Every line with a box in your notes, “- [ ] …”, is listed here. Write @2026-12-05 behind it for the day it is due.	Chaque ligne à case de vos notes, « - [ ] … », est listée ici. Écrivez @2026-12-05 à la fin pour le jour prévu.
+Every so many pages	Toutes les tant de pages
+Everything	Tout
+Everything else	Tout le reste
 Everything here takes effect at once, except where it says otherwise.	Tout ici prend effet aussitôt, sauf indication contraire.
 Everything is the same here and on the server.	Tout est identique ici et sur le serveur.
 Everything on one side	Tout d'un côté
@@ -377,10 +501,14 @@ Everywhere	Partout
 Exit	Quitter
 Expanded	Développé
 Explain	Expliquer
+Export as PDF or web page…	Exporter en PDF ou page web…
 Export as picture	Exporter en image
 Export as picture…	Exporter en image…
+Export the note	Exporter la note
+Exported to %1	Exporté vers %1
 Exposure	Exposition
 Expression:	Expression :
+FINAL	FINAL
 Factored	Factorisé
 Factors	Facteurs
 File	Fichier
@@ -389,10 +517,12 @@ Files that already use another width keep theirs.	Les fichiers qui utilisent dé
 Files that have a name, code and whiteboards too. Unnamed tabs are always kept.	Les fichiers nommés, code et tableaux compris. Les onglets sans nom sont toujours conservés.
 Fill	Remplissage
 Fill a closed area or a shape	Remplir une zone fermée ou une forme
+Filling	Remplissage
 Filter	Filtre
 Filters	Filtres
 Find	Rechercher
 Find a command	Chercher une commande
+Find a key or a value	Chercher une clé ou une valeur
 Find a language	Chercher un langage
 Find a setting	Chercher un réglage
 Find any command, file or language with	Trouvez commandes, fichiers et langages avec
@@ -400,19 +530,26 @@ Find anything	Tout rechercher
 Find anything…	Tout rechercher…
 Find edges	Détecter les contours
 Find in all files…	Rechercher dans tous les fichiers…
+Find in the PDF…	Chercher dans le PDF…
+Find in this PDF	Chercher dans ce PDF
+Find it in this PDF	Le chercher dans ce PDF
 Find next	Rechercher le suivant
+Find next in the PDF	Suivant dans le PDF
 Find next on the board	Rechercher le suivant sur le tableau
 Find on the board…	Rechercher sur le tableau…
 Find on this board	Rechercher sur ce tableau
 Find previous	Rechercher le précédent
+Find previous in the PDF	Précédent dans le PDF
 Find previous on the board	Rechercher le précédent sur le tableau
 Find problems	Trouver les problèmes
 Find references	Trouver les références
 Find…	Rechercher…
 Finished	Terminé
 Finished.	Terminé.
+First number	Premier numéro
 First task	Première tâche
 Fit everything	Tout afficher
+Fit the columns	Ajuster les colonnes
 Fit to a corner	Ajuster à un coin
 Fit to contents	Ajuster au contenu
 Flatten	Aplatir
@@ -441,13 +578,17 @@ Found by coming closer step by step	Trouvé par approximations successives
 Fraction	Fraction
 Frame	Cadre
 Frame %1	Cadre %1
+Frame around it	Cadre autour
 Frame background	Fond du cadre
 Frame line	Ligne du cadre
 Frame: a named area, and a page when presenting	Cadre : une zone nommée, et une page en présentation
+Freepad	Freepad
 Freepad %1 is downloaded and checked. Install it now? Everything that is open is kept.	Freepad %1 est téléchargé et vérifié. L'installer maintenant ? Tout ce qui est ouvert est conservé.
 Freepad %1 is out. You have %2.	Freepad %1 est disponible. Vous avez %2.
 Freepad is free software: you may use, change and share it under the GNU General Public License v3.0. It comes without any warranty.	Freepad est un logiciel libre : vous pouvez l'utiliser, le modifier et le partager selon la Licence publique générale GNU v3.0. Il est fourni sans aucune garantie.
+Freepad stays next to the clock for the sticky notes.	Freepad reste près de l'horloge pour les pense-bêtes.
 Freepad's licence	Licence de Freepad
+From	De
 From Git, after the line you are on.	De Git, après la ligne courante.
 From last time	De la dernière fois
 From the language server, the language and the file itself.	Du serveur de langage, du langage et du fichier lui-même.
@@ -471,9 +612,11 @@ Go to definition	Aller à la définition
 Go to file…	Aller au fichier…
 Go to line	Aller à la ligne
 Go to line…	Aller à la ligne…
+Go to page	Aller à la page
 Go to symbol in the project…	Aller à un symbole du projet…
 Go to symbol…	Aller à un symbole…
 Go to the test	Aller au test
+Goal	But
 Good	Bien
 Gradient	Dégradé
 Grain	Grain
@@ -481,6 +624,7 @@ Graph	Graphique
 Graphite	Graphite
 Green	Vert
 Green, red and yellow	Vert, rouge et jaune
+Grey	Gris
 Grey text after the cursor; Tab takes it. The lines around the cursor are sent whenever you pause, so this may cost something all the time.	Texte gris après le curseur ; Tab l'accepte. Les lignes autour du curseur sont envoyées à chaque pause, ce qui peut coûter en continu.
 Group	Grouper
 Group objects	Grouper les objets
@@ -504,6 +648,7 @@ High	Élevé
 High contrast	Contraste élevé
 Highest and lowest points	Points hauts et bas
 Highest point	Point haut
+Highlight	Surligner
 Highlighter	Surligneur
 Highlighter stroke	Trait de surligneur
 Hints between words	Indications entre les mots
@@ -521,6 +666,7 @@ If yes	Si oui
 Ignore this file	Ignorer ce fichier
 Ignore “%1”	Ignorer « %1 »
 Important	Important
+Import…	Importer…
 Improve the writing	Améliorer le texte
 In notes and in a whiteboard's text. Everywhere: equations and formulas too, not only what ends with an equals sign. Tab writes the answer, a click shows the steps.	Dans les notes et le texte d'un tableau. Partout : aussi les équations et formules, pas seulement ce qui finit par un signe égal. Tab écrit la réponse, un clic montre les étapes.
 In the background	En arrière-plan
@@ -533,9 +679,15 @@ Indentation	Retrait
 Inequality	Inéquation
 Information on hover	Informations au survol
 Insert	Insérer
+Insert a PDF…	Insérer un PDF…
+Insert a blank page	Insérer une page vide
+Insert a blank page into the PDF	Insérer une page vide dans le PDF
 Insert a link to a note…	Insérer un lien vers une note…
 Insert image	Insérer une image
 Insert image…	Insérer une image…
+Insert pages	Insérer des pages
+Insert pages from a PDF…	Insérer des pages d'un PDF…
+Insert pictures as pages…	Insérer des images comme pages…
 Install	Installer
 Install…	Installer…
 Integral	Intégrale
@@ -545,26 +697,44 @@ Integrated one by one	Intégrés un par un
 Invert	Inverser
 It answers questions about your notes and code, with a key of your own or a model on your PC. Nothing is sent anywhere until you turn it on and ask.	Il répond aux questions sur vos notes et votre code, avec votre propre clé ou un modèle sur votre PC. Rien n'est envoyé avant que vous l'activiez et posiez une question.
 It can only change sides here	Le signe ne peut changer qu'ici
+It can't be printed.	Impossible de l'imprimer.
 It doesn't compile. The debug console says why.	Cela ne compile pas. La console de débogage dit pourquoi.
+It is damaged, and its pages can't be read.	Il est endommagé et ses pages sont illisibles.
+It is kept in Freepad's own folder, not encrypted.	Elle est gardée dans le dossier de Freepad, non chiffrée.
+It is needed to open the PDF from then on. Nobody can reset it. The file is encrypted with AES-256, which every recent PDF reader knows.	Il faudra l'entrer pour ouvrir le PDF. Personne ne peut le réinitialiser. Le fichier est chiffré en AES-256, que tout lecteur PDF récent connaît.
+It is needed to show it again.	Il est nécessaire pour l'afficher à nouveau.
+It is protected in a way Freepad doesn't know.	Il est protégé d'une façon que Freepad ne connaît pas.
+It is protected when you save it.	Il est protégé à l'enregistrement.
+It is put onto the page like a drawing. It is no digital signature, which proves who signed.	Elle est posée sur la page comme un dessin. Ce n'est pas une signature numérique, qui prouve qui a signé.
+It is saved in the PDF with each note. Empty: no name.	Il est enregistré dans le PDF avec chaque note. Vide : pas de nom.
 It is solved	C'est résolu
 It is the square of a sum	C'est le carré d'une somme
+It isn't open.	Il n'est pas ouvert.
+It needs its password.	Il faut son mot de passe.
 It stays next to the clock. File › Exit ends it.	Il reste près de l'horloge. Fichier › Quitter le ferme.
 Italic	Italique
+Its author doesn't allow changes to this PDF.	Son auteur n'autorise pas de modifier ce PDF.
+Its author doesn't allow pages to be taken from that PDF.	Son auteur n'autorise pas d'extraire des pages de ce PDF.
+Its author doesn't allow this PDF to be printed.	Son auteur n'autorise pas d'imprimer ce PDF.
 Its end	Sa fin
 Its history…	Son historique…
 Its start	Son début
 Join lines	Joindre les lignes
 Just write	Écrivez, tout simplement
 Kanban board	Tableau Kanban
+Keep as a template…	Garder comme modèle…
 Keep both	Garder les deux
 Keep current size	Garder la taille actuelle
 Keep earlier versions	Conserver les versions antérieures
 Keep headers in view	Garder les en-têtes visibles
+Keep it on a whiteboard	Garder sur un tableau
 Keep mine	Garder la mienne
 Keep running when the window is closed	Continuer quand la fenêtre est fermée
+Keep the drawing	Garder le dessin
 Keep the macro…	Garder la macro…
 Keep what isn't saved	Garder ce qui n'est pas enregistré
 Keeping	Conservation
+Kept as the template “%1”	Gardé comme modèle « %1 »
 Kept for this file. Running and debugging use it from now on.	Conservé pour ce fichier. Utilisé désormais pour exécuter et déboguer.
 Kept in Windows' credential store, not in a file.	Conservée dans le coffre d'identifiants de Windows, pas dans un fichier.
 Kept macros	Macros gardées
@@ -573,9 +743,12 @@ Keyboard	Clavier
 Keyboard shortcuts	Raccourcis clavier
 Keyboard, mouse and motion	Clavier, souris et mouvement
 Keys that work in every program	Touches actives dans tous les programmes
+Keywords	Mots clés
+Kind	Type
 Language	Langue
 Language server	Serveur de langage
 Languages	Langages
+Languages, with commas between them	Langages, séparés par des virgules
 Language…	Langage…
 Larger scroll bars, handles and rows	Barres de défilement, poignées et lignes plus grandes
 Laser pointer	Pointeur laser
@@ -593,6 +766,7 @@ Layers panel	Panneau des calques
 Layout	Disposition
 Leave	Laisser
 Leave a small gap at the edges	Laisser une petite marge aux bords
+Leave out the white paper	Retirer le papier blanc
 Left side	Membre de gauche
 Less motion	Moins de mouvement
 Less opaque	Moins opaque
@@ -605,7 +779,9 @@ Licences of others	Licences de tiers
 Light	Clair
 Lightness	Luminosité
 Limit	Limite
+Limit what others may do with it	Limiter ce que les autres peuvent en faire
 Line	Ligne
+Line %1 isn't valid JSON (at “%2”).	La ligne %1 n'est pas du JSON valide (à « %2 »).
 Line (L)	Ligne (L)
 Line endings	Fins de ligne
 Line numbers	Numéros de ligne
@@ -626,6 +802,7 @@ Lock protected notes when unused	Verrouiller les notes protégées inutilisées
 Lock protected tabs now	Verrouiller maintenant les onglets protégés
 Lock transparency: draw only where there is something already	Verrouiller la transparence : dessiner seulement là où il y a déjà quelque chose
 Longer	Plus longtemps
+Look	Aspect
 Look again	Chercher à nouveau
 Look for changes on the server	Chercher les modifications sur le serveur
 Look for tests	Chercher les tests
@@ -637,17 +814,24 @@ Loudness	Volume
 Low	Faible
 Lowest point	Point bas
 Macros	Macros
+Made	Créé
+Made with	Fait avec
 Main idea	Idée principale
 Make a list of it	En faire une liste
+Make a snippet of the selection…	Faire un extrait de la sélection…
+Make it a sticky note	En faire un pense-bête
 Make it simpler	Simplifier
 Mark the word being read	Marquer le mot lu
+Mark to black out	Marquer à noircir
 Marker	Marqueur
+Marker, drawn freely	Marqueur, à main levée
 Marks what is selected or active.	Marque ce qui est sélectionné ou actif.
 Mask	Masque
 Match case	Respecter la casse
 Math	Maths
 Maximize	Agrandir
 Medium	Moyen
+Meeting	Réunion
 Menu	Menu
 Menu bar	Barre de menus
 Merge down	Fusionner avec le calque inférieur
@@ -690,12 +874,20 @@ Move up	Monter
 Multiplied out	Développé
 Multiplied out, and like terms put together	Développé, termes semblables regroupés
 Multiplied out, everything on one side	Développé, tout d'un côté
+My name for notes	Mon nom pour les notes
+My name for notes: %1…	Mon nom pour les notes : %1…
+My name for notes…	Mon nom pour les notes…
+My signature	Ma signature
 Name	Nom
 Name of the macro:	Nom de la macro :
 Name of the model	Nom du modèle
+Name of the template:	Nom du modèle :
 Name:	Nom :
 Narrator, NVDA, JAWS, blind, announcements	Narrateur, NVDA, JAWS, lecteur d'écran, aveugle, annonces
 Never	Jamais
+New	Nouveau
+New PDF	Nouveau PDF
+New PDF from pictures…	Nouveau PDF à partir d'images…
 New adjustment layer	Nouveau calque de réglage
 New branch	Nouvelle branche
 New branch from here…	Nouvelle branche à partir d'ici…
@@ -709,6 +901,8 @@ New folder…	Nouveau dossier…
 New group	Nouveau groupe
 New layer	Nouveau calque
 New note	Nouvelle note
+New note from a template…	Nouvelle note d'après un modèle…
+New sticky note	Nouveau pense-bête
 New tab	Nouvel onglet
 New terminal	Nouveau terminal
 New text boxes get their own layer	Chaque nouvelle zone de texte sur son calque
@@ -719,9 +913,12 @@ Next	Suivant
 Next bookmark	Signet suivant
 Next difference	Différence suivante
 Next monitor	Écran suivant
+Next page	Page suivante
 Next problem	Problème suivant
 Next tab	Onglet suivant
+Next week	Semaine prochaine
 No closed file to open again.	Aucun fichier fermé à rouvrir.
+No date	Sans date
 No differences	Aucune différence
 No effects	Aucun effet
 No folder open	Aucun dossier ouvert
@@ -731,6 +928,7 @@ No limit was found	Aucune limite trouvée
 No notes here yet	Pas encore de notes
 No open tab is protected with a password.	Aucun onglet ouvert n'est protégé par mot de passe.
 No outline	Pas de plan
+No pages were chosen.	Aucune page n'a été choisie.
 No problems	Aucun problème
 No problems in this file.	Aucun problème dans ce fichier.
 No quick fixes here.	Aucune correction rapide ici.
@@ -742,37 +940,48 @@ No tasks yet	Pas encore de tâches
 No tests	Aucun test
 No tests found in this folder.	Aucun test dans ce dossier.
 No tests were found in this folder. Python, Rust, Go, JavaScript, .NET and CMake projects are recognised.	Aucun test dans ce dossier. Les projets Python, Rust, Go, JavaScript, .NET et CMake sont reconnus.
+No text was found in that box.	Aucun texte trouvé dans ce cadre.
+No text was found.	Aucun texte trouvé.
 None	Aucun
 None of the tasks here is for building. Pick one (Shift+F7).	Aucune tâche ici ne sert à compiler. Choisissez-en une (Maj+F7).
+None of them can be read.	Aucune n'est lisible.
 None yet	Aucun pour l'instant
 Normal	Normal
 Not committed yet	Pas encore validé
+Not done yet	Pas encore fait
 Not needed on this PC	Inutile sur ce PC
+Not on the first page	Pas sur la première page
 Not urgent	Pas urgent
 Note	Note
 Note colour	Couleur de la note
 Notes	Notes
 Notes and whiteboards saved in the notes folder are listed here. #tags and [[links]] in them work too.	Les notes et tableaux du dossier des notes sont listés ici. Les #étiquettes et [[liens]] fonctionnent aussi.
 Notes folder	Dossier des notes
+Notes in this PDF	Notes de ce PDF
 Notes › All notes searches it, with tags and links.	Notes › Toutes les notes y cherche, avec étiquettes et liens.
 Notes, code and whiteboards in one small window	Notes, code et tableaux dans une petite fenêtre
+Nothing	Rien
 Nothing could be read here	Rien n'a pu être lu ici
 Nothing fits exactly. These come close.	Rien ne correspond exactement. Voici ce qui s'en approche.
 Nothing found	Rien trouvé
 Nothing has changed	Rien n'a changé
 Nothing is being debugged.	Rien n'est en cours de débogage.
+Nothing is noted in this PDF yet.	Rien n'est encore noté dans ce PDF.
 Nothing matches	Aucune correspondance
 Nothing new on the server.	Rien de nouveau sur le serveur.
 Nothing slides or fades. Windows' own setting counts as well.	Rien ne glisse ni ne s'estompe. Le réglage de Windows compte aussi.
 Nothing to build was found here. Write a task of your own (Shift+F7).	Rien à compiler ici. Écrivez votre propre tâche (Maj+F7).
+Nothing to do	Rien à faire
 Nothing to list	Rien à lister
 Nothing to set.	Rien à régler.
 Nothing was recorded.	Rien n'a été enregistré.
+Nothing was saved.	Rien n'a été enregistré.
 Nothing yet	Rien pour l'instant
 Numbered list	Liste numérotée
 Numbers	Nombres
 Numbers, units, equations, derivatives, integrals, limits, graphs.	Nombres, unités, équations, dérivées, intégrales, limites, graphiques.
 OCR, LaTeX, model, AI, download	OCR, LaTeX, modèle, IA, téléchargement
+OK	OK
 Objects no longer snap to each other	Les objets ne s'aimantent plus entre eux
 Objects on the board	Objets sur le tableau
 Objects snap to each other	Les objets s'aimantent entre eux
@@ -785,15 +994,30 @@ On the server	Sur le serveur
 On whiteboards. Read on this PC, when the pen rests; a drawing isn't taken for math.	Sur les tableaux. Lues sur ce PC, quand le stylo s'arrête ; un dessin n'est pas pris pour des maths.
 Once	Une fois
 One colour	Une couleur
+One diagonal multiplied, less the other one	Une diagonale multipliée, moins l'autre
 One idea and where it leads	Une idée et où elle mène
+One level in	Un niveau vers l'intérieur
+One level out	Un niveau vers l'extérieur
 One more cursor above	Un curseur de plus au-dessus
 One more cursor below	Un curseur de plus en dessous
+One of the numbers on the diagonal is zero	L'un des nombres de la diagonale est nul
 One solution	Une solution
 One unknown taken out of the other equations	Une inconnue éliminée des autres équations
 One value from each part tells which parts belong	Une valeur de chaque intervalle dit lesquels conviennent
+Only a square matrix has a determinant	Seule une matrice carrée a un déterminant
+Only a square matrix has a trace	Seule une matrice carrée a une trace
+Only a square matrix has an adjugate	Seule une matrice carrée a une adjointe
+Only a square matrix has an inverse	Seule une matrice carrée a une inverse
+Only a square matrix has eigenvalues	Seule une matrice carrée a des valeurs propres
+Only a square matrix has powers	Seule une matrice carrée a des puissances
+Only cover	Seulement couvrir
 Only functions of one letter can be drawn	Seules les fonctions d'une lettre peuvent être tracées
+Only its title	Seulement son titre
 Only looks. Nothing is downloaded or installed without asking.	Cherche seulement. Rien n'est téléchargé ni installé sans demander.
+Only notes can be sticky notes.	Seules les notes peuvent être des pense-bêtes.
+Only rows with…	Seulement les lignes avec…
 Only the current paragraph stands out	Seul le paragraphe courant ressort
+Only the drawing	Seulement le dessin
 Only whole numbers can be written like this	Seuls les nombres entiers s'écrivent ainsi
 Opacity	Opacité
 Opacity while clicks go through	Opacité pendant que les clics traversent
@@ -806,13 +1030,19 @@ Open a folder with tests: Python, Rust, Go, JavaScript, .NET and CMake projects 
 Open a note or code to insert it into.	Ouvrez une note ou du code où l'insérer.
 Open a note, code or a whiteboard first.	Ouvrez d'abord une note, du code ou un tableau.
 Open another folder	Ouvrir un autre dossier
+Open everything	Tout ouvrir
 Open file	Ouvrir un fichier
 Open file…	Ouvrir un fichier…
 Open folder	Ouvrir un dossier
 Open folder…	Ouvrir un dossier…
+Open in Freepad	Ouvrir dans Freepad
 Open in terminal	Ouvrir dans le terminal
+Open its text as a note	Ouvrir son texte comme note
 Open link	Ouvrir le lien
+Open questions	Questions ouvertes
 Open recent	Ouvrir un fichier récent
+Open the note	Ouvrir la note
+Open this address?\n\n%1	Ouvrir cette adresse ?\n\n%1
 Opportunities	Opportunités
 Orange	Orange
 Order, align, space evenly, flip	Ordonner, aligner, répartir, retourner
@@ -822,12 +1052,29 @@ Out of the corner	Hors du coin
 Outdent	Diminuer le retrait
 Outline	Plan
 Over one line; the top has to be zero	Sur un même dénominateur ; le numérateur doit être nul
+Overdue	En retard
+Own words…	Mes propres mots…
+PAID	PAYÉ
+PDF	PDF
+PDF as wide as the window	PDF à la largeur de la fenêtre
+Page	Page
+Page %1	Page %1
+Page %1 can't be read.	La page %1 ne peut pas être lue.
 Page %1 of %2	Page %1 sur %2
+Page numbers	Numéros de page
+Page numbers…	Numéros de page…
+Page:	Page :
+Pages	Pages
+Pages as pictures	Pages en images
+Pages as pictures…	Pages en images…
+Pages, contents and notes of the PDF	Pages, sommaire et notes du PDF
+Pages, contents, notes	Pages, sommaire, notes
 Paint on it	Peindre dessus
 Painting the mask of “%1”: the pen hides, the eraser shows	Masque de « %1 » : le stylo cache, la gomme montre
 Panel below	Panneau du bas
 Parameter names and types, where the language server knows them.	Noms et types des paramètres, quand le serveur de langage les connaît.
 Password	Mot de passe
+Password, AES-256	Mot de passe, AES-256
 Paste	Coller
 Paste your key	Collez votre clé
 Pause	Pause
@@ -842,8 +1089,15 @@ Pick a colour from the board	Prélever une couleur sur le tableau
 Pick a language first (bottom right), then run.	Choisissez d'abord un langage (en bas à droite), puis exécutez.
 Picture	Image
 Pictures	Images
+Pictures for printing (200 dots an inch)	Images pour l'impression (200 points par pouce)
+Pictures for the screen (120 dots an inch)	Images pour l'écran (120 points par pouce)
+Pictures stay as they are: only what isn't needed goes	Les images restent : seul le superflu part
 Picture…	Image…
+Pin	Épingler
+Pin or unpin the tab	Épingler ou désépingler l'onglet
+Pink	Rose
 Pixelate	Pixelliser
+Places are marked to be blacked out. As it is, they would only be covered, and what is below could still be read by others.\n\nBlack them out for good? Those pages become pictures.	Des endroits sont marqués à noircir. En l'état, ils seraient seulement couverts et d'autres pourraient lire ce qu'il y a dessous.\n\nLes noircir définitivement ? Ces pages deviennent des images.
 Plain text	Texte brut
 Plan	Planifier
 Play	Jouer
@@ -862,17 +1116,22 @@ Preview	Aperçu
 Previous	Précédent
 Previous bookmark	Signet précédent
 Previous difference	Différence précédente
+Previous page	Page précédente
 Previous tab	Onglet précédent
 Prime factors	Facteurs premiers
 Prime number	Nombre premier
 Print instead of stopping	Afficher au lieu d'arrêter
 Print note or board	Imprimer la note ou le tableau
+Printing page %1 of %2	Impression de la page %1 sur %2
 Print…	Imprimer…
 Priorities	Priorités
 Problem	Problème
 Problems	Problèmes
 Product rule: (uv)' = u'v + uv'	Règle du produit : (uv)' = u'v + uv'
 Programming languages	Langages de programmation
+Project	Projet
+Properties	Propriétés
+Properties…	Propriétés…
 Pros and cons	Pour et contre
 Protect	Protéger
 Protect with a password	Protéger par mot de passe
@@ -880,12 +1139,15 @@ Protect with a password…	Protéger par mot de passe…
 Protected files can't be run.	Les fichiers protégés ne peuvent pas être exécutés.
 Protected notes aren't sent to the assistant.	Les notes protégées ne sont pas envoyées à l'assistant.
 Protected. Without the password, nobody can read it again, not even you.	Protégée. Sans le mot de passe, plus personne ne peut la lire, pas même vous.
+Protection	Protection
+Protractor	Rapporteur
 Publish	Publier
 Pull	Récupérer
 Pull %1 and push %2 commits	Récupérer %1 et envoyer %2 commits
 Pull %1 commits	Récupérer %1 commits
 Pulled.	Récupéré.
 Pulling…	Récupération…
+Purple	Violet
 Push	Envoyer
 Push %1 commits	Envoyer %1 commits
 Push this branch to the server for the first time	Envoyer cette branche au serveur pour la première fois
@@ -895,7 +1157,11 @@ Put aside	Mis de côté
 Put aside.	Mis de côté.
 Put changes aside	Mettre les modifications de côté
 Put in	Remplacé
+Put it away	La ranger
+Put it in a note	Le mettre dans une note
 Put mine on top (rebase)	Mettre les miens par-dessus (rebase)
+Put onto every page	Poser sur toutes les pages
+Put onto pages	Poser sur les pages
 Put over one line and shortened	Mis sur un même dénominateur et simplifié
 Put the answer on the board	Placer la réponse sur le tableau
 Put the graph on the board	Placer le graphique sur le tableau
@@ -906,17 +1172,25 @@ Quick fixes need a language server for this language.	Les corrections rapides de
 Quick fix…	Correction rapide…
 Quotation	Citation
 Quotient rule: (u/v)' = (u'v − uv') / v²	Règle du quotient : (u/v)' = (u'v − uv') / v²
+RECEIVED	REÇU
+REJECTED	REFUSÉ
 Radial	Radial
 Radians	Radians
 Radius	Rayon
 Read aloud, or stop	Lire à voix haute ou arrêter
+Read it	Le lire
 Read math on the sc&reen…	Lire des maths à l'éc&ran…
 Read math on the screen	Lire des maths à l'écran
 Read math on the screen…	Lire des maths à l'écran…
+Read the text of scanned pages	Lire le texte des pages numérisées
+Readers are asked to keep to this; it can't be enforced.	Les lecteurs sont priés de le respecter ; cela ne peut être imposé.
 Reading	Lecture
+Reading %1…	Lecture de %1…
+Reading page %1 of %2…	Lecture de la page %1 sur %2…
 Reading…	Lecture…
 Reads notes, code and whiteboards aloud (Ctrl+Alt+Shift+R). Nothing leaves this PC.	Lit notes, code et tableaux à voix haute (Ctrl+Alt+Maj+R). Rien ne quitte ce PC.
 Rebasing	Rebase en cours
+Received, with the date	Reçu, avec la date
 Recent	Récents
 Record a macro	Enregistrer une macro
 Record a macro first.	Enregistrez d'abord une macro.
@@ -928,6 +1202,7 @@ Redo	Rétablir
 Refresh	Actualiser
 Regular expression	Expression régulière
 Relaxed	Tranquilles
+Remember it on this PC	La mémoriser sur ce PC
 Remind me	Me le rappeler
 Remind me…	Me le rappeler…
 Reminder	Rappel
@@ -935,6 +1210,8 @@ Reminders come up while Freepad is running. Settings › Window can keep it runn
 Remove	Retirer
 Remove all bookmarks	Retirer tous les signets
 Remove all breakpoints	Retirer tous les points d'arrêt
+Remove all of this: title, author, programs, dates	Retirer tout cela : titre, auteur, programmes, dates
+Remove the password	Retirer le mot de passe
 Remove the password? Anybody with the file can read it then.	Retirer le mot de passe ? Toute personne ayant le fichier pourra le lire.
 Remove the password…	Retirer le mot de passe…
 Rename symbol	Renommer le symbole
@@ -958,6 +1235,11 @@ Room between lines	Espace entre les lignes
 Room between words	Espace entre les mots
 Rose	Rose
 Rounded rectangle	Rectangle arrondi
+Rows are combined until each one begins further to the right	On combine les lignes jusqu'à ce que chacune commence plus à droite
+Rows are combined until the left side is done	On combine les lignes jusqu'à finir le côté gauche
+Rows are combined until the left side is the identity matrix; then the inverse stands on the right	On combine les lignes jusqu'à ce que le côté gauche soit la matrice identité ; l'inverse se trouve alors à droite
+Rows are combined until there are only zeros below the diagonal	On combine les lignes jusqu'à n'avoir que des zéros sous la diagonale
+Ruler	Règle
 Run	Exécuter
 Run a task…	Exécuter une tâche…
 Run all tests	Lancer tous les tests
@@ -971,16 +1253,27 @@ Run with arguments	Exécuter avec des arguments
 Run with arguments…	Exécuter avec des arguments…
 Running	En cours
 Rust isn't installed.	Rust n'est pas installé.
+SAMPLE	SPÉCIMEN
+SIGN HERE	SIGNER ICI
 Sample	Exemple
 Saturation	Saturation
 Save	Enregistrer
+Save a copy	Enregistrer une copie
 Save all	Tout enregistrer
 Save as	Enregistrer sous
+Save as pictures…	Enregistrer en images…
 Save as…	Enregistrer sous…
 Save files by itself	Enregistrer automatiquement
+Save pages	Enregistrer des pages
+Save the attached file	Enregistrer le fichier joint
 Save the file first: its arguments are kept for it.	Enregistrez d'abord le fichier : ses arguments sont gardés avec lui.
+Save these %1 pages as a PDF…	Enregistrer ces %1 pages en PDF…
+Save this page as a PDF…	Enregistrer cette page en PDF…
 Saved	Enregistré
+Saved beside the PDF; this one stays as it is.	Enregistrée à côté ; celui-ci reste tel quel.
 Saved.	Enregistré.
+Saved: %1	Enregistré : %1
+Save…	Enregistrer…
 Scene %1	Scène %1
 Scenes, each a page for presenting	Des scènes, chacune une page à présenter
 Search	Rechercher
@@ -996,7 +1289,9 @@ Select all same words	Sélectionner tous les mots identiques
 Select and move	Sélectionner et déplacer
 Select everything on it	Sélectionner tout son contenu
 Select from any layer	Sélectionner sur tous les calques
+Select text and what is on the pages	Sélectionner le texte et ce qui est sur les pages
 Select the next same word	Sélectionner le mot identique suivant
+Select the text first.	Sélectionnez d'abord le texte.
 Select three or more objects to space them evenly.	Sélectionnez au moins trois objets pour les répartir.
 Select two or more objects to group them.	Sélectionnez au moins deux objets pour les grouper.
 Select two or more objects to line them up.	Sélectionnez au moins deux objets pour les aligner.
@@ -1014,11 +1309,16 @@ Settings…	Réglages…
 Seven days side by side	Sept jours côte à côte
 Several cursors	Plusieurs curseurs
 Shadow	Ombre
+Shape	Forme
 Shapes	Formes
 Sharpen	Netteté
+Sharpness	Netteté
 Shell	Shell
 Short passwords can be guessed. Use at least 8 characters, better a few words.	Un mot de passe court se devine. Au moins 8 caractères, mieux : quelques mots.
+Short word	Mot court
+Short words that become more text, in code and in notes.	Des mots courts qui deviennent plus de texte, dans le code et les notes.
 Show	Afficher
+Show all of it	Tout afficher
 Show answers	Afficher les réponses
 Show in Explorer	Afficher dans l'Explorateur
 Show it on its page	Afficher sur sa page
@@ -1029,19 +1329,26 @@ Show the %1 steps	Afficher les %1 étapes
 Show the graph	Afficher le graphique
 Show the step	Afficher l'étape
 Show the steps	Afficher les étapes
+Show where to fill in	Montrer où remplir
 Show who wrote each line	Afficher l'auteur de chaque ligne
 Side panel	Panneau latéral
+Sign here with the mouse, a pen or a finger	Signez ici à la souris, au stylet ou au doigt
+Signature	Signature
+Signature…	Signature…
 Simplified	Simplifié
 Size	Taille
 Size in a corner	Taille dans un coin
 Size of everything	Taille de tout
+Slanted	En biais
 Small	Petit
+Smaller…	Plus petite…
 Smoothing	Lissage
 Smoothing, pen pressure, tidy shapes	Lissage, pression, formes nettes
 Snap to other objects	Aimanter aux autres objets
 Snap to other objects (hold Ctrl to place freely)	Aimanter aux autres objets (Ctrl pour placer librement)
 Snap to the grid	Aimanter à la grille
 Snap when dragged near a corner	S'ancrer près d'un coin
+Snippets	Extraits
 Softly, in code	Légère, dans le code
 Softness	Douceur
 Solid while I'm using it	Opaque quand je l'utilise
@@ -1055,8 +1362,10 @@ Solve math	Résoudre les maths
 Solved for it	Résolu pour elle
 Solved for one unknown, and put into the others	Résolu pour une inconnue, remplacée dans les autres
 Solved for the square	Résolu pour le carré
+Something else…	Autre chose…
 Something is missing at the end	Il manque quelque chose à la fin
 Something is missing between the brackets	Il manque quelque chose entre les parenthèses
+Something is missing in the matrix	Il manque quelque chose dans la matrice
 Sort lines	Trier les lignes
 Source control	Gestion de versions
 Space evenly across	Répartir horizontalement
@@ -1064,12 +1373,16 @@ Space evenly down	Répartir verticalement
 Spaces: %1	Espaces : %1
 Speed	Vitesse
 Split down	Diviser vers le bas
+Split into several PDFs	Diviser en plusieurs PDF
+Split into several PDFs…	Diviser en plusieurs PDF…
 Split right	Diviser à droite
 Split the terminal	Diviser le terminal
+Split…	Diviser…
 Spray	Spray
 Stage	Indexer
 Stage everything	Tout indexer
 Staged	Indexé
+Stamp	Tampon
 Start	Démarrer
 Start a repository here	Créer un dépôt ici
 Start again	Recommencer
@@ -1083,6 +1396,7 @@ Steadies the line	Stabilise le trait
 Step into	Entrer
 Step out	Sortir
 Step over	Passer
+Steps	Étapes
 Steps and decisions	Étapes et décisions
 Sticky note	Note autocollante
 Stop	Arrêter
@@ -1093,9 +1407,12 @@ Straight	Droite
 Strength	Intensité
 Strengths	Forces
 Strengths, weaknesses, chances, risks	Forces, faiblesses, opportunités, risques
+Strike out	Barrer
 Strikethrough	Barré
 Stroke	Trait
 Strongly	Forte
+Struck out	Barré
+Subject	Sujet
 Substituted u	Substitution de u
 Substituted u = cos, with sin² = 1 − u²	Substitution u = cos, avec sin² = 1 − u²
 Substituted u = sin, with cos² = 1 − u²	Substitution u = sin, avec cos² = 1 − u²
@@ -1112,11 +1429,14 @@ Tab moves from object to object, the arrow keys move the selected one, Enter edi
 Tab reaches every button	Tab atteint tous les boutons
 Tab width	Largeur de tabulation
 Table	Tableau
+Table or tree	Tableau ou arborescence
 Tabs	Onglets
 Tabs: %1	Tabulations : %1
 Take back the last commit (keeps the changes)	Reprendre le dernier commit (garde les modifications)
+Take it off the desktop…	La retirer du bureau…
 Take over this commit (cherry-pick)	Reprendre ce commit (cherry-pick)
 Take theirs	Prendre la leur
+Take this note off the desktop? Its file stays.	Retirer cette note du bureau ? Son fichier reste.
 Taken apart into partial fractions	Décomposé en éléments simples
 Takes effect after a restart.	Prend effet après un redémarrage.
 Taking over a commit	Reprise d'un commit
@@ -1131,16 +1451,28 @@ Terminal and problems	Terminal et problèmes
 Test output	Sortie du test
 Tests	Tests
 Text	Texte
+Text on the screen	Texte à l'écran
 Text size	Taille du texte
 Text, buttons and panels together. Takes effect after a restart.	Texte, boutons et panneaux ensemble. Prend effet après un redémarrage.
+Text:	Texte :
 That address doesn't say anything about versions.	Cette adresse ne dit rien des versions.
 That area isn't closed, so it would fill everything. Close the gap, or zoom out until all of it is in view.	Cette zone n'est pas fermée : tout serait rempli. Fermez-la, ou dézoomez jusqu'à la voir entière.
+That can't be a name.	Cela ne peut pas être un nom.
 That gives	Cela donne
+That is for CSV and JSON.	C'est pour CSV et JSON.
+That isn't a PDF, or it has a password.	Ce n'est pas un PDF, ou il a un mot de passe.
+That isn't a PDF.	Ce n'est pas un PDF.
 That isn't an address.	Ce n'est pas une adresse.
 That isn't the password.	Ce n'est pas le bon mot de passe.
 That layer is locked.	Ce calque est verrouillé.
 That leaves	Il reste
+That link isn't opened: %1	Ce lien n'est pas ouvert : %1
+That note is locked.	Cette note est verrouillée.
+That page isn't there any more.	Cette page n'est plus là.
+That picture can't be read.	Cette image est illisible.
 That version was protected with another password.	Cette version était protégée par un autre mot de passe.
+The PDF has %1 pages.	Le PDF a %1 pages.
+The PDF has %1 pages. Which ones?	Le PDF a %1 pages. Lesquelles ?
 The address has to begin with https.	L'adresse doit commencer par https.
 The address leads somewhere else. Use the one it leads to.	L'adresse mène ailleurs. Utilisez celle d'arrivée.
 The angles made the same	Les angles rendus identiques
@@ -1152,25 +1484,37 @@ The assistant is off	L'assistant est désactivé
 The assistant is off. Turn it on in the settings.	L'assistant est désactivé. Activez-le dans les réglages.
 The assistant needs a key. Put yours into the settings.	L'assistant a besoin d'une clé. Mettez la vôtre dans les réglages.
 The cosine of both sides	Le cosinus des deux membres
+The cross product is for vectors with three numbers	Le produit vectoriel est pour des vecteurs à trois nombres
 The debugger doesn't answer.	Le débogueur ne répond pas.
 The debugger ended with code %1.	Le débogueur s'est terminé avec le code %1.
 The debugger has ended.	Le débogueur s'est terminé.
 The derivative of a sum is the sum of the derivatives	La dérivée d'une somme est la somme des dérivées
+The determinant of the matrix without λ on its diagonal has to be zero	Le déterminant de la matrice moins λ sur sa diagonale doit être nul
 The download can't be checked: its fingerprint is missing.	Le téléchargement ne peut pas être vérifié : son empreinte manque.
 The download failed: %1	Le téléchargement a échoué : %1
 The download is signed by somebody else, and was thrown away.	Le téléchargement est signé par quelqu'un d'autre et a été rejeté.
 The download isn't an installer.	Le téléchargement n'est pas un programme d'installation.
 The download isn't what it should be, and was thrown away.	Le téléchargement n'est pas conforme et a été rejeté.
 The download's address isn't safe.	L'adresse du téléchargement n'est pas sûre.
+The eigenvalues aren't found	Les valeurs propres ne sont pas trouvées
 The equation	L'équation
+The exponent of a matrix has to be a whole number	L'exposant d'une matrice doit être un nombre entier
+The file can't be opened.	Le fichier ne peut pas être ouvert.
+The file can't be written.	Le fichier ne peut pas être écrit.
 The file couldn't be saved.	Le fichier n'a pas pu être enregistré.
 The file's folder	Le dossier du fichier
+The first one needs as many columns as the second one has rows	La première doit avoir autant de colonnes que la seconde a de lignes
+The first row names the columns	La première ligne nomme les colonnes
+The folder for daily notes can't be made.	Le dossier des notes du jour ne peut pas être créé.
+The folder for pictures can't be made.	Le dossier des images ne peut pas être créé.
+The folder for templates can't be made.	Le dossier des modèles ne peut pas être créé.
 The formula reader couldn't be fetched	Le lecteur de formules n'a pas pu être téléchargé
 The formula reader is ready	Le lecteur de formules est prêt
 The formula reader isn't complete	Le lecteur de formules n'est pas complet
 The formula reader isn't here	Le lecteur de formules n'est pas là
 The frame's name	Le nom du cadre
 The function and class you are in stay at the top while scrolling.	La fonction et la classe courantes restent en haut pendant le défilement.
+The identity matrix beside it	La matrice identité à côté
 The integral of a sum is the sum of the integrals	L'intégrale d'une somme est la somme des intégrales
 The inverse function of both sides	La fonction réciproque des deux membres
 The inverse function of both sides; the same again after each turn	La fonction réciproque des deux membres ; de même à chaque tour
@@ -1186,7 +1530,15 @@ The logarithms put together, and e to the power of both sides	Les logarithmes re
 The model declined to answer that.	Le modèle a refusé de répondre.
 The model stopped here and declined to go on.	Le modèle s'est arrêté ici et a refusé de continuer.
 The mouse reaches what is behind the window. %1 turns it off again.	La souris atteint ce qui est derrière la fenêtre. %1 le désactive.
+The note waits on the start page.	La note attend sur la page d'accueil.
+The note was changed meanwhile.	La note a changé entre-temps.
 The notes' own font	La police des notes
+The numbers on the diagonal multiplied	Les nombres de la diagonale multipliés
+The numbers on the diagonal multiplied; the sign changes because rows changed places	Les nombres de la diagonale multipliés ; le signe change car des lignes ont été échangées
+The other password has to be a different one.	L'autre mot de passe doit être différent.
+The password is gone when you save it.	Le mot de passe disparaît à l'enregistrement.
+The password that allows everything	Le mot de passe qui permet tout
+The picture can't be copied.	L'image ne peut pas être copiée.
 The product written as a sum	Le produit écrit comme une somme
 The program couldn't be started.	Le programme n'a pas pu être lancé.
 The quadratic formula: x = (−b ± √(b² − 4ac)) / 2a	La formule quadratique : x = (−b ± √(b² − 4ac)) / 2a
@@ -1196,6 +1548,8 @@ The root	La racine
 The root of both sides	La racine des deux membres
 The root of both sides, with both signs	La racine des deux membres, avec les deux signes
 The root stands alone on one side	La racine est seule d'un côté
+The rows of the matrix aren't equally long	Les lignes de la matrice n'ont pas la même longueur
+The rows that aren't zero are counted	On compte les lignes non nulles
 The same again	La même chose à nouveau
 The same as Windows	Comme Windows
 The same as Windows (%1 %)	Comme Windows (%1 %)
@@ -1219,7 +1573,10 @@ The two are different.	Les deux sont différents.
 The upper limit put in, minus the lower one	La borne supérieure, moins la borne inférieure
 The whole file, very small, at the right edge.	Tout le fichier, en très petit, au bord droit.
 Theme	Thème
+There are many solutions	Il y a de nombreuses solutions
 There are no earlier versions yet. One is kept each time you save.	Pas encore de versions antérieures. Une est conservée à chaque enregistrement.
+There are no letters here to mark.	Il n'y a pas de lettres à marquer ici.
+There are no snippets in that file. %1	Il n'y a pas d'extraits dans ce fichier. %1
 There are no tabs from last time.	Il n'y a pas d'onglets de la dernière fois.
 There is a bracket too many	Il y a une parenthèse de trop
 There is more than one unknown in it	Il y a plus d'une inconnue
@@ -1227,6 +1584,8 @@ There is no address to look for updates at.	Aucune adresse où chercher des mise
 There is no debugger for this language here.	Pas de débogueur pour ce langage ici.
 There is no debugger for this language.	Pas de débogueur pour ce langage.
 There is no limit: it differs from the two sides	Il n'y a pas de limite : elle diffère des deux côtés
+There is no picture.	Il n'y a pas d'image.
+There is no solution	Il n'y a pas de solution
 There is no such angle	Un tel angle n'existe pas
 There is no such model or address.	Ce modèle ou cette adresse n'existe pas.
 There is no unknown in it	Il n'y a pas d'inconnue
@@ -1237,14 +1596,35 @@ There is nothing to draw	Il n'y a rien à tracer
 There is nothing to export yet.	Rien à exporter pour l'instant.
 There is nothing to print yet.	Rien à imprimer pour l'instant.
 There is nothing to read here.	Il n'y a rien à lire ici.
+There is nothing to read: these pages have their text.	Il n'y a rien à lire : ces pages ont leur texte.
 There is nothing to show yet.	Rien à montrer pour l'instant.
 There is nothing to work out	Il n'y a rien à calculer
 There was no note called “%1”, so here is a new one.	Aucune note appelée « %1 » : en voici une nouvelle.
+These matrices aren't of the same size	Ces matrices ne sont pas de la même taille
 These measures don't go together	Ces mesures ne vont pas ensemble
+These pages are pictures. Read what is written on them?	Ces pages sont des images. Lire ce qui y est écrit ?
+These parts	Ces parties
 These tests need pytest, which isn't installed.	Ces tests demandent pytest, qui n'est pas installé.
+These vectors aren't equally long	Ces vecteurs n'ont pas la même longueur
 They become ordinary objects, in the middle of what you see. Change whatever you like.	Ils deviennent des objets ordinaires, au milieu de ce que vous voyez. Modifiez ce que vous voulez.
+They may add notes and fill in forms	Ils peuvent ajouter des notes et remplir les formulaires
+They may change it	Ils peuvent le modifier
+They may copy its text	Ils peuvent copier son texte
+They may print it	Ils peuvent l'imprimer
+Thick	Épais
 Thickness of the text cursor	Épaisseur du curseur de texte
+Thin	Fin
 Thinking…	Réflexion…
+This PDF doesn't allow changes.	Ce PDF n'autorise pas les modifications.
+This PDF doesn't allow its pages to be changed.	Ce PDF n'autorise pas de modifier ses pages.
+This PDF doesn't allow its text to be copied.	Ce PDF n'autorise pas de copier son texte.
+This PDF has a password	Ce PDF a un mot de passe
+This PDF has no contents. Right-click a page to add a heading.	Ce PDF n'a pas de sommaire. Clic droit sur une page pour ajouter un titre.
+This PDF is a form: click into it, Tab goes on.	Ce PDF est un formulaire : cliquez dedans, Tab avance.
+This PDF is a form: click into it, Tab goes on. What it would work out by itself isn't.	Ce PDF est un formulaire : cliquez dedans, Tab avance. Ce qu'il calculerait lui-même ne l'est pas.
+This PDF is digitally signed. Readers will say that it was changed after that.	Ce PDF est signé numériquement. Les lecteurs diront qu'il a été modifié ensuite.
+This Windows can't read PDFs.	Ce Windows ne sait pas lire les PDF.
+This Windows can't read text in pictures. Add a language with text recognition in its settings.	Ce Windows ne sait pas lire le texte des images. Ajoutez dans ses paramètres une langue avec reconnaissance de texte.
 This can't be a power	Ceci ne peut pas être une puissance
 This can't be added	Ceci ne peut pas être additionné
 This can't be compared	Ceci ne peut pas être comparé
@@ -1254,8 +1634,12 @@ This file	Ce fichier
 This file has no functions, classes or headings yet.	Ce fichier n'a pas encore de fonctions, classes ou titres.
 This file has no history yet.	Ce fichier n'a pas encore d'historique.
 This file's history…	Historique de ce fichier…
+This form was made for Adobe's reader alone (XFA) and can't be shown here.	Ce formulaire n'est fait que pour le lecteur d'Adobe (XFA) et ne peut être montré ici.
 This function isn't known	Cette fonction est inconnue
+This function needs a matrix	Cette fonction demande une matrice
+This function needs a whole number	Cette fonction demande un nombre entier
 This function needs brackets	Cette fonction a besoin de parenthèses
+This function needs vectors	Cette fonction demande des vecteurs
 This function takes another number of values	Cette fonction prend un autre nombre de valeurs
 This has no derivative	Ceci n'a pas de dérivée
 This has no integral	Ceci n'a pas d'intégrale
@@ -1270,24 +1654,41 @@ This is too long	C'est trop long
 This is too much to work out here	C'est trop à calculer ici
 This isn't an equation	Ce n'est pas une équation
 This language server has no quick fixes.	Ce serveur de langage n'a pas de corrections rapides.
+This matrix has no inverse: its determinant is zero	Cette matrice n'a pas d'inverse : son déterminant est nul
 This month's days	Les jours de ce mois
 This number can't be read	Ce nombre n'est pas lisible
 This one doesn't hold when it is put in, so it is dropped	Celle-ci ne convient pas après remplacement, elle est écartée
+This page	Cette page
+This page can't be shown.	Cette page ne peut être affichée.
 This sum grows without end	Cette somme croît sans fin
 Thread %1	Thread %1
 Threats	Menaces
 Threshold	Seuil
 Throw away the changes in %1? This can't be undone.	Abandonner les modifications de %1 ? C'est irréversible.
+Throw it away…	La jeter…
+Throw this note away? This can't be undone.	Jeter cette note ? C'est irréversible.
+Tick	Coche
 Tidy shapes	Formes nettes
 Time and date	Date et heure
 Timeline	Chronologie
 Title	Titre
+To a page	Vers une page
+To an address	Vers une adresse
+To be blacked out	À noircir
 To do	À faire
 To do, doing, done	À faire, en cours, terminé
+To page %1	Vers la page %1
 To solve	À résoudre
+To the back	Derrière
+To the front	Devant
+To the front or back	Devant ou derrière
 To the next area	À la zone suivante
 To the previous area	À la zone précédente
 To try next	À essayer ensuite
+To-dos	Tâches
+Today	Aujourd'hui
+Today's date	Date du jour
+Today's note	Note du jour
 Today, %1	Aujourd'hui, %1
 Toggle comment	Commenter ou décommenter
 Tolerance	Tolérance
@@ -1295,23 +1696,37 @@ Tomorrow	Demain
 Tomorrow, %1	Demain, %1
 Too many requests just now. Try again in a while.	Trop de demandes en ce moment. Réessayez plus tard.
 Took back the last commit. Its changes are staged.	Dernier commit repris. Ses modifications sont indexées.
+Top left	En haut à gauche
 Top left corner	Coin supérieur gauche
+Top right	En haut à droite
 Top right corner	Coin supérieur droit
+Top, in the middle	En haut au milieu
+Topics	Sujets
 Transparency locked	Transparence verrouillée
+Tree	Arborescence
 Triangle	Triangle
 Trim trailing spaces	Supprimer les espaces en fin de ligne
 Try another word, or a shorter one.	Essayez un autre mot, ou un mot plus court.
 Try it	Essayer
+Turn left	Tourner à gauche
+Turn right	Tourner à droite
 Turn the handwriting into text	Convertir l'écriture en texte
+Turn the pages left	Tourner les pages à gauche
+Turn the pages right	Tourner les pages à droite
+Two pages side by side	Deux pages côte à côte
+Type	Écrire
 Type a calculation, such as 12.5 % of 80 or x² = 2	Saisissez un calcul, par exemple 12.5 % of 80 ou x² = 2
 Type a problem, such as x² − 5x + 6 = 0	Saisissez un problème, par exemple x² − 5x + 6 = 0
+Type the short word and choose it from the list, or press Tab behind it. In the text, $1, $2 and ${1:name} are places Tab goes to, and $0 is the last one.	Tapez le mot court et choisissez-le dans la liste, ou appuyez sur Tab après lui. Dans le texte, $1, $2 et ${1:nom} sont des endroits où va Tab, et $0 est le dernier.
 Type to look through every file in the open folder.	Tapez pour chercher dans tous les fichiers du dossier ouvert.
 Types, parameters and constants are told apart.	Types, paramètres et constantes sont distingués.
 UPPERCASE	MAJUSCULES
 URL, endpoint, server	URL, serveur
 URL, hyperlinks, web addresses	URL, hyperliens, liens, adresses web
 Underline	Souligné
+Underlined	Souligné
 Undo	Annuler
+Undo the cropping	Annuler le rognage
 Undo this commit with a new one (revert)	Annuler ce commit par un nouveau (revert)
 Undock	Détacher
 Unfold everything	Tout déplier
@@ -1319,14 +1734,20 @@ Ungroup	Dégrouper
 Ungroup objects	Dégrouper les objets
 Unlock	Déverrouiller
 Unmarked	Non marquée
+Unpin	Désépingler
 Unstage	Désindexer
 Unstage everything	Tout désindexer
+Until	Jusqu'au
 Until clicked	Jusqu'au clic
 Untitled	Sans titre
+Up to about %1 MB of memory	Jusqu'à environ %1 Mo de mémoire
 Updates	Mises à jour
 Urgent	Urgent
 Urgent or important	Urgent ou important
+Use	Utiliser
 Use the assistant	Utiliser l'assistant
+Use what is below	Utiliser ce qui est dessous
+Value	Valeur
 Variables	Variables
 Version %1	Version %1
 View	Affichage
@@ -1338,24 +1759,32 @@ Watch an expression	Espionner une expression
 Watch what is selected	Espionner la sélection
 Watched expressions	Expressions espionnées
 Watercolour	Aquarelle
+Watermark	Filigrane
+Watermark…	Filigrane…
+Wavy line	Ligne ondulée
 Weaknesses	Faiblesses
 Web page	Page web
+Week of %1	Semaine du %1
 Weekdays	En semaine
 Weekly	Chaque semaine
 Weekly plan	Plan de la semaine
+Weekly review	Bilan de la semaine
 Weighing up a choice	Peser un choix
 Went well	A bien marché
 What a test printed, and why it failed.	Ce qu'un test a affiché, et pourquoi il a échoué.
 What about?	À quel sujet ?
 What changed?	Qu'est-ce qui a changé ?
+What didn't	Ce qui a moins marché
 What happens, and what is said	Ce qui se passe et ce qui se dit
 What is between the bars may be positive or negative	Ce qui est entre les barres peut être positif ou négatif
 What is this about?	De quoi s'agit-il ?
 What is under the root	Ce qui est sous la racine
 What it is derived by has to be a letter	On doit dériver par rapport à une lettre
 What it is integrated by has to be a letter	On doit intégrer par rapport à une lettre
+What was found	Ce qui a été trouvé
 What was read	Ce qui a été lu
 What was sent isn't what it should be	Ce qui a été reçu n'est pas ce qui était attendu
+What went well	Ce qui a bien marché
 What went well, what didn't	Ce qui a marché, ou non
 When	Quand
 When Freepad closes, unsaved notes are kept and wait on the start page. Otherwise it asks about each.	À la fermeture de Freepad, les notes non enregistrées sont gardées et attendent sur la page d'accueil. Sinon, il demande pour chacune.
@@ -1363,10 +1792,14 @@ When Freepad starts	Au démarrage de Freepad
 When selected	Sur sélection
 When small	Quand c'est petit
 When you leave	En quittant
+Where	Où
+Where it goes…	Où il mène…
 Where they meet	Là où elles se croisent
 Where to look	Où chercher
 Where to?	Où ?
+Which pages of %1?	Quelles pages de %1 ?
 Which task?	Quelle tâche ?
+Which template?	Quel modèle ?
 Which version?	Quelle version ?
 While typing code	Pendant la saisie de code
 While writing	Pendant l'écriture
@@ -1393,35 +1826,54 @@ Whiteboard: text	Tableau : texte
 Who changed the line	Qui a modifié la ligne
 Who commits?	Qui valide ?
 Whole objects	Objets entiers
+Whole page	Page entière
+Whole page of the PDF	Page entière du PDF
+Whole page, or as wide as the window	Page entière ou largeur de la fenêtre
+Whole words	Mots entiers
 Whole words only	Mots entiers seulement
 Wide strip	Bande large
 Width	Largeur
+Width of the line	Épaisseur du trait
 Window	Fenêtre
 Window menu › Let clicks through	Menu Fenêtre › Laisser passer les clics
 Window opacity	Opacité de la fenêtre
+Windows can't read text in your languages. Its language settings can add that.	Windows ne sait pas lire le texte dans vos langues. Ses paramètres de langue peuvent l'ajouter.
 Windows doesn't have what is needed for this	Windows n'a pas ce qu'il faut pour cela
 Windows has no voice to read with.	Windows n'a pas de voix pour lire.
 Windows' own choice	Le choix de Windows
 Wireframe	Maquette fil de fer
+With	Avec
 With Ctrl+S, if the language server can.	Avec Ctrl+S, si le serveur de langage le peut.
 With Windows	Avec Windows
 With a pen tablet: press harder for a thicker line.	Avec une tablette : appuyez plus fort pour un trait plus épais.
+With a picture of the screen	Avec une image de l'écran
 With a tablet: press harder for a thicker line.	Avec une tablette : appuyez plus fort pour un trait plus épais.
+With everything fixed in it…	Avec tout fixé dedans…
 With right angles	À angles droits
+Without a date	Sans date
+Without notes and drawings…	Sans notes ni dessins…
 Word wrap	Retour à la ligne
 Working…	En cours…
+Write a comment…	Écrivez un commentaire…
 Write a configuration of my own…	Écrire ma propre configuration…
 Write comments	Écrire des commentaires
 Write it as lim(f, x, 0)	Écrivez-le comme lim(f, x, 0)
 Write it down	L'écrire
 Write it in a note	L'écrire dans une note
+Write something else there…	Écrire autre chose ici…
 Write tasks of my own…	Écrire mes propres tâches…
 Write tests	Écrire des tests
 Writing	Écriture
 Written as e to the power of v·ln u: (uᵛ)' = uᵛ·(v'·ln u + v·u'/u)	Écrit comme e puissance v·ln u : (uᵛ)' = uᵛ·(v'·ln u + v·u'/u)
 Written as one wave: R·sin(u + φ)	Écrit comme une seule onde : R·sin(u + φ)
+Written by	Écrit par
+Yellow	Jaune
+You will be reminded: %1	Rappel : %1
 Your changes stand in the way of %1. Put them aside first? You find them under “Put aside” afterwards.	Vos modifications empêchent de passer à %1. Les mettre de côté d'abord ? Vous les retrouverez sous « Mis de côté ».
+Your name	Votre nom
 Your question	Votre question
+Your snippets	Vos extraits
+Your snippets…	Vos extraits…
 Zero	Zéro
 Zeros	Zéros
 Zoom	Zoom
@@ -1444,6 +1896,8 @@ background, minimise to tray, quit	arrière-plan, réduire, quitter
 beep, audio, noise, errors	bip, audio, bruit, erreurs
 bottom bar, word count	barre du bas, nombre de mots
 calculator, calculate, equation, solve, formula, algebra	calculatrice, calculer, équation, résoudre, formule, algèbre
+can't be changed	ne peut être modifié
+can't be printed	ne peut être imprimé
 caret, cursor width	point d'insertion, largeur du curseur
 caret, flashing	point d'insertion, clignotement
 changes not saved	modifications non enregistrées
@@ -1451,16 +1905,21 @@ check for updates, upgrade	rechercher des mises à jour, mettre à jour
 click-through, global hotkey, shortcut	clics à travers, raccourci global
 click-through, transparency, transparent	clics à travers, transparence, transparent
 collapse, hide code	replier, masquer le code
+color, swatch, hex, rgb, css	couleur, nuancier, hex, rgb, css
 colour blindness, deuteranopia, protanopia, tritanopia	daltonisme, daltonien, deutéranopie, protanopie, tritanopie
 compiler, interpreter, run command, language server, LSP, syntax highlighting	compilateur, interpréteur, exécuter, serveur de langage, LSP, coloration syntaxique
 current line, highlight line	ligne actuelle, surligner la ligne
 dark mode, light mode, night, black, white, look, colours	mode sombre, mode clair, nuit, noir, blanc, apparence, couleurs
 dictionary, spell check	dictionnaire, correcteur orthographique
+digitally signed	signé numériquement
+dots an inch	points par pouce
 dyslexia, dyslexic, reading font, OpenDyslexic, typeface	dyslexie, dyslexique, police de lecture, OpenDyslexic
 e to the power of both sides	e puissance les deux membres
 effort, reasoning	effort, raisonnement
+everywhere	partout
 fade, transparency, opacity	estomper, transparence, opacité
 false	faux
+fixed	fixé
 focus mode, concentrate, dim	mode concentration, se concentrer, estomper
 focus ring, outline, keyboard navigation	cadre de focus, contour, navigation au clavier
 formatter, beautify, tidy	formateur, mise en forme
@@ -1499,11 +1958,13 @@ no solution was found	aucune solution trouvée
 not on this version of Windows	pas sur cette version de Windows
 not saved yet	pas encore enregistré
 notifications, duration, timeout	notifications, durée, délai
+only the first ones are shown	seules les premières sont affichées
 or	ou
 overview, map	aperçu, carte
 password, timeout, security, privacy	mot de passe, délai, sécurité, vie privée
 pin, stay above other windows, float	épingler, au-dessus des autres fenêtres, premier plan
 precision, rounding, round	précision, arrondi, arrondir
+pt	pt
 put aside	mis de côté
 read aloud, follow, karaoke	lire à voix haute, suivre, karaoké
 read aloud, text to speech, TTS	lire à voix haute, synthèse vocale, lecture
@@ -1517,9 +1978,11 @@ shortcuts, hotkeys, key bindings, remap	raccourcis, touches, combinaisons, réat
 sin 30 means 30 of these. sin 30° is always in degrees.	sin 30 signifie 30 de ceux-ci. sin 30° est toujours en degrés.
 sin u · cos u = sin(2u) / 2	sin u · cos u = sin(2u) / 2
 sin² = (1 − cos 2u)/2 and cos² = (1 + cos 2u)/2	sin² = (1 − cos 2u)/2 et cos² = (1 + cos 2u)/2
+small	petit
 small window, hide panels	petite fenêtre, masquer les panneaux
 smooth caret, smooth cursor, animation	curseur fluide, animation
 snap, dock, resize, fit	ancrer, redimensionner, ajuster, taille
+snippet, template, abbreviation, shortcut text, expand	extrait, modèle, abréviation, texte rapide
 spell check, spelling mistakes, dictionary	correcteur orthographique, orthographe, fautes, dictionnaire
 stabiliser, steady lines, shaky hand, drawing	stabilisateur, trait stable, tremblement, dessin
 startup, launch, first page, start screen, restore, reopen, tabs, session	démarrage, lancement, première page, écran d'accueil, restaurer, rouvrir, onglets, session
@@ -1527,12 +1990,16 @@ sticky scroll	en-têtes fixes
 stylus, graphics tablet, Wacom	stylet, tablette graphique, Wacom
 system tray, notification area, taskbar	zone de notification, barre des tâches
 tan² = 1/cos² − 1	tan² = 1/cos² − 1
+text can't be copied	le texte ne peut être copié
 text layer	calque de texte
 the file couldn't be written	le fichier n'a pas pu être écrit
 the selection	la sélection
 there are many solutions	il y a de nombreuses solutions
 there are no frames. Draw some around parts of the board first (F)	il n'y a pas de cadres. Dessinez-en d'abord autour de parties du tableau (F)
 there is none	il n'y en a pas
+to	à
+today	aujourd'hui
+tomorrow	demain
 tooltip, documentation, help	infobulle, documentation, aide
 touch, bigger buttons, targets, motor	tactile, boutons plus grands, motricité
 translation, Spanish, French, German, English	traduction, langue, espagnol, français, allemand, anglais
@@ -1552,8 +2019,12 @@ with a mask	avec un masque
 with a, b and c	avec a, b et c
 with effects	avec des effets
 with k	avec k
+without notes	sans notes
 word spacing	espacement des mots
 x can be taken out: a product is zero when one of its factors is	x en facteur : un produit est nul si l'un des facteurs l'est
+yesterday	hier
+your snippet	votre extrait
+yours	à vous
 zoom, scale, DPI, text size, bigger, larger, interface size	zoom, échelle, DPI, taille du texte, plus grand, agrandir
 “%1” isn't in it	« %1 » n'y figure pas
 “%1” isn't known	« %1 » est inconnu

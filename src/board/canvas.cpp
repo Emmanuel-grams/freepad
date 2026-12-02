@@ -151,6 +151,7 @@ QPair<double, QPointF> Canvas::viewGoal() const { return glide_.running() ? glid
 
 // On its way the point that doesn't move stays where it is, so it looks like coming closer rather than like sliding.
 void Canvas::glideView(double z, QPointF off) {
+    if (overScreen_) return;
     if (!motion::on() || !isVisible() || comp_.isNull()) return moveView(z, off);
     glideFrom_ = {z_, off_};
     glideTo_ = {z, QPointF(std::round(off.x()), std::round(off.y()))};
@@ -186,6 +187,7 @@ void Canvas::pulse(const QRectF& world) {
 
 void Canvas::moveView(double z, QPointF off) {
     if (!gliding_ && glide_.running() && glide_.now() < 1) glide_.stop();  // somebody took it over
+    if (overScreen_) return;
     off = QPointF(std::round(off.x()), std::round(off.y()));  // whole pixels, so panning can move the picture as it is
     if (z == z_ && off == off_) return;
     const QPoint d = (off - off_).toPoint();
@@ -229,6 +231,14 @@ void Canvas::moveView(double z, QPointF off) {
 }
 
 // ---------------------------------------------------------------- rendering
+void Canvas::setOverScreen() {
+    overScreen_ = true;
+    z_ = devicePixelRatioF();
+    off_ = QPointF(0, 0);
+    fullRender();
+    update();
+}
+
 void Canvas::drawBackground(const QRect& r) {
     if (bg_.size() != physSize()) bg_ = QImage(physSize(), QImage::Format_ARGB32_Premultiplied);
     const BoardState& s = board_->state();
@@ -237,9 +247,9 @@ void Canvas::drawBackground(const QRect& r) {
     QPainter p(&bg_);
     p.setClipRect(r);
     p.setCompositionMode(QPainter::CompositionMode_Source);
-    p.fillRect(r, s.background);
+    p.fillRect(r, overScreen_ ? QColor(0, 0, 0, 1) : s.background);  // Windows gives the mouse to what is below where there is nothing at all
     p.setCompositionMode(QPainter::CompositionMode_SourceOver);
-    if (s.grid == 0) return;
+    if (s.grid == 0 || overScreen_) return;
     const double d = devicePixelRatioF();
     const double lum = .3 * s.background.redF() + .59 * s.background.greenF() + .11 * s.background.blueF();
     double step = 24 * z_;
@@ -492,10 +502,13 @@ void Canvas::paintEvent(QPaintEvent* e) {
         p.restore();
     } else {
         const QRectF t = e->rect();
+        if (overScreen_) p.setCompositionMode(QPainter::CompositionMode_Source);
         p.drawImage(t, comp_, QRectF(t.x() * d, t.y() * d, t.width() * d, t.height() * d));
+        p.setCompositionMode(QPainter::CompositionMode_SourceOver);
     }
     p.setRenderHint(QPainter::Antialiasing);
     paintSelection(p);
+    paintRuler(p);
     paintOverlays(p);
     if (edit_.id) paintTextEdit(p);
     if (drag_ == Marquee || drag_ == MakeText) {
@@ -661,6 +674,8 @@ void Canvas::down(QPointF pos, double pr, Qt::MouseButton b, Qt::KeyboardModifie
         return;
     }
     if (b != Qt::LeftButton) return;
+    edge_ = 0;
+    if (ruler_.kind && !edit_.id && rulerDown(pressWorld_)) return;
     const QPointF w = pressWorld_;
 
     if (edit_.id) {  // inside the text box: place the caret; outside: done editing
@@ -799,6 +814,7 @@ void Canvas::move(QPointF pos, double pr, Qt::KeyboardModifiers m) {
     mods_ = m;
     const QPointF w = toWorld(pos);
     if (drag_ != NoDrag && (pos - press_).manhattanLength() > 3) moved_ = true;
+    if (drag_ == RulerMove || drag_ == RulerTurn) return rulerMove(w, m);
     switch (drag_) {
     case NoDrag: {
         updateCursor();
@@ -852,7 +868,9 @@ void Canvas::move(QPointF pos, double pr, Qt::KeyboardModifiers m) {
         laserTimer_.start();
         update();
         break;
-    case TouchPinch: break;
+    case TouchPinch:
+    case RulerMove:
+    case RulerTurn: break;
     case Marquee:
     case MakeText:
         marquee_ = QRectF(press_, pos).normalized();
@@ -889,6 +907,8 @@ void Canvas::up(QPointF pos) {
     const QPointF w = toWorld(pos);
     switch (d) {
     case NoDrag: return;
+    case RulerMove:
+    case RulerTurn: break;
     case Draw:
     case Erase:
         strokeEnd();
@@ -1053,6 +1073,7 @@ void Canvas::mouseDoubleClickEvent(QMouseEvent* e) {
 void Canvas::wheelEvent(QWheelEvent* e) {
     const QPoint a = e->angleDelta();
     if (drag_ != NoDrag && drag_ != Pan) return e->accept();
+    if (ruler_.kind && a.y() && rulerWheel(toWorld(e->position()), a.y(), e->modifiers())) return e->accept();
     const bool touchpad = !e->pixelDelta().isNull() || a.y() % 120 || a.x() % 120;
     const double d = devicePixelRatioF();
     if (e->modifiers() & Qt::ControlModifier || (!touchpad && !(e->modifiers() & (Qt::ShiftModifier | Qt::AltModifier)))) {
@@ -1076,6 +1097,8 @@ void Canvas::leaveEvent(QEvent*) {
 // ---------------------------------------------------------------- drawing
 void Canvas::strokeBegin(QPointF w, double pr, bool erase) {
     emit strokeStarted();
+    edge_ = erase ? 0 : rulerEdge(w);
+    w = onEdge(w, edge_);
     liveErase_ = erase;
     const bool hl = tool_ == Tool::Highlighter;
     liveWidth_ = erase ? opt.eraserSize : hl ? opt.highlighterSize : opt.penSize;
@@ -1133,6 +1156,7 @@ void Canvas::paintSegment(QPainter& p, int i) {
 
 void Canvas::strokeAdd(QPointF w, double pr) {
     if (pts_.isEmpty()) return;
+    w = onEdge(w, edge_);
     if (mods_ & Qt::ShiftModifier && !liveErase_) {  // a straight line
         pts_ = {pts_[0], w};
         if (!prs_.isEmpty()) prs_ = {prs_[0], prs_[0]};
@@ -1195,6 +1219,8 @@ void Canvas::strokeEnd() {
         pts_ << end;
         if (!prs_.isEmpty()) prs_ << prs_.last();
     }
+    if (edge_)  // the smoothing has left it
+        for (auto& p : pts_) p = onEdge(p, edge_);
     const QPolygonF pts = pts_;
     const QVector<float> prs = prs_;
     const int layer = liveLayer_;
@@ -1850,6 +1876,12 @@ void Canvas::dragEnterEvent(QDragEnterEvent* e) {
 
 void Canvas::dropEvent(QDropEvent* e) {
     const QPointF at = toWorld(e->position());
+    for (auto& u : e->mimeData()->urls())
+        if (u.isLocalFile() && u.toLocalFile().endsWith(".pdf", Qt::CaseInsensitive)) {
+            e->acceptProposedAction();
+            emit pdfDropped(u.toLocalFile());
+            return;
+        }
     bool any = false;
     QPointF d;
     for (auto& u : e->mimeData()->urls())
@@ -1863,6 +1895,7 @@ void Canvas::dropEvent(QDropEvent* e) {
 }
 
 void Canvas::contextMenuEvent(QContextMenuEvent* e) {
+    if (rulerHit(toWorld(e->pos()))) return rulerMenu(e->globalPos());
     if (edit_.id) return;
     if (e->reason() == QContextMenuEvent::Mouse && tool_ == Tool::Select) {
         const auto hit = board_->topItemAt(toWorld(e->pos()), 4 / zoom());

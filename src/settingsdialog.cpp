@@ -40,6 +40,7 @@
 #include "updates.h"
 #include "board/boardpage.h"
 #include "docking.h"
+#include "ide/snippets.h"
 #include "ide/editor.h"
 #include "ide/syntax.h"
 #include "ide/terminal.h"
@@ -628,7 +629,11 @@ void SettingsDialog::code() {
     auto* h = card(p, "Help while typing");
     flag(h, "Suggestions", "From the language server, the language and the file itself.", &L.complete);
     flag(h, "Close brackets and quotes", {}, &L.pairs);
+    auto* snip = new QPushButton(tx("Edit…"));
+    connect(snip, &QPushButton::clicked, this, [this] { SnippetsDialog(this).exec(); });
+    row(h, "Your snippets", "Short words that become more text, in code and in notes.", snip);
     flag(h, "Information on hover", {}, &L.hover);
+    flag(h, "Colours in code", "A square before each one. Click it to pick another.", &L.swatches);
     auto* e = card(p, "Editor");
     flag(e, "Line numbers", {}, &L.lineNumbers);
     flag(e, "Minimap", "The whole file, very small, at the right edge.", &L.minimap);

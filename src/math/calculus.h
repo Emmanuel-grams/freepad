@@ -3,9 +3,11 @@
 #include "expr.h"
 
 namespace cas {
+struct Tree;
 struct Step {
     QString text;  // in English
-    Ex math;       // may be nothing
+    Ex math = {};  // may be nothing
+    std::shared_ptr<const Tree> tree = {};  // what isn't an expression: a matrix
 };
 class Steps {
 public:

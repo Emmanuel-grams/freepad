@@ -1,9 +1,13 @@
 #include "boardpage.h"
 
+#include "pdfpages.h"
 #include "../motion.h"
 
 #include "../history.h"
 
+#include <QThreadPool>
+#include <QPointer>
+#include <QDialogButtonBox>
 #include <QAbstractItemView>
 #include <QActionGroup>
 #include <QColorDialog>
@@ -427,6 +431,7 @@ BoardPage::BoardPage(QWidget* parent, class Board* shared) : Page(parent) {
     split_->setCollapsible(0, false);
     split_->setCollapsible(1, false);
     split_->setSizes({900, 248});
+    connect(canvas_, &Canvas::pdfDropped, this, [this](const QString& f) { insertPdf(f); });
     connect(split_, &QSplitter::splitterMoved, this, [this] {
         if (!compact_ && layers_->isVisible()) layersWidth_ = layers_->width();
     });
@@ -1620,6 +1625,118 @@ void BoardPage::layerOrCopy() {
 void BoardPage::mergeDown() {
     QString why;
     if (!board_->mergeDown(board_->active(), &why) && !why.isEmpty()) toast(why);
+}
+
+void BoardPage::insertPdf(const QString& file, int from, int to) {
+    if (pdfStop_) return emit message(tx("A PDF is being read already."));
+    auto stop = pdfStop_ = std::make_shared<std::atomic_bool>(false);
+    emit message(tx("Reading %1…").arg(QFileInfo(file).fileName()));
+    QPointer<BoardPage> self(this);
+    auto failed = [self](const QString& err) {
+        QMetaObject::invokeMethod(qApp, [self, err] {
+            if (!self) return;
+            self->pdfStop_ = nullptr;
+            emit self->message(err.isEmpty() ? tx("That isn't a PDF, or it has a password.") : err);
+        });
+    };
+    auto render = [self, file, stop, failed](int a, int b) {
+        QThreadPool::globalInstance()->start([=] {
+            QString err;
+            auto pages = std::make_shared<QVector<QPair<int, QImage>>>();
+            const bool ok = pdfpages::render(file, a, b, 1240, [&](int i, const QImage& img) {
+                pages->append({i, img});
+                if (b - a > 4)
+                    QMetaObject::invokeMethod(qApp, [self, i, a, b] {
+                        if (self) emit self->message(tx("Page %1 of %2").arg(i - a + 1).arg(b - a + 1));
+                    });
+                return !*stop;
+            }, &err);
+            if (!ok) return failed(err);
+            QMetaObject::invokeMethod(qApp, [self, pages, file] {
+                if (self) self->addPdf(*pages, QFileInfo(file).completeBaseName());
+            });
+        });
+    };
+    if (from >= 0) return render(from, to);
+    QThreadPool::globalInstance()->start([=] {
+        QString err;
+        const int n = pdfpages::count(file, &err);
+        if (n < 1) return failed(err);
+        QMetaObject::invokeMethod(qApp, [self, n, render] {
+            if (!self) return;
+            if (n == 1) return render(0, 0);
+            QDialog d(self->window());
+            d.setWindowTitle(tx("Pages"));
+            auto* v = new QVBoxLayout(&d);
+            v->setContentsMargins(18, 16, 18, 16);
+            v->setSpacing(12);
+            v->addWidget(theme::label(tx("The PDF has %1 pages. Which ones?").arg(n), theme::Type::Body));
+            auto* h = new QHBoxLayout;
+            auto* a = new QSpinBox;
+            auto* b = new QSpinBox;
+            for (auto* s : {a, b}) {
+                s->setRange(1, n);
+                s->setMinimumHeight(30);
+            }
+            b->setValue(qMin(n, 20));
+            h->addWidget(theme::label("From", theme::Type::Body, "dim"));
+            h->addWidget(a, 1);
+            h->addWidget(theme::label("to", theme::Type::Body, "dim"));
+            h->addWidget(b, 1);
+            v->addLayout(h);
+            auto* hint = theme::label({}, theme::Type::Caption, "dim");
+            auto say = [=] { hint->setText(tx("Up to about %1 MB of memory").arg(qMax(1, (b->value() - a->value() + 1)) * 7)); };
+            connect(a, &QSpinBox::valueChanged, hint, say);
+            connect(b, &QSpinBox::valueChanged, hint, say);
+            say();
+            v->addWidget(hint);
+            auto* box = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel);
+            connect(box, &QDialogButtonBox::accepted, &d, &QDialog::accept);
+            connect(box, &QDialogButtonBox::rejected, &d, &QDialog::reject);
+            v->addWidget(box);
+            if (d.exec() != QDialog::Accepted) {
+                self->pdfStop_ = nullptr;
+                return;
+            }
+            render(qMin(a->value(), b->value()) - 1, qMax(a->value(), b->value()) - 1);
+        });
+    });
+}
+
+// each page a picture in a frame, on a locked layer, with a layer to write on above
+void BoardPage::addPdf(const QVector<QPair<int, QImage>>& pages, const QString& name) {
+    pdfStop_ = nullptr;
+    if (pages.isEmpty()) return;
+    const QRectF there = board_->contentBounds();
+    double y = there.isEmpty() ? 0 : there.bottom() + 60;
+    const double x = there.isEmpty() ? 0 : there.left(), W = 794;  // A4 at 96 dots to the inch
+    const bool blank = board_->itemCount() == 0;
+    const int layer = board_->addLayer(name);
+    QRectF first;
+    for (auto& p : pages) {
+        const double h = W * p.second.height() / p.second.width();
+        auto it = std::make_shared<ImageItem>();
+        it->img = p.second;
+        it->w = W;
+        it->h = h;
+        it->c = QPointF(x + W / 2, y + h / 2);
+        board_->addItem(layer, it);
+        auto f = std::make_shared<FrameItem>();
+        f->title = tx("Page %1").arg(p.first + 1);
+        f->w = W;
+        f->h = h;
+        f->c = it->c;
+        board_->addItem(layer, f);
+        if (first.isEmpty()) first = QRectF(x, y, W, h);
+        y += h + 60;
+    }
+    if (Node* n = board_->edit(layer)) n->locked = true;
+    board_->addLayer(tx("Notes"));
+    board_->commit("PDF");
+    Q_UNUSED(blank);
+    const double z = qMin(1.0, qMin((canvas_->width() - 120) / first.width(), (canvas_->height() - 130) / first.height()));
+    canvas_->setView(qMax(.2, z), first.center(), true);
+    emit message(tx(pages.size() == 1 ? "%1 page. Write on it; its layer is locked." : "%1 pages. Write on them; their layer is locked.").arg(pages.size()));
 }
 
 void BoardPage::fillBoardMenu(QMenu* m) {

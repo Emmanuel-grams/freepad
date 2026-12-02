@@ -70,11 +70,16 @@
 #include "math/screenbox.h"
 #include "notes.h"
 #include "passworddialog.h"
+#include "pdf/pdfpage.h"
 #include "popups.h"
 #include "reminders.h"
 #include "settingsdialog.h"
 #include "spell.h"
+#include "ide/snippets.h"
+#include "notextras.h"
+#include "screendraw.h"
 #include "startpage.h"
+#include "stickynote.h"
 #include "textio.h"
 #include "textpage.h"
 #include "theme.h"
@@ -254,10 +259,16 @@ MainWindow::MainWindow(const QStringList& files, bool extra) : extra_(extra) {
     if (!extra_) {
         if (startWith_ == "tabs") restoreSession(true);
         else if (files.contains("--restore")) restoreSession(false);
-        else AppCore::get()->loadWaiting(readSession());
+        else {
+            AppCore::get()->loadWaiting(readSession());
+            bringPinned();
+        }
+        AppCore::get()->restoreStickies(readSession()["stickies"].toArray());
     }
     openFiles(files);
-    if (pages_.isEmpty() && !extra_) {
+    bool only = true;  // pinned ones
+    for (auto* p : std::as_const(pages_)) only = only && p->pinned;
+    if (only && !extra_ && (pages_.isEmpty() || (startWith_ != "tabs" && !files.contains("--restore")))) {
         if (startWith_ == "note") newNote();
         else showStart();
     }
@@ -400,12 +411,25 @@ void MainWindow::buildTop() {
     opacityBtn_->installEventFilter(this);
 
     connect(tabs_, &QTabBar::currentChanged, this, &MainWindow::pageChanged);
-    connect(tabs_, &QTabBar::tabMoved, this, [this](int from, int to) { pages_.move(from, to); });
+    connect(tabs_, &QTabBar::tabMoved, this, [this](int from, int to) {
+        pages_.move(from, to);
+        QTimer::singleShot(0, this, [this] {  // the pinned ones stay first
+            if (QGuiApplication::mouseButtons() & Qt::LeftButton) return;
+            for (int i = 1; i < pages_.size(); ++i)
+                if (pages_[i]->pinned && !pages_[i - 1]->pinned) {
+                    int to = 0;
+                    while (to < i && pages_[to]->pinned) ++to;
+                    tabs_->moveTab(i, to);
+                    return;
+                }
+        });
+    });
     connect(tabs_, &QTabBar::customContextMenuRequested, this, [this](QPoint at) {
         const int i = tabs_->tabAt(at);
         if (i < 0) return;
         Page* p = pages_[i];
         QMenu m(this);
+        if (p->kind() != Page::Start) m.addAction(theme::icon(p->pinned ? "pinned" : "pin"), tx(p->pinned ? "Unpin" : "Pin"), this, [this, p] { setPinned(p, !p->pinned); });
         if (p->kind() != Page::Start) m.addAction("Save", this, [this, p] { savePage(p); });
         m.addAction("Close", this, [this, p] { closePage(p); });
         if (p->kind() != Page::Start) {
@@ -415,7 +439,7 @@ void MainWindow::buildTop() {
         m.addAction("Close others", this, [this, p] {
             const auto all = pages_;
             for (auto* q : all)
-                if (q != p && !closePage(q)) return;
+                if (q != p && !q->pinned && !closePage(q)) return;
         });
         if (!p->path().isEmpty()) {
             m.addSeparator();
@@ -542,6 +566,18 @@ void MainWindow::buildIde() {
                 if (!n.path.isEmpty() && !QDir::fromNativeSeparators(n.path).startsWith(AppCore::get()->notes()->folder(), Qt::CaseInsensitive)) continue;
                 out << n;
             }
+        for (auto* s : AppCore::get()->stickies()) {
+            if (!s->page() || s->page()->isBlank()) continue;
+            NoteInfo n;
+            n.path = s->page()->path();
+            n.title = n.path.isEmpty() ? s->page()->untitledName() : QFileInfo(n.path).completeBaseName();
+            n.text = s->page()->editor()->rawText();
+            n.when = QDateTime::currentDateTime();
+            n.tags = NoteIndex::tagsIn(n.text);
+            n.links = NoteIndex::linksIn(n.text);
+            if (!n.path.isEmpty() && !QDir::fromNativeSeparators(n.path).startsWith(AppCore::get()->notes()->folder(), Qt::CaseInsensitive)) continue;
+            out << n;
+        }
         return out;
     };
     connect(notes_, &NotesPanel::openNote, this, [this](const QString& path, int line) {
@@ -554,6 +590,8 @@ void MainWindow::buildIde() {
                         if (auto* x = qobject_cast<TextPage*>(p); x && line >= 0) x->editor()->goTo(line);
                         return;
                     }
+            for (auto* s : AppCore::get()->stickies())
+                if (s->page() && s->page()->path().isEmpty() && s->page()->untitledName() == path.mid(4)) return s->bringUp();
             return;
         }
         openFiles({path});
@@ -564,6 +602,7 @@ void MainWindow::buildIde() {
         }
     });
     connect(notes_, &NotesPanel::newNote, this, [this] { newNote(); });
+    connect(notes_, &NotesPanel::said, this, [this](const QString& s, const QString& icon) { notify(s, icon); });
     connect(notes_, &NotesPanel::chooseFolder, this, [this] {
         NoteIndex* n = AppCore::get()->notes();
         QDir().mkpath(NoteIndex::defaultFolder());
@@ -734,6 +773,12 @@ void MainWindow::buildMenus() {
     auto code = [this](QAction* a) { codeActions_ << a; };
     auto board = [this](QAction* a) { boardActions_ << a; };
     auto note = [this](QAction* a) { noteActions_ << a; };
+    auto pdf = [this](QAction* a) { pdfActions_ << a; };
+    auto withPdf = [this](auto f) {
+        return [this, f] {
+            if (PdfPage* p = pdfPage()) f(p);
+        };
+    };
     auto withText = [this](auto f) {
         return [this, f] {
             if (TextPage* p = textPage()) f(p);
@@ -749,6 +794,8 @@ void MainWindow::buildMenus() {
     act(mFile_, "New &note", {K("Ctrl+N")}, [this] { newNote(); });
     act(mFile_, "New &code file", {K("Ctrl+Alt+N")}, [this] { newCode(); });
     act(mFile_, "New &whiteboard", {K("Ctrl+Shift+B")}, [this] { newBoard(); });
+    act(mFile_, "New PDF", {}, [this] { newPdf(); });
+    act(nullptr, "New PDF from pictures…", {}, [this] { newPdf(true); });
     mFile_->addSeparator();
     act(mFile_, "&Open file…", {K("Ctrl+O")}, [this] { openDialog(); });
     act(mFile_, "Open &folder…", {K("Ctrl+Shift+D")}, [this] { openFolderDialog(); });
@@ -764,6 +811,7 @@ void MainWindow::buildMenus() {
             if (p->isModified() && !savePage(p)) return;
     });
     board(act(mFile_, "&Export as picture…", {K("Ctrl+M")}, withBoard([](BoardPage* p) { p->exportImage(); })));
+    text(act(mFile_, "Export as PDF or web page…", {}, withText([](TextPage* p) { noteexport::ask(p); })));
     act(mFile_, "&Print…", {}, page(&Page::print));
     mFile_->addSeparator();
     act(mFile_, "&Close tab", {K("Ctrl+W")}, [this] { if (currentPage()) closePage(currentPage()); });
@@ -804,6 +852,8 @@ void MainWindow::buildMenus() {
     mEdit_->addSeparator();
     act(mEdit_, "Solve &math", {K("Ctrl+Shift+M")}, [this] { solveMath(); });
     act(mEdit_, "Read math on the sc&reen…", {}, [this] { ScreenBox::start(this, true); });
+    act(mEdit_, "Copy text from the screen…", {}, [this] { ScreenBox::start(this, true, ScreenBox::Words); });
+    act(mEdit_, "Draw on the screen", {}, [this] { ScreenDraw::start(this); });
     note(act(mEdit_, "Time and &date", {K("F5")}, withText([](TextPage* p) { p->editor()->insertAtCursor(QLocale().toString(QDateTime::currentDateTime(), QLocale::ShortFormat)); })));
 
     QMenu* bm = mEdit_->addMenu("&Bookmarks");
@@ -895,7 +945,7 @@ void MainWindow::buildMenus() {
     }
     mFormat_->addSeparator();
     aPreview_ = act(mFormat_, "Preview", {K("Ctrl+Shift+V")}, withText([](TextPage* p) {
-        if (!p->isMarkdown() && !p->previewShown()) p->format("none");
+        if (!p->isMarkdown() && !p->previewShown() && p->dataKind().isEmpty()) p->format("none");
         p->setPreview(!p->previewShown());
     }), true);
     prose(aPreview_);
@@ -905,6 +955,29 @@ void MainWindow::buildMenus() {
     act(mNotes_, "All notes", {K("Ctrl+Alt+F")}, [this] { (ide_ ? sideShown_ && sideWhich_ == "notes" : notesSide_) ? showSide({}) : showNotes(); });
     text(act(mNotes_, "Insert a link to a note…", {K("Ctrl+Alt+I")}, [this] { insertNoteLink(); }));
     mNotes_->addSeparator();
+    act(mNotes_, "Today's note", {K("Ctrl+Alt+C")}, [this] {
+        QString err;
+        const QString f = notetemplates::today(&err);
+        if (f.isEmpty()) return notify(err, "warning");
+        openFiles({f});
+    });
+    act(mNotes_, "New note from a template…", {K("Ctrl+Alt+V")}, [this] { fromTemplate(); });
+    text(act(mNotes_, "Keep as a template…", {}, withText([this](TextPage* p) {
+        bool ok = false;
+        QString err;
+        const QString n = QInputDialog::getText(this, "Freepad", tx("Name of the template:"), QLineEdit::Normal, QFileInfo(p->title()).completeBaseName(), &ok);
+        if (!ok || n.trimmed().isEmpty()) return;
+        if (notetemplates::keep(n, p->editor()->rawText(), &err)) notify(tx("Kept as the template “%1”").arg(n.trimmed()), "check");
+        else notify(err, "warning");
+    })));
+    act(mNotes_, "To-dos", {K("Ctrl+Alt+B")}, [this] {
+        const bool open = (ide_ ? sideShown_ && sideWhich_ == "notes" : notesSide_ && !aiSide_) && notes_->todosShown();
+        if (open) return showSide({});
+        showSide("notes");
+        notes_->showTodos(true);
+    });
+    act(mNotes_, "New sticky note", {K("Ctrl+Alt+U")}, [] { AppCore::get()->newSticky(); });
+    aSticky_ = act(mNotes_, "Make it a sticky note", {}, [this] { makeSticky(); });
     act(mNotes_, "Remind me…", {K("Ctrl+Alt+D")}, [this] { remind(); });
     mNotes_->addSeparator();
     aProtect_ = act(mNotes_, "Protect with a password…", {}, [this] { protectPage(); });
@@ -968,6 +1041,21 @@ void MainWindow::buildMenus() {
     code(act(mCode_, "Re&name symbol…", {K("F2")}, withText([](TextPage* p) { p->renameSymbol(); })));
     code(act(mCode_, "&Format file", {K("Shift+Alt+F")}, withText([](TextPage* p) { if (p->service()) p->service()->format(); })));
     code(act(mCode_, "&Quick fix…", {K("Ctrl+.")}, withText([](TextPage* p) { p->quickFix({}); })));
+    code(act(mCode_, "Table or tree", {K("Ctrl+Shift+V")}, withText([this](TextPage* p) {
+        if (p->dataKind().isEmpty()) notify("That is for CSV and JSON.");
+        else p->setPreview(!p->previewShown());
+    })));
+    act(mCode_, "Your snippets…", {}, [this] { SnippetsDialog(this).exec(); });
+    text(act(mCode_, "Make a snippet of the selection…", {}, withText([this](TextPage* p) {
+        QString s = p->editor()->textCursor().selectedText();
+        s.replace(QChar::ParagraphSeparator, '\n');
+        if (s.trimmed().isEmpty()) return notify("Select the text first.");
+        s.replace('\\', "\\\\").replace('$', "\\$");
+        Snippet x;
+        x.body = s;
+        if (p->isCode()) x.languages << p->editor()->language().name;
+        SnippetsDialog(this, x).exec();
+    })));
     code(act(mCode_, "Suggest", {K("Ctrl+Space")}, withText([](TextPage* p) { p->editor()->triggerCompletion(true); })));
     code(act(mCode_, "Next problem", {K("F8")}, withText([this](TextPage* p) {
         Editor* e = p->editor();
@@ -1031,6 +1119,12 @@ void MainWindow::buildMenus() {
     // ---- Board
     mBoard_ = bar_->addMenu("&Board");
     board(act(mBoard_, "&Insert image…", {}, withBoard([](BoardPage* p) { p->insertImage(); })));
+    board(act(mBoard_, "Insert a PDF…", {}, withBoard([this](BoardPage* p) {
+        const QString f = QFileDialog::getOpenFileName(this, tx("Insert a PDF…"), qs_->value("dir", QDir::homePath()).toString(), "PDF (*.pdf)");
+        if (!f.isEmpty()) p->insertPdf(f);
+    })));
+    board(act(mBoard_, "Ruler", {}, withBoard([](BoardPage* p) { p->canvas()->setRuler(p->canvas()->ruler() == 1 ? 0 : 1); })));
+    board(act(mBoard_, "Protractor", {}, withBoard([](BoardPage* p) { p->canvas()->setRuler(p->canvas()->ruler() == 2 ? 0 : 2); })));
     board(act(mBoard_, "&Duplicate", {K("Ctrl+D")}, withBoard([](BoardPage* p) { p->canvas()->duplicateSelection(); })));
     mBoard_->addSeparator();
     board(act(mBoard_, "Bring to &front", {K("Ctrl+Shift+]")}, withBoard([](BoardPage* p) { p->canvas()->reorder(2); })));
@@ -1098,6 +1192,31 @@ void MainWindow::buildMenus() {
     });
     aLayers_ = act(mLayer_, "&Layers panel", {K("F7")}, withBoard([](BoardPage* p) { p->toggleLayers(); }), true);
     board(aLayers_);
+
+    // ---- PDF: made when it is opened, as it depends on the PDF; what has keys or is looked for by its name is here
+    mPdf_ = bar_->addMenu("&PDF");
+    connect(mPdf_, &QMenu::aboutToShow, this, [this] {
+        mPdf_->clear();
+        if (PdfPage* p = pdfPage()) p->fillMenu(mPdf_);
+    });
+    pdf(act(nullptr, "Find in the PDF…", {K("Ctrl+F")}, withPdf([](PdfPage* p) { p->find(); })));
+    pdf(act(nullptr, "Find next in the PDF", {K("F3")}, withPdf([](PdfPage* p) { p->find(1); })));
+    pdf(act(nullptr, "Find previous in the PDF", {K("Shift+F3")}, withPdf([](PdfPage* p) { p->find(-1); })));
+    pdf(act(nullptr, "Pages, contents and notes of the PDF", {K("F7")}, withPdf([](PdfPage* p) { p->togglePanel(); })));
+    pdf(act(nullptr, "Duplicate in the PDF", {K("Ctrl+D")}, withPdf([](PdfPage* p) { p->view()->duplicateSelection(); })));
+    pdf(act(nullptr, "Whole page of the PDF", {K("Ctrl+1")}, withPdf([](PdfPage* p) { p->view()->setFit(pdf::View::Fit::Page); })));
+    pdf(act(nullptr, "PDF as wide as the window", {K("Ctrl+2")}, withPdf([](PdfPage* p) { p->view()->setFit(pdf::View::Fit::Width); })));
+    pdf(act(nullptr, "Turn the pages left", {K("Ctrl+Shift+,")}, withPdf([](PdfPage* p) { p->rotatePages(-90); })));
+    pdf(act(nullptr, "Turn the pages right", {K("Ctrl+Shift+.")}, withPdf([](PdfPage* p) { p->rotatePages(90); })));
+    pdf(act(nullptr, "Insert a blank page into the PDF", {}, withPdf([](PdfPage* p) { p->insertBlank(p->view()->currentPage() + 1); })));
+    pdf(act(nullptr, "Delete pages of the PDF", {}, withPdf([](PdfPage* p) { p->deletePages(); })));
+    pdf(act(nullptr, "Read the text of scanned pages", {}, withPdf([](PdfPage* p) {
+        QVector<int> all;
+        for (int i = 0; i < p->view()->pageCount(); ++i) all << i;
+        p->readPictures(all);
+    })));
+    pdf(act(nullptr, "Black out for good", {}, withPdf([](PdfPage* p) { p->blackOut(); })));
+    pdf(act(nullptr, "Back to where I was in the PDF", {K("Alt+Left")}, withPdf([](PdfPage* p) { p->view()->goBack(); })));
 
     // ---- View
     mView_ = bar_->addMenu("&View");
@@ -1175,6 +1294,9 @@ void MainWindow::buildMenus() {
     aFade_ = act(mWindow_, "&Solid while I'm using it", {}, [this] { setFade(!fade_); }, true);
     aThrough_ = act(mWindow_, "Let clicks through", {}, [this] { setClickThrough(!through_); }, true);
     mWindow_->addSeparator();
+    act(mWindow_, "Pin or unpin the tab", {K("Ctrl+Alt+P")}, [this] {
+        if (Page* p = currentPage()) setPinned(p, !p->pinned);
+    });
     act(mWindow_, "Split right", {K("Ctrl+\\")}, [this] { splitPage(Qt::Horizontal); });
     act(mWindow_, "Split down", {K("Ctrl+Shift+\\")}, [this] { splitPage(Qt::Vertical); });
     act(mWindow_, "Move tab to the other side", {K("Ctrl+Alt+\\")}, [this] { moveToOtherSide(currentPage()); });
@@ -1225,6 +1347,7 @@ Page* MainWindow::currentPage() const {
 
 TextPage* MainWindow::textPage() const { return qobject_cast<TextPage*>(currentPage()); }
 BoardPage* MainWindow::boardPage() const { return qobject_cast<BoardPage*>(currentPage()); }
+PdfPage* MainWindow::pdfPage() const { return qobject_cast<PdfPage*>(currentPage()); }
 QString MainWindow::currentLanguage() const { return textPage() ? textPage()->editor()->language().name : QString(); }
 
 QString MainWindow::freshName(const QString& base) const {
@@ -1259,6 +1382,26 @@ BoardPage* MainWindow::newBoard() {
     auto* p = new BoardPage;
     p->setUntitledName(freshName(tx("Board")));
     p->startWith(t().dark ? QColor("#17171a") : QColor("#ffffff"));
+    addPage(p);
+    removeSpareStart();
+    p->setFocus();
+    return p;
+}
+
+PdfPage* MainWindow::newPdf(bool pictures) {
+    QStringList files;
+    if (pictures) {
+        files = QFileDialog::getOpenFileNames(this, tx("New PDF from pictures…"), qs_->value("dir", QDir::homePath()).toString(), "Pictures (*.png *.jpg *.jpeg *.bmp *.webp *.gif)");
+        if (files.isEmpty()) return nullptr;
+    }
+    auto* p = new PdfPage;
+    p->setUntitledName(freshName("PDF"));
+    if (!pictures) p->startEmpty();
+    else if (!p->startFromPictures(files)) {
+        delete p;
+        notify("None of them can be read.", "warning");
+        return nullptr;
+    }
     addPage(p);
     removeSpareStart();
     p->setFocus();
@@ -1422,6 +1565,13 @@ void MainWindow::addPage(Page* p, bool activate) {
     stackOf(p)->addWidget(p);
     p->setCompact(compact_);
     if (auto* x = qobject_cast<TextPage*>(p)) wire(x);
+    if (auto* x = qobject_cast<PdfPage*>(p))
+        connect(x, &PdfPage::noteWanted, this, [this](const QString& title, const QString& text) {
+            TextPage* n = newNote();
+            n->setUntitledName(title);
+            n->editor()->insertPlainText(text);
+            refreshTab(n);
+        });
     const int i = tabs_->addTab(QString());
     auto* x = new CloseButton;
     connect(x, &QToolButton::clicked, this, [this, p] { closePage(p); });
@@ -1458,10 +1608,18 @@ void MainWindow::refreshTab(Page* p) {
     if (i < 0) return;
     QString s = p->title();
     s.replace('&', "&&");
-    tabs_->setTabText(i, s);
-    tabs_->setTabToolTip(i, p->path().isEmpty() ? QString() : QDir::toNativeSeparators(p->path()));
+    tabs_->setTabText(i, p->pinned ? QString() : s);
+    tabs_->setTabToolTip(i, p->pinned ? p->title() + (p->path().isEmpty() ? QString() : "\n" + QDir::toNativeSeparators(p->path())) : p->path().isEmpty() ? QString() : QDir::toNativeSeparators(p->path()));
+    tabs_->setAccessibleTabName(i, p->pinned ? tx("%1, pinned").arg(p->title()) : p->title());
     tabs_->setTabIcon(i, onRight(p) ? theme::badged(p->icon()) : p->icon());
-    if (auto* x = qobject_cast<QToolButton*>(tabs_->tabButton(i, QTabBar::RightSide))) setCloseLook(x, p->isModified());
+    if (auto* x = qobject_cast<QToolButton*>(tabs_->tabButton(i, QTabBar::RightSide))) {
+        setCloseLook(x, p->isModified());
+        const QSize want = p->pinned && !p->isModified() ? QSize(0, 20) : QSize(20, 20);  // a dot when it isn't saved
+        if (x->size() != want) {
+            x->setFixedSize(want);
+            tabs_->setTabButton(i, QTabBar::RightSide, x);
+        }
+    }
     if (p == currentPage()) refreshTitle();
 }
 
@@ -1534,10 +1692,12 @@ void MainWindow::refreshActions() {
     mFormat_->menuAction()->setVisible(text && !code);
     if (auto* x = textPage()) aPreview_->setChecked(x->previewShown());
     aSpell_->setChecked(Editor::look.spelling);
-    const bool real = text || p->kind() == Page::Board;
+    const bool real = text || p->kind() == Page::Board, isPdf = p->kind() == Page::Pdf;
     aProtect_->setEnabled(real && !p->isLocked() && !p->twinOf());
     aProtect_->setText(tx(real && p->isProtected() ? "Remove the password…" : "Protect with a password…"));
-    aHistory_->setEnabled(real && !p->path().isEmpty());
+    aHistory_->setEnabled((real || isPdf) && !p->path().isEmpty());
+    for (auto* a : std::as_const(pdfActions_)) a->setEnabled(isPdf);
+    mPdf_->menuAction()->setVisible(isPdf);
     for (auto* a : std::as_const(boardActions_)) a->setEnabled(p->kind() == Page::Board);
     mCode_->menuAction()->setVisible(text);
     mBoard_->menuAction()->setVisible(p->kind() == Page::Board);
@@ -1577,6 +1737,12 @@ bool MainWindow::savePage(Page* p, bool as) {
 bool MainWindow::closePage(Page* p) {
     const int i = indexOf(p);
     if (i < 0) return true;
+    if (p->pinned && !closing_ && !closingAll_) {
+        notify(tx("%1 is pinned.").arg(p->title()), "pinned", "Unpin", [this, p = QPointer<Page>(p)] {
+            if (p) setPinned(p, false);
+        });
+        return false;
+    }
     if (p->isModified()) {
         tabs_->setCurrentIndex(i);
         QMessageBox box(QMessageBox::NoIcon, "Freepad", QString("Save changes to %1?").arg(p->title()), QMessageBox::Save | QMessageBox::Discard | QMessageBox::Cancel, this);
@@ -1670,6 +1836,10 @@ void MainWindow::openFiles(const QStringList& files) {
                 have = true;
             }
         if (have) continue;
+        if (StickyNote* s = AppCore::get()->stickyFor(path)) {
+            s->bringUp();
+            continue;
+        }
         // changes to it are waiting: those, and not what it was before
         if (const QString waits = AppCore::get()->unsavedFor(path); !waits.isEmpty() && bringBack(waits)) continue;
         if (QFileInfo(path).isDir()) {
@@ -1685,6 +1855,10 @@ void MainWindow::openFiles(const QStringList& files) {
             x->setPath(path);
             x->setLanguage(syntax::forFile(path), false);
             p = x;
+        } else if (path.endsWith(".pdf", Qt::CaseInsensitive)) {
+            p = new PdfPage;
+            p->setParent(this);  // it may ask for a password
+            p->hide();
         } else if (isImage(path)) {
             auto* b = new BoardPage;
             b->setUntitledName(QFileInfo(path).completeBaseName());
@@ -1787,6 +1961,7 @@ void MainWindow::refreshIde() {
         }
     }
     side_->setVisible(ide_ ? sideShown_ : notesSide_);
+    if (!sideWas && side_->isVisible() && !overlay && hsplit_->width() > sideWidth_ + 200) hsplit_->setSizes({sideWidth_, hsplit_->width() - sideWidth_});
     if (overlay) placeSideOverlay();
     bottom_->setVisible(ide_ && bottomShown_);
     for (auto it = railButtons_.begin(); it != railButtons_.end(); ++it) it.value()->setChecked(sideShown_ && it.key() == sideWhich_);
@@ -2530,12 +2705,13 @@ void MainWindow::applyKeys() {
 }
 
 int MainWindow::modesOf(QAction* a) const {
+    if (pdfActions_.contains(a)) return 8;
     if (boardActions_.contains(a)) return 4;
     if (codeActions_.contains(a)) return 2;
     if (textActions_.contains(a)) return 3;
     if (noteActions_.contains(a)) return 5;
     if (proseActions_.contains(a)) return 1;
-    return 7;
+    return 15;
 }
 
 QAction* MainWindow::command(const QString& id) const {
@@ -2701,12 +2877,52 @@ void MainWindow::finishEditing() {
 }
 
 // ---------------------------------------------------------------- notes
+void MainWindow::fromTemplate() {
+    if (!palette_) palette_ = new Palette(this);
+    const auto all = notetemplates::all();
+    palette_->open(tx("Which template?"), {}, [this, all](const QString& q, QString* filter) {
+        *filter = q.trimmed();
+        QVector<PaletteItem> out;
+        for (auto& x : all) {
+            PaletteItem i;
+            i.icon = theme::icon("note", theme::Tint::Dim);
+            i.title = x.name;
+            i.detail = x.own ? tx("yours") : QString();
+            i.boost = x.own ? 2 : 0;
+            i.act = [this, x] {
+                TextPage* p = newNote("Markdown");
+                int at = 0;
+                p->editor()->insertPlainText(notetemplates::fill(x.text, x.name, &at));
+                QTextCursor c = p->editor()->textCursor();
+                c.setPosition(qMin(at, p->editor()->document()->characterCount() - 1));
+                p->editor()->setTextCursor(c);
+                p->setFocus();
+            };
+            out << i;
+        }
+        return out;
+    });
+}
+
+void MainWindow::makeSticky() {
+    auto* p = qobject_cast<TextPage*>(currentPage());
+    if (p && p->twinOf()) p = qobject_cast<TextPage*>(p->twinOf());
+    if (!p || p->isCode()) return notify("Only notes can be sticky notes.");
+    if (p->isProtected()) return notify("A protected note stays in the window.");
+    const QRect at(mapToGlobal(QPoint(60, 80)), QSize(300, 260));
+    takePage(p);
+    StickyNote* s = AppCore::get()->addSticky(p, {{"sticky", QJsonObject{{"x", at.x()}, {"y", at.y()}, {"w", at.width()}, {"h", at.height()}}}});
+    s->bringUp();
+    saveSession();
+}
+
 void MainWindow::showPage(Page* p) {
     if (indexOf(p) >= 0) tabs_->setCurrentIndex(indexOf(p));
 }
 
 void MainWindow::showNotes(const QString& search) {
     showSide("notes");
+    notes_->showTodos(false);
     notes_->focusSearch(search);
 }
 
@@ -2816,6 +3032,19 @@ void MainWindow::showHistory() {
                     n->board()->setUnsaved();
                     addPage(n);
                     n->canvas()->fit(false);
+                } else if (p->kind() == Page::Pdf) {
+                    const QString copy = QDir::tempPath() + "/Freepad/" + QFileInfo(p->path()).completeBaseName() + " " + QString::number(v.when.toSecsSinceEpoch()) + ".pdf";
+                    QDir().mkpath(QFileInfo(copy).absolutePath());
+                    QString err;
+                    auto* n = new PdfPage;
+                    if (!textio::writeFile(copy, data, &err) || !n->load(copy, &err)) {
+                        delete n;
+                        return notify(err, "error");
+                    }
+                    n->setPath({});
+                    n->setUntitledName(QFileInfo(p->path()).completeBaseName() + " (" + title + ")");
+                    QFile::remove(copy);
+                    addPage(n);
                 }
             };
             out << i;
@@ -2945,7 +3174,7 @@ void MainWindow::setAutosave(const QString& when) {
 
 void MainWindow::autosaveNow(bool all) {
     for (auto* p : std::as_const(pages_)) {
-        if (p->path().isEmpty() || p->twinOf() || !p->isModified()) continue;
+        if (p->path().isEmpty() || p->twinOf() || !p->isModified() || p->kind() == Page::Pdf) continue;  // PDFs only when it is said
         if (!all && p->property("seen").toInt() != p->revision) {  // still being worked on
             p->setProperty("seen", p->revision);
             continue;
@@ -3005,7 +3234,7 @@ void MainWindow::setOnTop(bool on) {
 
 void MainWindow::keepOnTop() {
     // other windows can be "always on top" too; whoever asked last is in front, so ask again when covered
-    if (!onTop_ || isMinimized() || !isVisible()) return;
+    if (!onTop_ || isMinimized() || !isVisible() || ScreenDraw::current()) return;  // the drawing stays above
     if (QApplication::activePopupWidget() || QApplication::activeModalWidget()) return;
     if (!winapi::isTopmost(winId()) || winapi::coveredByOther(winId())) winapi::setTopmost(winId(), true);
 }
@@ -3350,19 +3579,27 @@ void MainWindow::closeEvent(QCloseEvent* e) {
     finishEditing();
     AppCore* core = AppCore::get();
     const bool last = core->windows().size() <= 1;
-    if (last && core->keepsRunning() && !core->quitting() && core->trayUsable()) {
+    if (last && (core->keepsRunning() || !core->stickies().isEmpty()) && !core->quitting() && core->trayUsable()) {
         // still there, next to the clock
         saveSession();
         saveSettings();
         hide();
+        if (!core->keepsRunning() && !qs_->value("sticky/told", false).toBool()) {
+            qs_->setValue("sticky/told", true);
+            core->notify("Freepad", tx("Freepad stays next to the clock for the sticky notes."));
+        }
         if (startWith_ == "start") showStart();  // the tabs stay next to it
         return e->ignore();
     }
     // unsaved tabs come back next time; if they can't be kept (that is switched off, or other windows stay), ask about each
     if (!closingAll_ && (!last || !restore_ || !saveSession())) {
         const auto all = pages_;
+        closing_ = true;
         for (auto* p : all)
-            if (p->isModified() && !closePage(p)) return e->ignore();
+            if (p->isModified() && !closePage(p)) {
+                closing_ = false;
+                return e->ignore();
+            }
         if (last) saveSession();
     }
     closing_ = true;
@@ -3370,6 +3607,7 @@ void MainWindow::closeEvent(QCloseEvent* e) {
     saveSettings();
     core->remove(this);
     if (!last && !core->quitting()) core->saveSession();
+    if (core->windows().isEmpty()) core->dropStickies();
     if (core->windows().isEmpty() && qApp->property("main").toBool()) QTimer::singleShot(0, qApp, &QCoreApplication::quit);
     for (auto* x : bottom_->terminals()) x->stop();
     e->accept();
@@ -3397,8 +3635,10 @@ QJsonObject MainWindow::sessionState(const QString& dir, QSet<QString>* used, bo
         o["name"] = p->untitledName();
         if (p == currentPage()) o["current"] = true;
         if (onRight(p)) o["right"] = true;
+        if (p->pinned) o["pinned"] = true;
         if (o.contains("failed")) *ok = false;
         if (o.contains("buffer")) used->insert(o["buffer"].toString());
+        if (o.contains("base")) used->insert(o["base"].toString());
         tabs.append(o);
     }
     QJsonObject root{{"tabs", tabs}, {"folder", folder_}};
@@ -3433,10 +3673,12 @@ void MainWindow::restoreSession(bool everything) {
 Page* MainWindow::restoreTab(const QJsonObject& o, const QString& dir) {
     const QString path = o["path"].toString();
     if (!o.contains("buffer") && (path.isEmpty() || !QFileInfo::exists(path))) return nullptr;  // gone since
-    Page* p = o["kind"].toString() == "board" ? static_cast<Page*>(new BoardPage) : new TextPage;
+    const QString kind = o["kind"].toString();
+    Page* p = kind == "board" ? static_cast<Page*>(new BoardPage) : kind == "pdf" ? static_cast<Page*>(new PdfPage) : new TextPage;
     if (!o["uid"].toString().isEmpty()) p->setUid(o["uid"].toString());
     p->setUntitledName(o["name"].toString().isEmpty() ? freshName(tx("Untitled")) : o["name"].toString());
     if (o["right"].toBool()) right_.insert(p);
+    p->pinned = o["pinned"].toBool();
     addPage(p, false);
     p->restore(o, dir);
     p->savedRevision = p->revision;
@@ -3475,6 +3717,32 @@ bool MainWindow::bringBack(const QString& uid) {
     saveSession();
     for (auto* w : core->windows()) w->fillStart();
     return true;
+}
+
+void MainWindow::setPinned(Page* p, bool on) {
+    const int i = indexOf(p);
+    if (i < 0 || p->pinned == on || p->kind() == Page::Start) return;
+    p->pinned = on;
+    int to = 0;
+    for (auto* q : std::as_const(pages_)) to += q->pinned && q != p;
+    if (to != i) tabs_->moveTab(i, to);
+    refreshTab(p);
+    p->savedRevision = p->revision - 1;  // the session should know
+}
+
+// pinned tabs are there from the beginning
+void MainWindow::bringPinned() {
+    AppCore* core = AppCore::get();
+    QStringList ids;
+    for (const auto& v : core->waiting())
+        if (v.toObject()["pinned"].toBool()) ids << v.toObject()["uid"].toString();
+    for (auto& id : std::as_const(ids)) {
+        QJsonObject o = core->takeWaiting(id);
+        o.remove("right");
+        restoreTab(o, dataDir() + "/session");
+    }
+    for (auto* p : std::as_const(pages_))
+        if (stackOf(p)->indexOf(p) < 0) stackOf(p)->addWidget(p);
 }
 
 void MainWindow::bringBackAll() {
@@ -3593,12 +3861,14 @@ void MainWindow::loadSettings() {
     l.handwriting = qBound(0, qs_->value("math/handwriting", 2).toInt(), 2);
     l.mathDigits = qBound(1, qs_->value("math/digits", 6).toInt(), 15);
     flag("code/sticky", &l.sticky, true);
+    flag("code/swatches", &l.swatches, true);
     flag("code/inlays", &l.inlays, true);
     flag("code/semantic", &l.semantic, true);
     flag("code/blame", &l.blame, false);
     flag("code/formatOnSave", &l.formatOnSave, false);
     spell::setLanguages(qs_->value("write/languages").toStringList());
     BoardPage::loadOptions(*qs_);
+    PdfPage::loadOptions(*qs_);
 }
 
 void MainWindow::saveSettings() {
@@ -3635,6 +3905,7 @@ void MainWindow::saveSettings() {
     qs_->setValue("code/minimap", l.minimap);
     qs_->setValue("code/folding", l.folding);
     qs_->setValue("code/hover", l.hover);
+    qs_->setValue("code/swatches", l.swatches);
     qs_->setValue("note/numbers", l.noteLineNumbers);
     qs_->setValue("write/spelling", l.spelling);
     qs_->setValue("write/spellCode", l.spellCode);
@@ -3650,6 +3921,7 @@ void MainWindow::saveSettings() {
     qs_->setValue("code/blame", l.blame);
     qs_->setValue("code/formatOnSave", l.formatOnSave);
     BoardPage::saveOptions(*qs_);
+    PdfPage::saveOptions(*qs_);
     qs_->sync();
 }
 

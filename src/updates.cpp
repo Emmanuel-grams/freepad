@@ -29,7 +29,10 @@
 
 Updates::Updates(QSettings* qs, QObject* parent) : QObject(parent), qs_(qs) {}
 
-QString Updates::address() const { return qs_->value("updates/address", QString::fromLatin1(FREEPAD_UPDATE_URL)).toString().trimmed(); }
+QString Updates::address() const {
+    const QString own = qs_->value("updates/address").toString().trimmed();
+    return own.isEmpty() ? QString::fromLatin1(FREEPAD_UPDATE_URL) : own;  // the one it was built with
+}
 void Updates::setAddress(const QString& a) { qs_->setValue("updates/address", a.trimmed()); }
 bool Updates::automatic() const { return qs_->value("updates/auto", false).toBool(); }
 void Updates::setAutomatic(bool on) { qs_->setValue("updates/auto", on); }

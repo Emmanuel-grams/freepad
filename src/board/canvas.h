@@ -50,6 +50,13 @@ public:
     Tool tool() const { return tool_; }
     Board* board() const { return board_; }
     void setTool(Tool t);
+    void setOverScreen();  // seen through, and it doesn't move
+    // the ruler (1) or the protractor (2) on the board; 0 neither
+    void setRuler(int kind);
+    int ruler() const { return ruler_.kind; }
+    void setRulerAt(const QPointF& world, double degrees);
+    QPointF rulerCenter() const { return ruler_.c; }
+    double rulerAngle() const { return ruler_.angle; }
 
     // ---- view
     double zoom() const { return z_ / devicePixelRatioF(); }
@@ -139,6 +146,8 @@ signals:
     void filterWanted(int kind);
     void strokeStarted();
     void strokeDrawn(int id);
+    void rulerChanged();
+    void pdfDropped(const QString& file);
 
 protected:
     bool event(QEvent* e) override;
@@ -193,7 +202,23 @@ private:
 
     // ---- pointer
     enum Drag { NoDrag, Pan, Draw, Erase, EraseObjects, MakeShape, Marquee, Move, Resize, Rotate, LineEnd, TextSelect,
-                MakeText, Pick, LassoDrag, MakeFrame, Bend, CropDrag, LaserDrag, TouchPinch };
+                MakeText, Pick, LassoDrag, MakeFrame, Bend, CropDrag, LaserDrag, TouchPinch, RulerMove, RulerTurn };
+    struct Ruler {
+        int kind = 0;
+        QPointF c;
+        double angle = 0;
+    } ruler_, rulerFrom_;
+    QPointF rulerGrab_;
+    int edge_ = 0;  // of the ruler, which the pen follows
+    QTransform rulerMatrix() const;
+    int rulerHit(QPointF world) const;
+    int rulerEdge(QPointF world) const;
+    QPointF onEdge(QPointF world, int edge) const;
+    bool rulerDown(QPointF world);
+    void rulerMove(QPointF world, Qt::KeyboardModifiers m);
+    bool rulerWheel(QPointF world, int delta, Qt::KeyboardModifiers m);
+    void rulerMenu(const QPoint& global);
+    void paintRuler(QPainter& p);
     void down(QPointF pos, double pressure, Qt::MouseButton b, Qt::KeyboardModifiers m, bool eraserTip);
     void move(QPointF pos, double pressure, Qt::KeyboardModifiers m);
     void up(QPointF pos);
@@ -266,6 +291,7 @@ private:
     QByteArray sig_;
     QColor bgColor_;
     int bgGrid_ = -1;
+    bool overScreen_ = false;
     bool stale_ = false;  // comp_ shows the view it was drawn with; a redraw is due
     double staleZ_ = 1;
     QPointF staleOff_;

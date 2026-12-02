@@ -15,6 +15,7 @@
 #include "../theme.h"
 #include "editor.h"
 #include "stickylines.h"
+#include "swatches.h"
 
 using theme::t;
 
@@ -464,6 +465,28 @@ void Editor::paintExtras(QPainter& p, QPaintEvent* e) {
                     }
             }
             top += h;
+            b = b.next();
+        }
+    }
+    if (look.swatches && codeMode()) {
+        QTextBlock b = firstVisibleBlock();
+        qreal top = blockBoundingGeometry(b).translated(contentOffset()).top();
+        p.setRenderHint(QPainter::Antialiasing);
+        while (b.isValid() && top <= e->rect().bottom()) {
+            if (b.isVisible() && b.text().size() < 4000)
+                for (auto& s : swatches::in(b.text(), style_)) {
+                    const QRectF r = swatchRect(b, s.col);
+                    if (r.isEmpty()) continue;
+                    if (s.color.alpha() < 255) {  // something to see through to
+                        p.fillRect(r, Qt::white);
+                        p.fillRect(QRectF(r.topLeft(), r.size() / 2), QColor("#b8b8c0"));
+                        p.fillRect(QRectF(r.center(), r.size() / 2), QColor("#b8b8c0"));
+                    }
+                    p.setPen(QPen(t().dark ? QColor(255, 255, 255, 110) : QColor(0, 0, 0, 110), 1));
+                    p.setBrush(s.color);
+                    p.drawRoundedRect(r, 2, 2);
+                }
+            top += blockBoundingRect(b).height();
             b = b.next();
         }
     }

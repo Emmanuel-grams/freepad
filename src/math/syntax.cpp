@@ -1637,6 +1637,15 @@ struct Writer {
             for (auto& x : t->a) l << write(x);
             return l.join(o.decimalComma ? "; " : ", ");
         }
+        case Tree::Matrix: {
+            QStringList rows;
+            for (auto& r : t->a) {
+                QStringList l;
+                for (auto& x : r->a) l << write(x);
+                rows << l.join(", ");
+            }
+            return "[" + rows.join("; ") + "]";
+        }
         case Tree::Integral: {
             QString s = QStringLiteral("∫");
             if (t->a.size() == 4) s += "_" + at(t->a[2], 5) + "^" + at(t->a[3], 5);
@@ -1721,6 +1730,15 @@ struct LatexWriter {
             QStringList l;
             for (auto& x : t->a) l << write(x);
             return l.join(", \\; ");
+        }
+        case Tree::Matrix: {
+            QStringList rows;
+            for (auto& r : t->a) {
+                QStringList l;
+                for (auto& x : r->a) l << write(x);
+                rows << l.join(" & ");
+            }
+            return "\\begin{pmatrix} " + rows.join(" \\\\ ") + " \\end{pmatrix}";
         }
         case Tree::Integral: {
             QString s = "\\int";

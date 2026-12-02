@@ -18,6 +18,8 @@
 
 #include "access.h"
 #include "appcore.h"
+#include "board/pdfpages.h"
+#include "pdf/pdfdoc.h"
 #include "mainwindow.h"
 #include "theme.h"
 #include "version.h"
@@ -44,6 +46,11 @@ void updateIcon() {
 
 int main(int argc, char** argv) {
     SetCurrentProcessExplicitAppUserModelID(L"Freepad.Freepad");
+    // only to read a PDF for another one of it
+    if (argc > 1 && QByteArray(argv[1]) == "--pdf") {
+        QCoreApplication a(argc, argv);
+        return pdfpages::serve(a.arguments().mid(2));
+    }
     // started again by an earlier one: wait until that is gone
     for (int i = 1; i < argc; ++i)
         if (const QByteArray a(argv[i]); a.startsWith("--after="))
@@ -84,6 +91,8 @@ int main(int argc, char** argv) {
     // the app ends when its last window is closed, not when the last one is hidden
     QApplication::setQuitOnLastWindowClosed(false);
     app.setProperty("main", true);
+    QTimer::singleShot(8000, &app, [] { pdf::Doc::cleanTemp(); });
+    pdfpages::helper = QCoreApplication::applicationFilePath();
     MainWindow w(files);
 
     QLocalServer server;

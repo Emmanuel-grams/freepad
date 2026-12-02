@@ -107,6 +107,7 @@ Root: HKA; Subkey: "Software\Classes\Freepad.Text\shell\open\command"; ValueType
 #emit Ext("yml")
 #emit Ext("toml")
 #emit Ext("csv")
+#emit Ext("pdf")
 #emit Ext("html")
 #emit Ext("css")
 #emit Ext("js")

@@ -1,3 +1,4 @@
+#include <QColorDialog>
 #include "../access.h"
 #include "editor.h"
 
@@ -26,6 +27,8 @@
 #include "../i18n.h"
 #include "../theme.h"
 #include "stickylines.h"
+#include "snippets.h"
+#include "swatches.h"
 
 using theme::t;
 
@@ -119,6 +122,14 @@ protected:
                     setFormat(k.col, k.length, f);
                 }
         }
+        if (Editor::look.swatches && ed->codeMode() && text.size() < 4000)
+            for (auto& s : swatches::in(text, ed->style_)) {  // room for the colour before it
+                if (s.col < 1) continue;
+                QTextCharFormat f = format(s.col - 1);
+                f.setFontLetterSpacingType(QFont::AbsoluteSpacing);
+                f.setFontLetterSpacing(ed->swatchRoom());
+                setFormat(s.col - 1, 1, f);
+            }
         if (Editor::look.inlays) {
             const auto it = ed->inlays_.constFind(line);
             if (it != ed->inlays_.constEnd())
@@ -324,6 +335,7 @@ Editor::~Editor() { hideHelp(); }
 
 void Editor::setLanguage(const QString& name) {
     lang_ = &syntax::lang(name);
+    style_ = swatches::styleLanguage(lang_->name);
     hideHelp();
     clearExtraCursors();
     unfoldAll();
@@ -1005,6 +1017,7 @@ void Editor::keyPressEvent(QKeyEvent* e) {
         }
     }
     if (e->key() == Qt::Key_Tab && e->modifiers() == Qt::NoModifier && !math_.isEmpty() && takeMath()) return;
+    if (e->key() == Qt::Key_Tab && e->modifiers() == Qt::NoModifier && places_.isEmpty() && expandSnippet()) return;
     if (e->key() == Qt::Key_Escape) {
         if (sigBox_->isVisible()) return sigBox_->hide();
         if (!extra_.isEmpty()) return clearExtraCursors();
@@ -1377,6 +1390,13 @@ void Editor::mousePressEvent(QMouseEvent* e) {
             viewport()->setCursor(Qt::IBeamCursor);
             return;
         }
+    if (e->button() == Qt::LeftButton && !e->modifiers() && codeMode() && !isReadOnly())
+        if (const int n = swatchAt(pressAt_, &line); n >= 0) {
+            const auto l = swatches::in(document()->findBlockByNumber(line).text(), style_);
+            const QColor c = QColorDialog::getColor(l[n].color, this, tx("Colour"), QColorDialog::ShowAlphaChannel);
+            if (c.isValid()) pickSwatch(line, n, c);
+            return;
+        }
     if (e->button() == Qt::LeftButton && !math_.isEmpty())
         if (const int n = mathAt(pressAt_); n >= 0) return emit mathClicked(n);
     if (e->button() == Qt::LeftButton && e->modifiers() == Qt::AltModifier) {
@@ -1531,7 +1551,10 @@ void Editor::dropEvent(QDropEvent* e) {
     QPlainTextEdit::dropEvent(e);
 }
 
+bool Editor::canInsertFromMimeData(const QMimeData* md) const { return (!isReadOnly() && pastePossible && pastePossible(md)) || QPlainTextEdit::canInsertFromMimeData(md); }
+
 void Editor::insertFromMimeData(const QMimeData* md) {
+    if (pasteWanted && pasteWanted(md)) return;
     if (md->hasText()) textCursor().insertText(md->text());
     ensureCursorVisible();
 }
@@ -1760,6 +1783,20 @@ QString Editor::wordBeforeCursor() const {
 void Editor::gatherLocal(const QString& prefix) {
     QVector<CompletionItem> items;
     QSet<QString> seen;
+    for (auto& s : snippets::forLanguage(lang_->name)) {
+        if (!fuzzyScore(prefix, s.prefix)) continue;
+        seen.insert(s.prefix);
+        CompletionItem i;
+        i.label = s.prefix;
+        i.detail = s.name.isEmpty() ? tx("your snippet") : s.name;
+        i.doc = s.body.left(400);
+        i.insert = snippets::prepared(s, {}, fileName);
+        i.kind = 15;
+        i.snippet = true;
+        i.local = true;
+        i.sort = " ";
+        items << i;
+    }
     for (auto& w : syntax::words(lang_->name)) {
         if (w.size() < prefix.size() || !fuzzyScore(prefix, w)) continue;
         seen.insert(w);
@@ -1839,6 +1876,53 @@ void Editor::acceptCompletion() {
     c.insertText(i.insert);
     setTextCursor(c);
     if (!i.raw.isEmpty()) emit completionAccepted(i.raw);
+}
+
+bool Editor::expandSnippet() {
+    if (textCursor().hasSelection() || isReadOnly() || !extra_.isEmpty()) return false;
+    const QString w = wordBeforeCursor();
+    if (w.isEmpty()) return false;
+    for (auto& s : snippets::forLanguage(lang_->name))
+        if (s.prefix == w) {
+            popup_->hide();
+            insertSnippet(snippets::prepared(s, {}, fileName), int(w.size()));
+            return true;
+        }
+    return false;
+}
+
+double Editor::swatchRoom() const { return QFontMetricsF(font()).height() * .62 + 6; }
+
+int Editor::swatchAt(const QPoint& p, int* line) const {
+    if (!look.swatches || !codeMode()) return -1;
+    const QTextBlock b = cursorForPosition(p).block();
+    if (!b.isValid() || b.text().size() >= 4000) return -1;
+    const auto l = swatches::in(b.text(), style_);
+    for (int i = 0; i < l.size(); ++i)
+        if (swatchRect(b, l[i].col).contains(p)) {
+            *line = b.blockNumber();
+            return i;
+        }
+    return -1;
+}
+
+QRectF Editor::swatchRect(const QTextBlock& b, int col) const {
+    if (col < 1) return {};
+    const QTextLine line = b.layout()->lineForTextPosition(col - 1);
+    if (!line.isValid()) return {};
+    const double s = swatchRoom() - 6, right = line.cursorToX(col) + contentOffset().x();
+    const double top = blockBoundingGeometry(b).translated(contentOffset()).top() + line.y();
+    return QRectF(right - s - 3, top + (line.height() - s) / 2, s, s);
+}
+
+void Editor::pickSwatch(int line, int n, const QColor& c) {
+    const QTextBlock b = document()->findBlockByNumber(line);
+    const auto l = swatches::in(b.text(), style_);
+    if (n < 0 || n >= l.size() || !c.isValid() || isReadOnly()) return;
+    QTextCursor k(b);
+    k.setPosition(b.position() + l[n].col);
+    k.setPosition(b.position() + l[n].col + l[n].length, QTextCursor::KeepAnchor);
+    k.insertText(swatches::written(c, b.text().mid(l[n].col, l[n].length)));
 }
 
 void Editor::insertSnippet(const QString& text, int removeBefore) {

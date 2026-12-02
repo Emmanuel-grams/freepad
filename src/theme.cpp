@@ -204,6 +204,102 @@ const QHash<QString, Draw>& drawn() {
              p.setPen(pen(c));
              p.drawLine(QPointF(2.5, 13.5), QPointF(13.5, 2.5));
          }},
+        {"pdf", [](QPainter& p, const QColor& c) {
+             p.setPen(pen(c));
+             QPainterPath s;
+             s.moveTo(9.5, 1.8);
+             s.lineTo(4.2, 1.8);
+             s.quadTo(3, 1.8, 3, 3);
+             s.lineTo(3, 13);
+             s.quadTo(3, 14.2, 4.2, 14.2);
+             s.lineTo(11.8, 14.2);
+             s.quadTo(13, 14.2, 13, 13);
+             s.lineTo(13, 5.3);
+             s.closeSubpath();
+             s.moveTo(9.5, 1.8);
+             s.lineTo(9.5, 5.3);
+             s.lineTo(13, 5.3);
+             p.drawPath(s);
+             // what its sign looks like, roughly
+             QPainterPath a;
+             a.moveTo(5.3, 12);
+             a.cubicTo(7.4, 10.6, 8.2, 8.4, 7.9, 7.2);
+             a.cubicTo(7.4, 8.6, 9, 10.6, 10.9, 10.4);
+             a.cubicTo(9.2, 9.8, 7, 10.4, 5.3, 12);
+             p.drawPath(a);
+         }},
+        {"signature", [](QPainter& p, const QColor& c) {
+             p.setPen(pen(c));
+             QPainterPath s;
+             s.moveTo(2.2, 10.2);
+             s.cubicTo(5, 8.4, 6.8, 5, 6, 3.4);
+             s.cubicTo(5, 1.8, 3.4, 6.6, 4.4, 9.4);
+             s.cubicTo(5, 11, 6.4, 9.4, 7.2, 7.8);
+             s.cubicTo(7.2, 10, 8.4, 10, 9.4, 8.2);
+             s.cubicTo(9.6, 10, 11, 9.6, 13.8, 8.6);
+             p.drawPath(s);
+             p.drawLine(QPointF(2.2, 13.4), QPointF(13.8, 13.4));
+         }},
+        {"stamp", [](QPainter& p, const QColor& c) {
+             p.setPen(pen(c));
+             QPainterPath s;
+             s.moveTo(6.6, 9.2);
+             s.cubicTo(6.9, 7.4, 5.4, 6.6, 5.4, 4.6);
+             s.cubicTo(5.4, 2.9, 6.6, 2, 8, 2);
+             s.cubicTo(9.4, 2, 10.6, 2.9, 10.6, 4.6);
+             s.cubicTo(10.6, 6.6, 9.1, 7.4, 9.4, 9.2);
+             p.drawPath(s);
+             p.drawRoundedRect(QRectF(2.6, 9.2, 10.8, 2.9), .8, .8);
+             p.drawLine(QPointF(3.2, 14.2), QPointF(12.8, 14.2));
+         }},
+        {"cover", [](QPainter& p, const QColor& c) {
+             p.setPen(pen(c));
+             p.drawLine(QPointF(2, 3), QPointF(14, 3));
+             p.drawLine(QPointF(2, 13), QPointF(10, 13));
+             p.drawRoundedRect(QRectF(2, 5.4, 12, 5.2), 1, 1);
+         }},
+        {"blackout", [](QPainter& p, const QColor& c) {
+             p.setPen(pen(c));
+             p.drawLine(QPointF(2, 3), QPointF(14, 3));
+             p.drawLine(QPointF(2, 13), QPointF(10, 13));
+             p.setBrush(c);
+             p.drawRoundedRect(QRectF(2, 5.4, 12, 5.2), 1, 1);
+         }},
+        {"squiggly", [](QPainter& p, const QColor& c) {
+             p.setPen(pen(c));
+             QPainterPath s;
+             s.moveTo(1.8, 13.2);
+             for (int i = 0; i < 6; ++i) s.lineTo(1.8 + (i + 1) * 2.07, i % 2 ? 13.2 : 11.4);
+             p.drawPath(s);
+             QPainterPath u;
+             u.moveTo(4.2, 2);
+             u.lineTo(4.2, 5.6);
+             u.cubicTo(4.2, 10, 11.8, 10, 11.8, 5.6);
+             u.lineTo(11.8, 2);
+             p.drawPath(u);
+         }},
+        {"rotate_left", [](QPainter& p, const QColor& c) {
+             p.setPen(pen(c));
+             p.drawArc(QRectF(3, 3, 10, 10), -50 * 16, 200 * 16);
+             p.drawLine(QPointF(3.5, 6.2), QPointF(1.6, 9));
+             p.drawLine(QPointF(3.5, 6.2), QPointF(6.4, 7.8));
+         }},
+        {"rotate_right", [](QPainter& p, const QColor& c) {
+             p.setPen(pen(c));
+             p.drawArc(QRectF(3, 3, 10, 10), 30 * 16, 200 * 16);
+             p.drawLine(QPointF(12.5, 6.2), QPointF(14.4, 9));
+             p.drawLine(QPointF(12.5, 6.2), QPointF(9.6, 7.8));
+         }},
+        {"fit_width", [](QPainter& p, const QColor& c) {
+             p.setPen(pen(c));
+             p.drawLine(QPointF(2, 3), QPointF(2, 13));
+             p.drawLine(QPointF(14, 3), QPointF(14, 13));
+             p.drawLine(QPointF(4.6, 8), QPointF(11.4, 8));
+             p.drawLine(QPointF(4.6, 8), QPointF(6.8, 5.8));
+             p.drawLine(QPointF(4.6, 8), QPointF(6.8, 10.2));
+             p.drawLine(QPointF(11.4, 8), QPointF(9.2, 5.8));
+             p.drawLine(QPointF(11.4, 8), QPointF(9.2, 10.2));
+         }},
         {"arrow", [](QPainter& p, const QColor& c) {
              p.setPen(pen(c));
              p.drawLine(QPointF(2.5, 13.5), QPointF(13, 3));
@@ -897,7 +993,7 @@ QIcon fileIcon(const QString& fileName, bool dir, bool open) {
             {"kt kts", "K", "#b98aff"}, {"swift", "Sw", "#ff8a4c"}, {"go", "Go", "#5accd8"}, {"rs", "Rs", "#e0936a"},
             {"rb", "Rb", "#e0605a"}, {"php", "Ph", "#9a9ce0"}, {"lua luau", "Lu", "#6a8cf0"},
             {"sh bash zsh fish", "$_", "#8ccf6a"}, {"ps1 psm1", ">_", "#5a9cf0"}, {"bat cmd", "::", "#a0a8b0"},
-            {"sql", "Sq", "#e0b84c"}, {"md markdown", "M", "#6aa8e8"}, {"txt log", "T", "#a0a0aa"},
+            {"pdf", "PDF", "#e0564c"}, {"sql", "Sq", "#e0b84c"}, {"md markdown", "M", "#6aa8e8"}, {"txt log", "T", "#a0a0aa"},
             {"xml svg xaml", "<>", "#8ccf6a"}, {"yaml yml", "Y", "#e06c75"}, {"toml ini cfg conf", "=", "#a0a8b0"},
             {"vue", "V", "#5ccf9a"}, {"svelte", "S", "#ff6a4c"}, {"dart", "D", "#5accd8"}, {"zig", "Z", "#f0b04c"},
             {"hs", "Hs", "#b08ae0"}, {"ml mli", "ML", "#e8925a"}, {"ex exs", "Ex", "#b08ae0"}, {"erl", "Er", "#e0605a"},
@@ -1108,6 +1204,12 @@ QListView::item:hover { background: @hover; }
 QListView::item:selected { background: @accentSoft; color: @text; }
 QTreeView::item:hover, QTreeView::item:selected { background: transparent; }
 QTreeView::branch, QTreeView::branch:selected, QTreeView::branch:hover { background: transparent; }
+QTableView { background: @editor; alternate-background-color: @panel; color: @text; border: none; outline: none; gridline-color: @line; selection-background-color: @accentSoft; selection-color: @text; }
+QTableView::item { padding: 2px 6px; }
+QHeaderView { background: @panel; border: none; }
+QHeaderView::section { background: @panel; color: @text2; border: none; border-right: 1px solid @line; border-bottom: 1px solid @line; padding: 5px 8px; }
+QHeaderView::section:vertical { color: @text3; padding: 2px 8px; }
+QTableCornerButton::section { background: @panel; border: none; border-right: 1px solid @line; border-bottom: 1px solid @line; }
 QScrollArea { background: transparent; border: none; }
 
 QWidget#titleBar, QWidget#menuRow { background: @window; }

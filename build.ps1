@@ -29,7 +29,7 @@ try {
     cmake --build build; Check "The build"
     if ($Test) {
         $env:PATH = "$env:PATH;$old"  # they run whatever compilers there are
-        foreach ($suite in "freepadtests", "freepadfeatures", "freepadmoving", "freepadmaths", "freepadsizes") {
+        foreach ($suite in "freepadtests", "freepadfeatures", "freepadmoving", "freepadmaths", "freepadsizes", "freepadextras", "freepadpdf") {
             $p = Start-Process "build\$suite.exe" -ArgumentList "-o", "build\$suite.txt,txt" -PassThru -Wait -NoNewWindow
             Get-Content "build\$suite.txt" | Select-String "^FAIL|^Totals|   Actual|   Expected"
             if ($p.ExitCode -ne 0) { throw "Tests failed; see build\$suite.txt" }

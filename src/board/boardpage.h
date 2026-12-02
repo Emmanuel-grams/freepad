@@ -1,5 +1,7 @@
 // A whiteboard tab: the canvas, with its tools floating over it, and the layers panel.
 #pragma once
+#include <atomic>
+#include <memory>
 #include <QComboBox>
 #include <QScrollArea>
 #include <QToolButton>
@@ -115,6 +117,9 @@ public:
     QString exportTo(const QString& file, bool transparent);  // the error, or nothing
     QString exportPages(const QString& file);                 // a PDF with a page per frame
     void insertImage();
+    void insertPdf(const QString& file, int from = -1, int to = -1);  // -1: asks, when there are several pages
+    bool readingPdf() const { return pdfStop_ != nullptr; }
+    void addPdf(const QVector<QPair<int, QImage>>& pages, const QString& name);
     void layerOrCopy();  // Ctrl+J
     void mergeDown();
     void fillBoardMenu(QMenu* m);
@@ -167,6 +172,7 @@ private:
     QTimer placeTimer_;
     bool compact_ = false, showLayers_ = true, overlayShown_ = false;
     int layersWidth_ = 248;
+    std::shared_ptr<std::atomic_bool> pdfStop_;
 
     // options
     ColorButton *color_, *fill_, *sticky_, *textFill_;

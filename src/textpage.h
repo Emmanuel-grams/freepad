@@ -63,6 +63,9 @@ public:
     void refreshSymbols();
     const QVector<Symbol>& symbols() const { return symbols_; }
     bool isMarkdown() const;
+    QString dataKind() const;  // "csv", "json" or nothing
+    class DataView* dataView() const { return data_; }
+    void replaceRange(int from, int length, const QString& with);
     void setPreview(bool on);
     void placePreview();
     bool previewShown() const { return previewOn_; }
@@ -100,6 +103,9 @@ private:
     Editor* ed_;
     NoteMath* math_;
     class MarkdownView* view_ = nullptr;
+    DataView* data_ = nullptr;
+    QString dataWas_;
+    QToolButton* dataBtn_;
     class QSplitter* vsplit_;
     QWidget* mdBar_;
     QToolButton* previewBtn_;

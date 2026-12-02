@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(Freepad VERSION 3.5.0 LANGUAGES CXX)
+project(Freepad VERSION 3.6.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -11,9 +11,9 @@ if(NOT CMAKE_BUILD_TYPE)
   set(CMAKE_BUILD_TYPE Release)
 endif()
 
-# the custom title bar needs one of Qt's private interfaces
+# the custom title bar needs one of Qt's private interfaces, PDFs are unpacked with its zlib
 set(QT_NO_PRIVATE_MODULE_WARNING ON)
-find_package(Qt6 6.10 REQUIRED COMPONENTS Core Gui GuiPrivate Widgets Network PrintSupport Test)
+find_package(Qt6 6.10 REQUIRED COMPONENTS Core Gui GuiPrivate ZlibPrivate Widgets Network PrintSupport Test)
 find_package(KF6SyntaxHighlighting REQUIRED)
 
 # where "Check for updates" looks unless it is told otherwise; nowhere, until somebody publishes it
@@ -59,6 +59,7 @@ set(SOURCES
   src/settingsfind.cpp src/settingssearch.cpp src/settingssearch.h
   src/ide/syntax.cpp src/ide/syntax.h
   src/ide/completion.cpp src/ide/completion.h
+  src/ide/snippets.cpp src/ide/snippets.h src/ide/swatches.cpp src/ide/swatches.h
   src/ide/editor.cpp src/ide/editor.h
   src/ide/editor_extra.cpp src/ide/stickylines.h src/ide/spacedlayout.h
   src/ide/tools.cpp src/ide/tools.h
@@ -77,7 +78,17 @@ set(SOURCES
   src/board/items.cpp
   src/board/adjust.cpp src/board/adjust.h
   src/board/canvas.cpp src/board/canvas.h
-  src/board/canvas_extra.cpp
+  src/board/canvas_extra.cpp src/board/ruler.cpp
+  src/board/pdfpages.cpp src/board/pdfpages.h
+  src/pdf/pdfobj.cpp src/pdf/pdfobj.h
+  src/pdf/pdfmark.cpp src/pdf/pdfmark.h
+  src/pdf/pdfdoc.cpp src/pdf/pdfwrite.cpp src/pdf/pdfdoc.h
+  src/pdf/pdftext.cpp src/pdf/pdftext.h
+  src/pdf/pdfrender.cpp src/pdf/pdfrender.h
+  src/pdf/pdfview.cpp src/pdf/pdftools.cpp src/pdf/pdfview.h
+  src/pdf/pdfpanels.cpp src/pdf/pdfpanels.h
+  src/pdf/pdfdialogs.cpp src/pdf/pdfdialogs.h
+  src/pdf/pdfpage.cpp src/pdf/pdfpage.h
   src/board/params.cpp src/board/params.h
   src/board/filterdialog.cpp src/board/filterdialog.h
   src/board/effectsdialog.cpp src/board/effectsdialog.h
@@ -95,6 +106,7 @@ set(SOURCES
   src/math/units.cpp src/math/units.h
   src/math/syntax.cpp src/math/syntax.h
   src/math/engine.cpp src/math/engine.h
+  src/math/matrix.cpp src/math/matrix.h
   src/math/mathnet.cpp src/math/mathnet_avx2.cpp src/math/mathnet.h src/math/mathnet_kernels.inc
   src/math/formulamodel.cpp src/math/formulamodel.h
   src/math/winwords.cpp src/math/winwords.h
@@ -103,12 +115,18 @@ set(SOURCES
   src/math/plotview.cpp src/math/plotview.h
   src/math/mathcard.cpp src/math/mathcard.h
   src/math/screenbox.cpp src/math/screenbox.h
+  src/screenwords.cpp src/screenwords.h
+  src/screendraw.cpp src/screendraw.h
+  src/stickynote.cpp src/stickynote.h
+  src/todos.cpp src/todos.h
+  src/notextras.cpp src/notextras.h
+  src/dataviews.cpp src/dataviews.h
   src/math/notemath.cpp src/math/notemath.h
   src/mainwindow.cpp src/mainwindow.h)
 
 add_library(freepadcore STATIC ${SOURCES})
 target_include_directories(freepadcore PUBLIC src "${CMAKE_BINARY_DIR}/generated")
-target_link_libraries(freepadcore PUBLIC Qt6::Core Qt6::Gui Qt6::GuiPrivate Qt6::Widgets Qt6::Network Qt6::PrintSupport
+target_link_libraries(freepadcore PUBLIC Qt6::Core Qt6::Gui Qt6::GuiPrivate Qt6::ZlibPrivate Qt6::Widgets Qt6::Network Qt6::PrintSupport
   KF6::SyntaxHighlighting dwmapi user32 ole32 oleaut32 uuid bcrypt advapi32 wintrust crypt32)
 target_compile_options(freepadcore PUBLIC -Wall -Wextra -Wno-dangling-reference)
 # formulas are worked out recursively
@@ -127,7 +145,7 @@ add_executable(Freepad WIN32 src/main.cpp src/syntax/syntax.qrc src/ui/ui.qrc sr
 target_link_libraries(Freepad PRIVATE freepadcore)
 
 enable_testing()
-foreach(t tests features moving maths sizes)
+foreach(t tests features moving maths sizes extras pdf)
   if(t STREQUAL "tests")
     set(exe freepadtests)
   else()

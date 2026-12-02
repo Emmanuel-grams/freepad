@@ -166,6 +166,8 @@ QString synonyms(const QString& title) {
         {"Compact layout", "small window, hide panels"},
         // notes
         {"Font", "typeface, text size, letters"},
+        {"Your snippets", "snippet, template, abbreviation, shortcut text, expand"},
+        {"Colours in code", "color, swatch, hex, rgb, css"},
         {"Keep what isn't saved", "session, restore, reopen, unsaved, close"},
         {"Check spelling", "spell check, spelling mistakes, dictionary"},
         {"Correct common mistakes while typing", "autocorrect, typos"},

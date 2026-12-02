@@ -62,11 +62,15 @@ public:
     std::function<QVector<NoteInfo>()> openNotes;
     void refresh();
     int shown() const;
+    class TodoPanel* todos() const { return todos_; }
+    void showTodos(bool on);
+    bool todosShown() const;
 
 signals:
     void openNote(const QString& path, int line);
     void newNote();
     void chooseFolder();
+    void said(const QString& text, const QString& icon);
 
 private:
     NoteIndex* index_;
@@ -74,6 +78,9 @@ private:
     QTreeWidget* tree_;
     QStackedWidget* stack_;
     EmptyState* empty_;
+    class Segmented* which_;
+    TodoPanel* todos_;
+    QStackedWidget* both_;
     QWidget* tagBox_;
     QHBoxLayout* tagRow_;
     QString tag_, currentPath_, currentTitle_;

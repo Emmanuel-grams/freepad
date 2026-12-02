@@ -51,9 +51,12 @@ public:
     TextPage* newNote(const QString& language = {});
     TextPage* newCode();
     BoardPage* newBoard();
+    class PdfPage* newPdf(bool pictures = false);
     WelcomePage* showStart();
     bool bringBack(const QString& uid);  // one of the tabs that wait
     void bringBackAll();
+    void setPinned(Page* p, bool on);
+    void bringPinned();
     void fillStart();
     void openFiles(const QStringList& files);
     void openFolder(const QString& dir);
@@ -89,7 +92,7 @@ public:
     const QVector<Command>& commands() const { return commands_; }
     void applyKeys();
     QAction* command(const QString& id) const;
-    int modesOf(QAction* a) const;  // where it applies: 1 notes, 2 code, 4 whiteboards
+    int modesOf(QAction* a) const;  // where it applies: 1 notes, 2 code, 4 whiteboards, 8 PDFs
     void notify(const QString& text, const QString& icon = "info");
     void notify(const QString& text, const QString& icon, const QString& action, const std::function<void()>& f);
 
@@ -136,6 +139,8 @@ public:
     void openNote(const QString& name);
     void showPage(Page* p);
     void showNotes(const QString& search = {});
+    void makeSticky();
+    void fromTemplate();
     void remind();
     void protectPage();
     void lockPages();
@@ -234,6 +239,7 @@ private:
     void removeSpareStart();
     TextPage* textPage() const;
     BoardPage* boardPage() const;
+    class PdfPage* pdfPage() const;
     QString freshName(const QString& base) const;
 
     void autosaveNow(bool all);
@@ -300,14 +306,14 @@ private:
     bool ide_ = false, sideShown_ = true, bottomShown_ = false, sideOverlay_ = false;
     TextPage* running_ = nullptr;
 
-    QMenu *mFile_, *mEdit_, *mCode_, *mBoard_, *mLayer_, *mView_, *mWindow_, *mHelp_, *mMain_;
-    QList<QAction*> textActions_, codeActions_, boardActions_, noteActions_, proseActions_, all_;
+    QMenu *mFile_, *mEdit_, *mCode_, *mBoard_, *mLayer_, *mPdf_, *mView_, *mWindow_, *mHelp_, *mMain_;
+    QList<QAction*> textActions_, codeActions_, boardActions_, pdfActions_, noteActions_, proseActions_, all_;
     bool recording_ = false, playing_ = false;
     QJsonArray macro_;
     QMenu* mFormat_;
     QToolButton* stMacro_;
     QHash<QAction*, QString> menuOf_;
-    QAction *aWrap_, *aOnTop_ = nullptr, *aFade_, *aThrough_, *aMagnet_, *aGap_, *aStatus_, *aMenu_, *aLayers_, *aPreview_, *aBlame_, *aSpell_, *aRecord_, *aProtect_, *aLock_, *aHistory_;
+    QAction *aSticky_ = nullptr, *aWrap_, *aOnTop_ = nullptr, *aFade_, *aThrough_, *aMagnet_, *aGap_, *aStatus_, *aMenu_, *aLayers_, *aPreview_, *aBlame_, *aSpell_, *aRecord_, *aProtect_, *aLock_, *aHistory_;
     QMenu* mNotes_;
 
     bool onTop_ = false, fade_ = false, compact_ = false, showStatus_ = true, showMenu_ = false, restore_ = true, firstShow_ = true, checking_ = false, closing_ = false,

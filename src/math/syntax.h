@@ -34,7 +34,7 @@ struct Tree {
         Rel,         // a[0] s a[1]
         PlusMinus,   // a[0] +- a[1], or +- a[0]
         List,        // a..., with commas
-        Matrix,      // not yet
+        Matrix,      // a...: its rows, each a List
         Integral,    // of a[0], by a[1], from a[2] to a[3]
         Derivative,  // of a[0], by a[1]
         Sum,         // of a[0], a[1] from a[2] to a[3]
@@ -52,12 +52,13 @@ T tree(Tree::Kind k, const QString& s = {}, const QVector<T>& a = {}, bool dot =
 
 struct Names {  // what the person has given a name
     QMap<QString, Ex> values;
+    QMap<QString, QVector<Exs>> matrices;
     struct Function {
         QVector<QString> args;
         T body;
     };
     QMap<QString, Function> functions;
-    bool known(const QString& n) const { return values.contains(n) || functions.contains(n); }
+    bool known(const QString& n) const { return values.contains(n) || functions.contains(n) || matrices.contains(n); }
 };
 
 struct Options {

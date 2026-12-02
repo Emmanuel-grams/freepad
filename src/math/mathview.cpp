@@ -346,6 +346,46 @@ struct Setter {
             static const QHash<QString, QString> h = {{"<=", "≤"}, {">=", "≥"}, {"!=", "≠"}};
             return row({set(t->a[0], px, depth), op(h.value(t->s, t->s), px), space(px * .02), set(t->a[1], px, depth)});
         }
+        case Tree::Matrix: {
+            QVector<QVector<Box>> cells;
+            QVector<double> wide, up, down;
+            const double small2 = t->a.size() > 5 ? std::max(px * .8, 10.0) : px;
+            for (auto& r : t->a) {
+                QVector<Box> l;
+                double u = small2 * .74, d = small2 * .22;
+                for (int j = 0; j < r->a.size(); ++j) {
+                    l << set(r->a[j], small2, depth + 1);
+                    if (j >= wide.size()) wide << 0;
+                    wide[j] = std::max(wide[j], l.last().w);
+                    u = std::max(u, l.last().up);
+                    d = std::max(d, l.last().down);
+                }
+                cells << l;
+                up << u;
+                down << d;
+            }
+            const double gapX = px * .75, gapY = px * .3;
+            double w = 0, h = 0;
+            for (double x : std::as_const(wide)) w += x;
+            w += gapX * std::max<qsizetype>(0, wide.size() - 1);
+            for (int i = 0; i < up.size(); ++i) h += up[i] + down[i] + (i ? gapY : 0);
+            Box b;
+            b.w = w;
+            b.up = h / 2 + px * .26;
+            b.down = h / 2 - px * .26;
+            b.draw = [=](QPainter& p, QPointF at) {
+                double y = at.y() - b.up;
+                for (int i = 0; i < cells.size(); ++i) {
+                    double x = at.x();
+                    for (int j = 0; j < cells[i].size(); ++j) {
+                        if (cells[i][j].draw) cells[i][j].draw(p, QPointF(x + (wide[j] - cells[i][j].w) / 2, y + up[i]));
+                        x += wide[j] + gapX;
+                    }
+                    y += up[i] + down[i] + gapY;
+                }
+            };
+            return brackets(b, px);
+        }
         case Tree::List: {
             if (t->s == "system") {
                 QVector<Box> l;

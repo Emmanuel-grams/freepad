@@ -49,13 +49,14 @@ void ScreenBox::cancel() {
     for (auto& b : l)
         if (b) {
             if (b->card_) b->card_->close();
+            if (b->words_) b->words_->close();
             b->close();
         }
 }
 
-void ScreenBox::start(MainWindow* w, bool aside) {
+void ScreenBox::start(MainWindow* w, bool aside, What what) {
     if (running()) return cancel();
-    if (!aside) return show(w);
+    if (!aside) return show(w, what);
     // what one wants to read is probably behind it
     starting_ = true;
     QVector<QPair<QPointer<MainWindow>, double>> was;
@@ -64,20 +65,20 @@ void ScreenBox::start(MainWindow* w, bool aside) {
             was.append({x, x->windowOpacity()});
             x->setWindowOpacity(0);
         }
-    QTimer::singleShot(160, qApp, [w = QPointer<MainWindow>(w), was] {
+    QTimer::singleShot(160, qApp, [w = QPointer<MainWindow>(w), was, what] {
         starting_ = false;
-        show(w);
+        show(w, what);
         for (auto& [x, o] : was)
             if (x) x->setWindowOpacity(o);
     });
 }
 
-void ScreenBox::show(MainWindow* w) {
+void ScreenBox::show(MainWindow* w, What what) {
     open_.clear();
     ScreenBox* here = nullptr;
     const auto all = shots();
     for (auto& s : all) {
-        auto* b = new ScreenBox(w, s);
+        auto* b = new ScreenBox(w, s, what);
         open_ << b;
         b->QWidget::show();
         b->raise();
@@ -87,15 +88,17 @@ void ScreenBox::show(MainWindow* w) {
     if (here) {
         here->activateWindow();
         here->setFocus();
-        access::announce(tx("Drag a box around the math. Esc cancels."), here);
+        access::announce(here->hint(), here);
     }
 }
 
-ScreenBox::ScreenBox(MainWindow* w, const Shot& shot) : QWidget(nullptr, Qt::Tool | Qt::FramelessWindowHint | Qt::WindowStaysOnTopHint | Qt::NoDropShadowWindowHint), window_(w), shot_(shot.picture), in_(this, [this] { update(); }) {
+QString ScreenBox::hint() const { return what_ == Words ? tx("Drag a box around the text. Esc cancels.") : tx("Drag a box around the math. Esc cancels."); }
+
+ScreenBox::ScreenBox(MainWindow* w, const Shot& shot, What what) : QWidget(nullptr, Qt::Tool | Qt::FramelessWindowHint | Qt::WindowStaysOnTopHint | Qt::NoDropShadowWindowHint), window_(w), shot_(shot.picture), what_(what), in_(this, [this] { update(); }) {
     setAttribute(Qt::WA_DeleteOnClose);
     setAttribute(Qt::WA_OpaquePaintEvent);
     setObjectName("screenBox");
-    setAccessibleName(tx("Read math on the screen"));
+    setAccessibleName(what == Words ? tx("Copy text from the screen") : tx("Read math on the screen"));
     setGeometry(shot.where);
     setCursor(Qt::CrossCursor);
     setMouseTracking(true);
@@ -130,14 +133,14 @@ void ScreenBox::paintEvent(QPaintEvent*) {
     if (chosen_ || dragging_) return;
     p.setRenderHint(QPainter::Antialiasing);
     p.setFont(theme::font(theme::Type::Strong));
-    const QString s = tx("Drag a box around the math. Esc cancels.");
+    const QString s = hint();
     const double w = p.fontMetrics().horizontalAdvance(s) + 56;
     const QRectF r((width() - w) / 2, 40, w, 40);
     p.setOpacity(in_.now());
     p.setPen(QPen(t().border, 1));
     p.setBrush(t().raised);
     p.drawRoundedRect(r, 10, 10);
-    theme::paintIcon(&p, QRectF(r.left() + 15, r.center().y() - 8, 16, 16), "math", t().accentText);
+    theme::paintIcon(&p, QRectF(r.left() + 15, r.center().y() - 8, 16, 16), what_ == Words ? "font" : "math", t().accentText);
     p.setPen(t().text);
     p.drawText(r.adjusted(39, 0, 0, 0), Qt::AlignVCenter | Qt::AlignLeft, s);
 }
@@ -178,6 +181,13 @@ void ScreenBox::choose(const QRectF& r) {
     for (auto& b : std::as_const(open_))
         if (b && b != this) b->close();
     const QImage img = picture(box_);
+    const QRect where(mapToGlobal(box_.toAlignedRect().topLeft()), box_.toAlignedRect().size());
+    if (what_ == Words) {
+        words_ = new ScreenWords(window_, this);
+        connect(words_, &QObject::destroyed, this, [] { QTimer::singleShot(0, qApp, [] { cancel(); }); });
+        words_->read(img, where);
+        return;
+    }
     card_ = new MathCard(this);
     MathCard::Ask a;
     a.options = NoteMath::options();
@@ -205,8 +215,7 @@ void ScreenBox::choose(const QRectF& r) {
         };
     }
     connect(card_, &QObject::destroyed, this, [] { QTimer::singleShot(0, qApp, [] { cancel(); }); });
-    const QRect at = box_.toAlignedRect();
-    card_->open(a, QRect(mapToGlobal(at.topLeft()), at.size()));
+    card_->open(a, where);
 }
 
 void ScreenBox::keyPressEvent(QKeyEvent* e) {

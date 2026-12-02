@@ -7,7 +7,7 @@
 
 # Freepad
 
-Notes, code and whiteboards in one small window for Windows. It can float above everything, go see-through and fit
+Notes, code, whiteboards and PDFs in one small window for Windows. It can float above everything, go see-through and fit
 itself into any corner of the screen. It starts in about 0.35 s and uses about 70 MB of memory.
 
 <p align="center">
@@ -29,7 +29,13 @@ itself into any corner of the screen. It starts in about 0.35 s and uses about 7
   - `Ctrl+Alt+Z` brings back the old size and place; dragging it out of the corner brings back the size.
 - **Let clicks through** (Window menu, `Ctrl+Alt+Shift+X` from anywhere): the mouse reaches what is behind the window.
 - **Icon next to the clock**, start with Windows, and keys that work in every program (show or hide, new note, new board).
-- **Split view** and **several windows**; tabs move between them.
+- **Split view** and **several windows**; tabs move between them. **Pinned tabs** (`Ctrl+Alt+P`) are small, first, and there
+  again at the next start.
+- **Draw on the screen** (`Ctrl+Alt+Shift+D` in any program): pen, highlighter, arrows, boxes and text above everything.
+  `M` gives the mouse to what is below while the drawing stays; it can be kept on a whiteboard.
+- **Copy text from the screen** (`Ctrl+Alt+Shift+T`): drag a box around it. Windows' own text recogniser reads it on your PC.
+- **Sticky notes** (`Ctrl+Alt+U`, or `Ctrl+Alt+Shift+K` from anywhere; *Notes › Make it a sticky note*): a note as a small
+  window of its own. It saves itself, rolls up with a double-click, and is where it was the next time.
 - Tabs sit in the title bar. The menus are behind the button at the top left, or press `Alt`.
 - **Themes:** Dark, Graphite, Midnight and Light, with seven accent colours (`Ctrl+,`).
 - **Find anything** (`Ctrl+Shift+P` or `F1`): every command, and every file, symbol, line and language.
@@ -60,6 +66,10 @@ word wrap, print. Each file's encoding and line endings are kept, and can be cha
 - **Markdown:** a formatting bar and a preview beside the text, checklists that can be ticked, tables with Tab, links.
 - **Spelling** with Windows' dictionaries, autocorrect, word count, bookmarks, column selection, **macros**.
 - **All notes** (`Ctrl+Alt+F`): one search through the notes folder, with `#tags`, `[[links]]` and what links here.
+- **To-dos** (`Ctrl+Alt+B`): every `- [ ]` from all notes in one list, also from open tabs and sticky notes. `@2026-12-05`
+  behind one, also with a time, is the day it is due; “call Mum tomorrow” can be typed at the top.
+- **Pictures:** paste one, and a copy lies in `pictures` next to the note. **Export** as PDF, or as a web page that is one file.
+- **Templates** (`Ctrl+Alt+V`) from Freepad and your own, and **today's note** (`Ctrl+Alt+C`).
 - **Reminders**, also repeating ones. **Earlier versions** of every saved file.
 - **Passwords:** AES-256, and nobody can open it without. Protected notes lock themselves.
 - **Compare** two files, tabs, the clipboard or an earlier version. **Auto-save**.
@@ -78,10 +88,12 @@ and in a whiteboard's text boxes and sticky notes, on your PC alone, with an eng
 - **Calculus:** derivatives, integrals (also from … to …), limits, sums, Taylor polynomials. Factor, expand, simplify.
 - **Graphs** with zeros, highest and lowest points and where they meet; drag, zoom, put them on a board.
 - Written as people write it, `x² − 5x + 6 = 0`, or as LaTeX. Copy as text, LaTeX, with the steps, or as a picture.
+- **Matrices:** `[1, 2; 3, 4]` or `[[1, 2], [3, 4]]`, added, multiplied, with powers; `det`, `inv`, `rank`, `rref`, `trace`,
+  `eigenvalues`, `dot`, `cross`; `A x = b`. Names work too: `A = [2, 1; 1, 3]`, then `A^-1 =`.
 - **Calculator anywhere:** `Ctrl+Shift+P`, then `=`. `Ctrl+Shift+M` works out what is selected, or the current line.
 - *Settings › Notes › Math*: only after “=”, everywhere or never; radians or degrees; how many decimals.
 
-It says so when it doesn't find an answer. Matrices and differential equations aren't part of it, and it doesn't find every
+It says so when it doesn't find an answer. Differential equations aren't part of it, and it doesn't find every
 integral that has a formula; those from … to … then come as numbers.
 
 ### Written by hand, and anywhere on the screen
@@ -135,7 +147,10 @@ appears around it, and goes away again with notes and boards.
 - **Files, search, outline:** open a folder (`Ctrl+Shift+D`); search and replace in all files (`Ctrl+Shift+F`).
 - **Git:** changes, staging, diffs, commits; push, pull, branches, stashes, history, who changed a line, and merge
   conflicts solved with a click.
-- **Editing:** several cursors (`Ctrl+D`, `Alt`+click, `Ctrl+Alt+↑/↓`), snippets, bracket closing, move / duplicate /
+- **CSV as a table, JSON as a tree** (`Ctrl+Shift+V`) next to the text: sort, filter, find, and change values there.
+- **Colours in code** have a square before them; a click picks another.
+- **Your own snippets** (*Settings › Code*), in code and in notes; VS Code's files can be imported.
+- **Editing:** several cursors (`Ctrl+D`, `Alt`+click, `Ctrl+Alt+↑/↓`), bracket closing, move / duplicate /
   join / sort lines, minimap, indent guides, breadcrumbs. Indentation is taken from the file.
 
 ## Whiteboard
@@ -153,6 +168,9 @@ The board has no edges: wheel to zoom, Space-drag to move around.
 - **Type anywhere:** double-click an empty spot, or the text tool; drag for a box that wraps. Fonts, sizes, colours,
   bold / italic / underline / strikethrough, alignment, bullets, box backgrounds. Sticky notes.
 - **Pictures:** paste, drop or insert them; crop, and 17 filters with a preview.
+- **PDF:** drop one, or *Board › Insert a PDF*: its pages lie on a locked layer with one to write on above, and go back out
+  as a PDF with what was written.
+- **Ruler and protractor** (*Board*): the pen follows their edges. Drag them, turn them with the wheel or at their ends.
 - **Touch:** one finger draws, two zoom. With a pen at hand, fingers only move the board.
 - **Everything stays editable:** move, resize, rotate, recolour, copy, re-order. Erased parts move with their object.
 - Dots, squares, ruled lines or no grid, on any background. Export as PNG (also transparent), JPEG, SVG
@@ -171,6 +189,32 @@ The board has no edges: wheel to zoom, Space-drag to move around.
   a picture only when blending or opacity requires it.
 - *New text boxes get their own layer* is in the panel's menu. *Select from any layer* decides whether clicking picks
   objects from any layer or only from the active one.
+
+## PDF
+
+![A PDF with notes in it](docs/pdf.png)
+
+Open one like any other file. What is put onto its pages is saved into the PDF itself: text stays text, pages stay sharp, and
+other readers show it and let it be changed.
+
+- **Write on it:** highlight, underline, strike out, pen, marker, text boxes, notes, shapes, pictures, stamps, links, and a
+  **signature** (drawn, typed or from a photo). All of it can be moved, turned, recoloured and undone, also what other
+  programs have put there.
+- **Fill in forms:** text, ticks, choices and lists; `Tab` goes on.
+- **Pages:** drag the small pictures into another order; turn, delete, duplicate and crop them; insert blank ones, pictures and
+  pages of other PDFs; save some as a PDF or as pictures; split at pages or headings; page numbers, watermarks, headings.
+- **Text:** select, copy, and find it (`Ctrl+F`, with every place listed). **Scanned pages** can be read by Windows' own text
+  recogniser, and their words are saved with the PDF. A piece of text can be covered and written over in its size and colour;
+  the letters inside a PDF are not changed in place.
+- **Black out for good:** the page becomes a picture, so what was below is nowhere in the file any more.
+- **Passwords:** opens protected PDFs, protects them with AES-256, removes a password. What an author doesn't allow isn't done.
+- **Copies:** smaller, with everything fixed in it, without notes, or as pictures. **Print.** Properties can be removed.
+- Dark pages, two pages side by side, contents, links (asked first), attached files. Scripts in PDFs are never run.
+
+Freepad reads and writes the files itself; Windows' PDF reader draws the pages, in a program of its own that ends when
+nothing is left to draw. A file is only written when you save it (not by auto-save), and one that was opened is first kept
+under *Earlier versions*. Deleted pages and notes are really gone from what is saved. A digital signature in a file stays,
+but readers will say that the file was changed after it.
 
 ## Accessibility
 
@@ -223,6 +267,7 @@ C++20 and Qt 6, with KDE's syntax highlighting engine.
 | `src/appcore` | what all windows share: settings, session, tray, global keys |
 | `src/ide` | editor, languages, language servers, terminal, Git, tasks, tests, debugger |
 | `src/board` | whiteboard: `model` and `items`, `blend`, `adjust`, `canvas`, `layerspanel`, templates, presenting |
+| `src/pdf` | PDFs: `pdfobj` reads the files, `pdfdoc` and `pdfwrite` change and write them, `pdftext` finds the words, `pdfmark` is what is put on, `pdfview` and `pdfpage` are the editor |
 | `src/math` | the math engine (numbers, algebra, calculus, equations, units), finding math in text, graphs, the answer card, reading handwriting and pictures |
 | `tools/reader` | what the handwriting reader was taught with, and how |
 | `src/access`, `src/speech` | accessibility: options, screen readers, reading aloud |

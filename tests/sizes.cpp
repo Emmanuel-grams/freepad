@@ -8,6 +8,8 @@
 #include "board/effectsdialog.h"
 #include "math/mathcard.h"
 #include "math/notemath.h"
+#include "pdf/pdfpage.h"
+#include "pdf/pdfpanels.h"
 
 namespace {
 // what is seen of a window: each visible part, where it is
@@ -404,6 +406,32 @@ private slots:
         settle(200);
         for (Tool t : {Tool::Pen, Tool::Highlighter, Tool::Eraser, Tool::Shape, Tool::Text, Tool::Sticky, Tool::Fill, Tool::Lasso, Tool::Hand, Tool::Frame, Tool::Laser})
             trip(w.get(), QString("tool %1").arg(int(t)), [&] { c->setTool(t); }, [&] { c->setTool(Tool::Select); }, 200, false);
+        verdict();
+    }
+
+    void pdfs_data() { findBox_data(); }
+    void pdfs() {
+        QFETCH(QSize, size);
+        auto w = window();
+        w->move(QGuiApplication::primaryScreen()->availableGeometry().topLeft() + QPoint(30, 30));
+        w->resize(size);
+        auto* p = w->newPdf();
+        QVERIFY(p);
+        auto* v = p->view();
+        settle(600);
+        trip(w.get(), "pdf panel", [&] { p->togglePanel(); }, [&] { p->togglePanel(); }, 250, false);
+        const bool shown = p->panelShown();
+        trip(w.get(), "pdf find", [&] { p->find(); }, [&] {
+            p->panel()->showTab("pages");
+            if (!shown) p->togglePanel();  // it was opened for finding
+            v->setFocus();
+        }, 200, false);
+        trip(w.get(), "pdf maximized", [&] { w->showMaximized(); }, [&] { w->showNormal(); }, 450);
+        trip(w.get(), "pdf small and back", [&] { w->resize(360, 300); }, [&] { w->resize(size); }, 300, size.width() > 400);
+        trip(w.get(), "pdf two pages", [&] { v->setTwoUp(true); }, [&] { v->setTwoUp(false); }, 200, false);
+        for (pdf::Tool t : {pdf::Tool::Pen, pdf::Tool::Highlight, pdf::Tool::Text, pdf::Tool::Rect, pdf::Tool::Note, pdf::Tool::Eraser, pdf::Tool::Crop})
+            trip(w.get(), QString("pdf tool %1").arg(int(t)), [&] { v->setTool(t); }, [&] { v->setTool(pdf::Tool::Select); }, 200, false);
+        v->setSaved();
         verdict();
     }
 

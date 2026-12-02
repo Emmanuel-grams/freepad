@@ -21,11 +21,13 @@
 #include <QToolButton>
 #include <QVBoxLayout>
 
+#include "dataviews.h"
 #include "findbar.h"
 #include "history.h"
 #include "i18n.h"
 #include "markdown.h"
 #include "math/notemath.h"
+#include "notextras.h"
 #include "ide/debugger.h"
 #include "ide/editor.h"
 #include "ide/panels.h"
@@ -43,6 +45,9 @@ TextPage::TextPage(QWidget* parent) : Page(parent) {
     ed_ = new Editor;
     ed_->setWrap(true);
     math_ = new NoteMath(ed_);
+    connect(this, &Page::titleChanged, this, [this] { ed_->fileName = path_; });
+    ed_->pastePossible = [this](const QMimeData* md) { return !isCode() && notepics::wants(md); };
+    ed_->pasteWanted = [this](const QMimeData* md) { return notepics::paste(this, md); };
 
     // above code: where you are, and running it
     bar_ = new QWidget;
@@ -68,6 +73,9 @@ TextPage::TextPage(QWidget* parent) : Page(parent) {
     stopBtn_->hide();
     panelBtn_ = theme::iconButton("panel_bottom", theme::tip("Terminal and problems", "Ctrl+`"), 15);
     panelBtn_->setFixedSize(30, 26);
+    dataBtn_ = theme::iconButton("table", {}, 15, true);
+    connect(dataBtn_, &QToolButton::clicked, this, [this](bool on) { setPreview(on); });
+    h->addWidget(dataBtn_, 0, Qt::AlignRight);
     h->addWidget(runBtn_);
     debugBtn_ = theme::iconButton("bug", theme::tip("Debug this file", "F6"), 14);
     h->addWidget(debugBtn_);
@@ -125,7 +133,9 @@ TextPage::TextPage(QWidget* parent) : Page(parent) {
     vsplit_->setChildrenCollapsible(false);
     connect(vsplit_, &QSplitter::splitterMoved, this, [this] {
         const QList<int> s = vsplit_->sizes();
-        if (!compact_ && s.size() > 1 && s[0] > 0 && s[1] > 0) share_ = double(s[0]) / (s[0] + s[1]);
+        int all = 0;
+        for (int x : s) all += x;
+        if (!compact_ && previewOn_ && s[0] > 0 && all > s[0]) share_ = double(s[0]) / all;
     });
     v->addWidget(vsplit_, 1);
     bar_->hide();
@@ -678,26 +688,92 @@ void TextPage::setRunning(bool on) {
 
 bool TextPage::isMarkdown() const { return ed_->language().name == "Markdown" || ed_->language().name == "R Markdown" || ed_->language().name == "Quarto"; }
 
+QString TextPage::dataKind() const {
+    const QString l = ed_->language().name, s = QFileInfo(path_).suffix().toLower();
+    if (l.startsWith("CSV") || l == "TSV" || s == "csv" || s == "tsv" || s == "tab") return "csv";
+    if (l.startsWith("JSON") && !l.startsWith("JSONNET", Qt::CaseInsensitive)) return "json";
+    return {};
+}
+
+void TextPage::replaceRange(int from, int length, const QString& with) {
+    if (ed_->isReadOnly()) return;
+    const int end = ed_->document()->characterCount() - 1;
+    QTextCursor c(ed_->document());
+    c.setPosition(qBound(0, from, end));
+    c.setPosition(qBound(0, from + length, end), QTextCursor::KeepAnchor);
+    c.insertText(with);
+    updatePreview();
+}
+
 void TextPage::refreshBars() {
-    bar_->setVisible(ed_->codeMode() && !diff_);
+    bar_->setVisible((ed_->codeMode() || dataKind() == "csv") && !diff_);
+    panelBtn_->setVisible(ed_->codeMode());
     mdBar_->setVisible(isMarkdown() && !diff_ && !compact_);
-    if (!isMarkdown() && previewOn_) setPreview(false);
+    const QString kind = dataKind();
+    dataBtn_->setVisible(!kind.isEmpty() && !diff_);
+    theme::setButtonIcon(dataBtn_, kind == "json" ? "bullets2" : "table");
+    dataBtn_->setToolTip(theme::tip(kind == "json" ? "As a tree" : "As a table", "Ctrl+Shift+V"));
+    if (previewOn_ && (isMarkdown() ? QString() : kind.isEmpty() ? QString("-") : kind) != dataWas_) setPreview(false);
 }
 
 void TextPage::placePreview() {
-    if (!previewOn_ || !view_) return;
+    if (!previewOn_ || (dataWas_.isEmpty() ? !view_ : !data_)) return;
     const int w = vsplit_->width(), left = qRound(w * share_);
     // in a small window the page takes all of it
-    vsplit_->setSizes(compact_ ? QList<int>{0, w} : QList<int>{left, w - left});
+    QList<int> sizes(vsplit_->count(), 0);
+    sizes[0] = compact_ ? 0 : left;
+    const int at = vsplit_->indexOf(dataWas_.isEmpty() ? static_cast<QWidget*>(view_) : data_);
+    if (at > 0) sizes[at] = w - sizes[0];
+    vsplit_->setSizes(sizes);
     ed_->setVisible(!compact_);
 }
 
 void TextPage::setPreview(bool on) {
-    if (on && !isMarkdown()) return;
+    const QString kind = isMarkdown() ? QString() : dataKind();
+    if (on && !isMarkdown() && kind.isEmpty()) return;
     motion::Change change(vsplit_, on != previewOn_ && !compact_);
-    const QRect was = view_ ? view_->geometry() : QRect();
+    QWidget* shown = dataWas_.isEmpty() ? static_cast<QWidget*>(view_) : data_;
+    const QRect was = shown ? shown->geometry() : QRect();
     previewOn_ = on;
     previewBtn_->setChecked(on);
+    dataBtn_->setChecked(on);
+    if (on && !kind.isEmpty()) {
+        if (view_) view_->hide();
+        if (data_ && dataWas_ != kind) {
+            delete data_;
+            data_ = nullptr;
+        }
+        if (!data_) {
+            data_ = kind == "csv" ? static_cast<DataView*>(new CsvView) : new JsonView;
+            data_->setMinimumWidth(160);
+            vsplit_->addWidget(data_);
+            connect(data_, &DataView::replace, this, &TextPage::replaceRange);
+            connect(data_, &DataView::showPlace, this, [this](int from, int length) {
+                QTextCursor c(ed_->document());
+                const int end = ed_->document()->characterCount() - 1;
+                c.setPosition(qBound(0, from, end));
+                c.setPosition(qBound(0, from + length, end), QTextCursor::KeepAnchor);
+                ed_->reveal(from);
+                ed_->setTextCursor(c);
+            });
+        }
+        dataWas_ = kind;
+        data_->show();
+        placePreview();
+        updatePreview();
+        if (change.wanted()) change.panel(Qt::RightEdge, [this] { return data_->geometry(); }, true);
+        emit statusChanged();
+        return;
+    }
+    if (data_) data_->hide();
+    if (!dataWas_.isEmpty() && !on) {
+        ed_->show();
+        if (change.wanted()) change.panel(Qt::RightEdge, [was] { return was; }, false);
+        dataWas_.clear();
+        emit statusChanged();
+        return;
+    }
+    dataWas_.clear();
     if (on && !view_) {
         view_ = new MarkdownView;
         vsplit_->addWidget(view_);
@@ -733,6 +809,7 @@ void TextPage::setPreview(bool on) {
 }
 
 void TextPage::updatePreview() {
+    if (previewOn_ && !dataWas_.isEmpty() && data_) return data_->setText(ed_->rawText());
     if (previewOn_ && view_) view_->setSource(ed_->rawText(), path_.isEmpty() ? QString() : QFileInfo(path_).absolutePath());
 }
 
@@ -758,14 +835,7 @@ void TextPage::format(const QString& what) {
     else if (what == "rule") markdown::rule(ed_);
     else if (what == "image") {
         const QString f = QFileDialog::getOpenFileName(this, tx("Picture"), path_.isEmpty() ? QStandardPaths::writableLocation(QStandardPaths::PicturesLocation) : QFileInfo(path_).absolutePath(), tx("Pictures") + " (*.png *.jpg *.jpeg *.gif *.bmp)");
-        if (f.isEmpty()) return;
-        QString to = f;
-        if (!path_.isEmpty()) {
-            const QString rel = QDir(QFileInfo(path_).absolutePath()).relativeFilePath(f);
-            if (!rel.startsWith("..")) to = rel;
-        }
-        if (to == f) to = QUrl::fromLocalFile(f).toString();
-        markdown::link(ed_, to, true);
+        if (!f.isEmpty()) notepics::insert(this, f);
     }
 }
 

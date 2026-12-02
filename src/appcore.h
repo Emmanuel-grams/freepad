@@ -55,6 +55,17 @@ public:
     QString unsavedFor(const QString& path) const;  // its uid, when changes to that file wait
     QJsonObject takeWaiting(const QString& uid);
     QJsonArray takeAllWaiting();
+    void addWaiting(class Page* p);
+
+    // notes on the desktop
+    const QVector<class StickyNote*>& stickies() const { return stickies_; }
+    StickyNote* addSticky(class TextPage* p, const QJsonObject& how = {});
+    StickyNote* newSticky(const QString& text = {});
+    StickyNote* stickyFor(const QString& path) const;
+    void forgetSticky(StickyNote* s) { stickies_.removeAll(s); }
+    void restoreStickies(const QJsonArray& a);
+    void dropStickies();  // the session has them
+    TextPage* openText(const QString& path) const;  // wherever it is open
 
 
     class NoteIndex* notes();
@@ -108,6 +119,7 @@ private:
     class Speech* speech_ = nullptr;
     class Updates* updates_ = nullptr;
     QVector<MainWindow*> windows_;
+    QVector<StickyNote*> stickies_;
     QJsonArray waiting_;
     QString waitingFolder_;
     MainWindow* last_ = nullptr;
