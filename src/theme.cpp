@@ -21,6 +21,7 @@
 #include <QPalette>
 #include <QStyle>
 #include <QStyleHints>
+#include <QTimer>
 #include <QToolButton>
 #include <QWidget>
 #include <algorithm>
@@ -885,6 +886,41 @@ private:
     QString glyph_;
 };
 
+// Windows gives Qt a font of its own, Segoe UI 9 pt, for some kinds of widget: lists, trees, tables and combo box
+// lists (QAbstractItemView), menus, the menu bar, tooltips (QTipLabel), the status bar, message boxes, dock and MDI
+// titles. Qt keeps those apart from the app's font and puts them back each time the style is set: setStyle(), the
+// first style sheet, clearing the sheet. So an app that sets EG Tessel and then a style sheet still draws all of them
+// in Segoe UI. They're given the app's family by name after the sheet (restyle) and after Windows' settings change
+// (Polisher); their sizes stay as Windows has them. The other names are kinds Qt can be given a font for on other
+// versions: left alone unless they come with one of their own.
+// EG Tessel's line is 2 px shorter than Segoe UI's at 12 px (14 against 16), so the rows of menus, the menu bar,
+// tooltips, headers and table cells have 1 px more padding above and below than they had: each is as tall as before.
+// Lists, trees and combo box lists need none: their min-height decides.
+void keepFonts() {
+    if (!qApp) return;
+    const QFont want = QApplication::font();
+    QList<const char*> changed;
+    for (const char* kind : {"QAbstractItemView", "QMenu", "QMenuBar", "QTipLabel", "QStatusBar", "QMessageBox", "QDockWidgetTitle",
+                             "QMdiSubWindowTitleBar", "QMenuItem", "QListView", "QHeaderView", "QComboMenuItem", "QComboLineEdit",
+                             "QLabel", "QPushButton", "QCheckBox", "QRadioButton", "QToolButton", "QTabButton"}) {
+        QFont f = QApplication::font(kind);
+        if (f.families() == want.families()) continue;
+        f.setFamilies(want.families());
+        for (const QFont::Tag& tag : want.featureTags()) f.setFeature(tag, want.featureValue(tag));  // tnum and the like
+        QApplication::setFont(f, kind);
+        changed << kind;
+    }
+    if (changed.isEmpty()) return;
+    // Qt tells the widgets inside windows, not windows of these kinds (menus, a list on its own): tell them
+    QEvent e(QEvent::ApplicationFontChange);
+    for (QWidget* w : QApplication::topLevelWidgets())
+        for (const char* kind : changed)
+            if (w->inherits(kind)) {
+                QCoreApplication::sendEvent(w, &e);
+                break;
+            }
+}
+
 // rounded corners for the windows Qt makes by itself: menus, tooltips, combo box lists
 class Polisher : public QObject {
 public:
@@ -907,6 +943,16 @@ public:
     }
     bool eventFilter(QObject* o, QEvent* e) override {
         if (e->type() == QEvent::Polish && o->isWidgetType()) reach(static_cast<QWidget*>(o));
+        if (e->type() == QEvent::ThemeChange) {  // Windows' settings changed: Qt may give its own fonts back
+            static bool due = false;             // once, after the change has settled, however many windows hear of it
+            if (!due) {
+                due = true;
+                QTimer::singleShot(0, qApp, [] {
+                    due = false;
+                    keepFonts();
+                });
+            }
+        }
         if (e->type() == QEvent::Show && o->isWidgetType()) {
             auto* w = static_cast<QWidget*>(o);
             if (w->isWindow() && (w->inherits("QMenu") || w->inherits("QTipLabel") ||
@@ -1144,12 +1190,12 @@ static const char* STYLESHEET = R"CSS(
 * { outline: none; }
 QMainWindow, QDialog { background: @window; }
 QWidget { color: @text; }
-QToolTip { background: @raised; color: @text; border: none; padding: 5px 8px; }
+QToolTip { background: @raised; color: @text; border: none; padding: 6px 8px; }
 QMenuBar { background: @window; border: none; padding: 1px 6px; }
-QMenuBar::item { padding: 4px 10px; background: transparent; border-radius: 5px; color: @text2; }
+QMenuBar::item { padding: 5px 10px; background: transparent; border-radius: 5px; color: @text2; }
 QMenuBar::item:selected { background: @hover; color: @text; }
 QMenu { background: @raised; border: none; padding: 5px; }
-QMenu::item { padding: 6px 28px 6px 12px; border-radius: 5px; margin: 0 1px; }
+QMenu::item { padding: 7px 28px 7px 12px; border-radius: 5px; margin: 0 1px; }
 QMenu::item:selected { background: @accentSoft; color: @text; }
 QMenu::item:disabled { color: @text3; background: transparent; }
 QMenu::separator { height: 1px; background: @line; margin: 5px 6px; }
@@ -1223,10 +1269,10 @@ QListView::item:selected { background: @accentSoft; color: @text; }
 QTreeView::item:hover, QTreeView::item:selected { background: transparent; }
 QTreeView::branch, QTreeView::branch:selected, QTreeView::branch:hover { background: transparent; }
 QTableView { background: @editor; alternate-background-color: @panel; color: @text; border: none; outline: none; gridline-color: @line; selection-background-color: @accentSoft; selection-color: @text; }
-QTableView::item { padding: 2px 6px; }
+QTableView::item { padding: 3px 6px; }
 QHeaderView { background: @panel; border: none; }
-QHeaderView::section { background: @panel; color: @text2; border: none; border-right: 1px solid @line; border-bottom: 1px solid @line; padding: 5px 8px; }
-QHeaderView::section:vertical { color: @text3; padding: 2px 8px; }
+QHeaderView::section { background: @panel; color: @text2; border: none; border-right: 1px solid @line; border-bottom: 1px solid @line; padding: 6px 8px; }
+QHeaderView::section:vertical { color: @text3; padding: 3px 8px; }
 QTableCornerButton::section { background: @panel; border: none; border-right: 1px solid @line; border-bottom: 1px solid @line; }
 QScrollArea { background: transparent; border: none; }
 
@@ -1356,10 +1402,11 @@ static void restyle(QApplication& app) {
     if (ac2.bigTargets)
         css += "QScrollBar:horizontal { height: 20px; } QScrollBar:vertical { width: 20px; } QScrollBar::handle { border-radius: 6px; min-width: 44px; min-height: 44px; }"
                "QSplitter::handle:horizontal { width: 7px; } QSplitter::handle:vertical { height: 7px; } QSlider::handle:horizontal { width: 22px; height: 22px; margin: -9px 0; border-radius: 11px; }"
-               "QMenu::item { padding: 10px 34px 10px 16px; } QTreeView::item, QListView::item { min-height: 34px; } QCheckBox::indicator { width: 22px; height: 22px; }";
+               "QMenu::item { padding: 11px 34px 11px 16px; } QTreeView::item, QListView::item { min-height: 34px; } QCheckBox::indicator { width: 22px; height: 22px; }";
     css.replace("@mode", tok.dark ? "dark" : "light");
     for (auto& [k, v] : vars) css.replace(k, v.alpha() == 255 ? v.name() : rgba(v));
     app.setStyleSheet(css);
+    keepFonts();  // after the sheet, which gives lists, menus and tooltips Windows' own font again
 }
 
 void set(const QString& th, const QString& ac) {
@@ -1386,9 +1433,8 @@ void refresh() {
     if (const QFont f = font(Type::Body); qApp->font() != f) {
         qApp->setStyleSheet({});  // with one in place, lists would forget the heights of their rows
         qApp->setFont(f);
-        for (const char* c : {"QAbstractItemView", "QMenu", "QMenuBar", "QTipLabel", "QMessageBox", "QStatusBar"}) QApplication::setFont(f, c);
     }
-    restyle(*qApp);
+    restyle(*qApp);  // which gives lists, menus and tooltips the new family (keepFonts)
     for (auto* w : QApplication::allWidgets()) Polisher::reach(w);
     emit notifier()->changed();
 }
