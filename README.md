@@ -245,8 +245,9 @@ is installed without asking.
 Freepad is free software under the [GNU General Public License v3.0](LICENSE). Its language definitions and colour themes
 ([src/syntax](src/syntax)) are under the [MIT licence](src/syntax/LICENSE).
 
-It comes with Qt (LGPL v3) and KDE's syntax highlighting (MIT), as DLLs that can be replaced. [THIRD-PARTY.txt](THIRD-PARTY.txt)
-names everything it contains, [licenses](licenses) has the texts; both are installed with the program, and *Settings › About*
+It comes with Qt (LGPL v3) and KDE's syntax highlighting (MIT), as DLLs that can be replaced, and is set in EG Tessel, the
+EG apps' typeface, under the [SIL Open Font License 1.1](licenses/OFL-1.1.txt). [THIRD-PARTY.txt](THIRD-PARTY.txt) names
+everything it contains, [licenses](licenses) has the texts; both are installed with the program, and *Settings › About*
 opens them.
 
 ## Building
@@ -260,8 +261,9 @@ powershell -ExecutionPolicy Bypass -File build.ps1 -Installer -Sign <thumbprint>
 
 C++20 and Qt 6, with KDE's syntax highlighting engine.
 
-The interface's typeface, EG Tessel, isn't part of this repository. A build takes it from `FREEPAD_FONTS` (by default
-`..\EG font family\fonts\EG-Tessel\TTF`) and builds it into the program; without it, Freepad uses Segoe UI.
+The interface's typeface, EG Tessel (free under the SIL Open Font License 1.1), isn't part of this repository. A build
+takes it from `FREEPAD_FONTS` (by default `..\EG font family\fonts\EG-Tessel\TTF`) and builds it into the program;
+without it, Freepad uses Segoe UI.
 
 | | |
 |---|---|

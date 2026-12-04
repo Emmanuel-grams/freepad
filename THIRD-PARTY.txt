@@ -33,6 +33,10 @@ GCC runtime libraries (libgcc, libstdc++) and winpthreads, from MinGW-w64
   contains of others: licenses/libstdc++.txt.
   https://www.mingw-w64.org   Source: https://gcc.gnu.org/releases.html (13.1.0)
 
+EG Tessel, the typeface of the interface (Regular, Italic, SemiBold, Bold; inside the program), from the EG font family
+  Copyright (c) 2026 EG, with Reserved Font Name "EG Tessel". SIL Open Font License 1.1 (licenses/OFL-1.1.txt).
+  https://openfontlicense.org
+
 The small formula reader (reader.bin, inside the program) was made by Freepad itself. Nothing of these collections is in
 it but what a network learned from them, after their signs were turned into lines and put together into formulas
 (November 2026). It contains information from:
