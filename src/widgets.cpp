@@ -293,7 +293,7 @@ Toast::Toast(QWidget* parent) : QWidget(parent) {
     hide();
 }
 
-void Toast::say(const QString& text, const QString& iconName, const QString& action, const std::function<void()>& f) {
+void Toast::say(const QString& text, const QString& iconName, const QString& action, const std::function<void()>& f, bool announce) {
     const QColor c = iconName == "error" ? t().bad : iconName == "warning" ? t().warn : iconName == "check" ? t().good : t().info;
     icon_->setPixmap(theme::pixmap(iconName, 16, c, devicePixelRatioF()));
     text_->setText(text);
@@ -310,7 +310,7 @@ void Toast::say(const QString& text, const QString& iconName, const QString& act
     const int ms = access::toastTime(3800);
     if (ms) timer_.start(ms);
     else timer_.stop();  // until it is clicked
-    access::announce(text, this, iconName == "error" || iconName == "warning");
+    if (announce) access::announce(text, this, iconName == "error" || iconName == "warning");
     if (iconName == "error") access::failed();
 }
 

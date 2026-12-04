@@ -94,7 +94,7 @@ public:
     QAction* command(const QString& id) const;
     int modesOf(QAction* a) const;  // where it applies: 1 notes, 2 code, 4 whiteboards, 8 PDFs
     void notify(const QString& text, const QString& icon = "info");
-    void notify(const QString& text, const QString& icon, const QString& action, const std::function<void()>& f);
+    void notify(const QString& text, const QString& icon, const QString& action, const std::function<void()>& f, bool announce = true);
 
     // window
     CornerDock* dock() const { return dock_; }

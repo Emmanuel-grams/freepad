@@ -1,18 +1,23 @@
 #include "updates.h"
 
+#include <algorithm>
+
 #include <QCoreApplication>
 #include <QCryptographicHash>
 #include <QDateTime>
 #include <QDir>
 #include <QFile>
+#include <QFileInfo>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
+#include <QProcess>
 #include <QRegularExpression>
 #include <QSettings>
 #include <QStandardPaths>
+#include <QTimer>
 #include <QUrl>
 #include <QVersionNumber>
 #ifndef NOMINMAX
@@ -85,7 +90,11 @@ void Updates::checkDaily() {
 }
 
 void Updates::check(bool quiet) {
-    if (reply_) return;
+    if (reply_) {
+        if (!fetching_) quiet_ = quiet_ && quiet;  // already looking, quietly: now somebody waits for the answer
+        return;
+    }
+    quiet_ = quiet;
     const QString a = address();
     if (a.isEmpty()) {
         if (!quiet) emit said(tx("There is no address to look for updates at."), true);
@@ -102,9 +111,10 @@ void Updates::check(bool quiet) {
     r.setTransferTimeout(20000);
     QNetworkReply* reply = ai::net()->get(r);
     reply_ = reply;
-    connect(reply, &QNetworkReply::finished, this, [this, reply, quiet] {
+    connect(reply, &QNetworkReply::finished, this, [this, reply] {
         reply->deleteLater();
         reply_ = nullptr;
+        const bool quiet = quiet_;
         if (reply->error() != QNetworkReply::NoError) {
             if (!quiet) emit said(tx("Couldn't look for updates: %1").arg(reply->errorString()), true);
             return;
@@ -115,8 +125,13 @@ void Updates::check(bool quiet) {
             if (!quiet) emit said(tx("That address doesn't say anything about versions."), true);
             return;
         }
-        if (newer(u.version, FREEPAD_VERSION)) emit found(u);
-        else if (!quiet) emit said(tx("This is the newest version."), false);
+        if (newer(u.version, FREEPAD_VERSION)) {
+            latest_ = u;
+            emit found(u);
+        } else {
+            latest_ = {};
+            if (!quiet) emit said(tx("This is the newest version."), false);
+        }
     });
 }
 
@@ -126,7 +141,18 @@ void Updates::download(const Update& u) {
     // without its fingerprint there is no telling whether it is the right file
     static const QRegularExpression hex("^[0-9a-f]{64}$");
     if (!hex.match(u.sha256).hasMatch()) return (void)emit said(tx("The download can't be checked: its fingerprint is missing."), true);
-    const QString dir = QStandardPaths::writableLocation(QStandardPaths::TempLocation) + "/Freepad-update";
+    // the fingerprint of what is on the disk, which is what will be started
+    auto sum = [](const QString& path) {
+        QFile f(path);
+        QCryptographicHash h(QCryptographicHash::Sha256);
+        return f.open(QIODevice::ReadOnly) && h.addData(&f) ? QString::fromLatin1(h.result().toHex()) : QString();
+    };
+    // asked again, for instance after Freepad couldn't close: it is here already
+    if (fileFor_.version == u.version && fileFor_.sha256 == u.sha256 && sum(file_) == u.sha256) {
+        QTimer::singleShot(0, this, [this, u] { emit ready(file_, u); });
+        return;
+    }
+    const QString dir = folder();
     QDir(dir).removeRecursively();
     QDir().mkpath(dir);
     QString name = QUrl(u.url).fileName();
@@ -142,43 +168,79 @@ void Updates::download(const Update& u) {
     QNetworkRequest r{QUrl(u.url)};
     r.setHeader(QNetworkRequest::UserAgentHeader, "Freepad");
     r.setAttribute(QNetworkRequest::RedirectPolicyAttribute, QNetworkRequest::NoLessSafeRedirectPolicy);
+    r.setTransferTimeout(60000);  // when nothing more comes for a minute
     QNetworkReply* reply = ai::net()->get(r);
     reply_ = reply;
-    auto hash = std::make_shared<QCryptographicHash>(QCryptographicHash::Sha256);
-    connect(reply, &QNetworkReply::readyRead, this, [reply, file, hash] {
+    fetching_ = true;
+    stopped_ = false;
+    auto wrote = std::make_shared<bool>(true);
+    connect(reply, &QNetworkReply::readyRead, this, [reply, file, wrote] {
         const QByteArray d = reply->readAll();
-        hash->addData(d);
-        file->write(d);
+        *wrote = *wrote && file->write(d) == d.size();
     });
+    percent_ = 0;
+    emit progress(0);
     connect(reply, &QNetworkReply::downloadProgress, this, [this](qint64 got, qint64 all) {
-        if (all > 0) emit progress(int(got * 100 / all));
+        const int p = all > 0 ? int(std::clamp<qint64>(got * 100 / all, 0, 100)) : 0;
+        if (p != percent_) emit progress(percent_ = p);  // not each time a few bytes arrive
     });
-    connect(reply, &QNetworkReply::finished, this, [this, reply, file, hash, u, dir, name] {
+    connect(reply, &QNetworkReply::finished, this, [this, reply, file, wrote, u, dir, name, sum] {
         reply->deleteLater();
         reply_ = nullptr;
+        fetching_ = false;
         const QByteArray rest = reply->readAll();
-        hash->addData(rest);
-        file->write(rest);
+        *wrote = *wrote && file->write(rest) == rest.size();
         file->close();
         const QString part = file->fileName(), whole = dir + "/" + name;
         file->deleteLater();
+        if (reply->error() == QNetworkReply::OperationCanceledError && stopped_) {
+            QFile::remove(part);
+            return (void)emit said(tx("The download is stopped."), false);
+        }
         if (reply->error() != QNetworkReply::NoError) {
             QFile::remove(part);
             return (void)emit said(tx("The download failed: %1").arg(reply->errorString()), true);
         }
-        if (QString::fromLatin1(hash->result().toHex()) != u.sha256) {
+        if (!*wrote) {
+            QFile::remove(part);
+            return (void)emit said(tx("The download couldn't be saved: there may not be enough room on the disk."), true);
+        }
+        if (sum(part) != u.sha256 || !QFile::rename(part, whole)) {
             QFile::remove(part);
             return (void)emit said(tx("The download isn't what it should be, and was thrown away."), true);
         }
-        QFile::rename(part, whole);
         // a signed Freepad only accepts updates signed by the same people
         const QString mine = signer(QCoreApplication::applicationFilePath());
         if (!mine.isEmpty() && signer(whole) != mine) {
             QFile::remove(whole);
             return (void)emit said(tx("The download is signed by somebody else, and was thrown away."), true);
         }
+        file_ = whole;
+        fileFor_ = u;
         emit ready(whole, u);
     });
+}
+
+void Updates::stop() {
+    if (!reply_ || !fetching_) return;
+    stopped_ = true;
+    reply_->abort();
+}
+
+QString Updates::folder() { return QStandardPaths::writableLocation(QStandardPaths::TempLocation) + "/Freepad-update"; }
+
+void Updates::tidy() { QDir(folder()).removeRecursively(); }
+
+QStringList Updates::installArguments(qint64 pid, bool restore) {
+    // /SILENT shows how far it is, without the wizard's pages; the waiting and opening again are in installer\Freepad.iss
+    QStringList a{"/SILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/SP-", QString("/UPDATE=%1").arg(pid)};
+    if (restore) a << "/RESTORE";
+    return a;
+}
+
+bool Updates::install(const QString& installer, qint64 pid, bool restore) {
+    const QFileInfo f(installer);
+    return f.isFile() && QProcess::startDetached(f.absoluteFilePath(), installArguments(pid, restore), f.absolutePath());
 }
 
 QString Updates::signer(const QString& path) {

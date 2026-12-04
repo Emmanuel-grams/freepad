@@ -97,7 +97,8 @@ class Toast : public QWidget {
     Q_OBJECT
 public:
     explicit Toast(QWidget* parent);
-    void say(const QString& text, const QString& icon = "info", const QString& action = {}, const std::function<void()>& f = {});
+    // announce: to a screen reader; not when only a number in it changes
+    void say(const QString& text, const QString& icon = "info", const QString& action = {}, const std::function<void()>& f = {}, bool announce = true);
 
 protected:
     void paintEvent(QPaintEvent*) override;

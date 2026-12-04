@@ -371,6 +371,7 @@ Curved	Gebogen
 Custom	Eigene
 Cut	Ausschneiden
 DO NOT COPY	NICHT KOPIEREN
+Downloading Freepad %1… %2 %	Freepad %1 wird heruntergeladen… %2 %
 DRAFT	ENTWURF
 Daily	Täglich
 Dark	Dunkel
@@ -583,9 +584,10 @@ Frame background	Hintergrund des Rahmens
 Frame line	Linie des Rahmens
 Frame: a named area, and a page when presenting	Rahmen: ein benannter Bereich und beim Präsentieren eine Seite
 Freepad	Freepad
-Freepad %1 is downloaded and checked. Install it now? Everything that is open is kept.	Freepad %1 ist heruntergeladen und geprüft. Jetzt installieren? Alles Offene bleibt erhalten.
 Freepad %1 is out. You have %2.	Freepad %1 ist erschienen. Du hast %2.
+Freepad %1 is ready to be installed when Freepad can close.	Freepad %1 ist bereit und wird installiert, sobald Freepad sich schließen kann.
 Freepad is free software: you may use, change and share it under the GNU General Public License v3.0. It comes without any warranty.	Freepad ist freie Software: Du darfst es nach der GNU General Public License v3.0 benutzen, ändern und weitergeben. Es kommt ohne jede Gewährleistung.
+Freepad is updated to %1.	Freepad ist auf %1 aktualisiert.
 Freepad stays next to the clock for the sticky notes.	Freepad bleibt für die Haftnotizen neben der Uhr.
 Freepad's licence	Lizenz von Freepad
 From	Von
@@ -689,6 +691,8 @@ Insert pages	Seiten einfügen
 Insert pages from a PDF…	Seiten aus einem PDF einfügen…
 Insert pictures as pages…	Bilder als Seiten einfügen…
 Install	Installieren
+Installing Freepad %1. Freepad opens again in a moment.	Freepad %1 wird installiert. Freepad öffnet sich gleich wieder.
+Installing…	Wird installiert…
 Install…	Installieren…
 Integral	Integral
 Integrated by parts twice, and solved for the integral	Zweimal partiell integriert und nach dem Integral aufgelöst
@@ -1471,6 +1475,8 @@ That note is locked.	Diese Notiz ist gesperrt.
 That page isn't there any more.	Diese Seite gibt es nicht mehr.
 That picture can't be read.	Dieses Bild lässt sich nicht lesen.
 That version was protected with another password.	Diese Version war mit einem anderen Passwort geschützt.
+The download couldn't be saved: there may not be enough room on the disk.	Der Download konnte nicht gespeichert werden: Vielleicht ist auf dem Laufwerk nicht genug Platz.
+The download is stopped.	Der Download ist angehalten.
 The PDF has %1 pages.	Das PDF hat %1 Seiten.
 The PDF has %1 pages. Which ones?	Das PDF hat %1 Seiten. Welche?
 The address has to begin with https.	Die Adresse muss mit https beginnen.
@@ -1720,6 +1726,8 @@ Type a problem, such as x² − 5x + 6 = 0	Eine Aufgabe eingeben, etwa x² − 5
 Type the short word and choose it from the list, or press Tab behind it. In the text, $1, $2 and ${1:name} are places Tab goes to, and $0 is the last one.	Tippe das kurze Wort und wähle es in der Liste, oder drücke Tab dahinter. Im Text sind $1, $2 und ${1:Name} Stellen, zu denen Tab geht, und $0 ist die letzte.
 Type to look through every file in the open folder.	Tippe, um alle Dateien im offenen Ordner zu durchsuchen.
 Types, parameters and constants are told apart.	Typen, Parameter und Konstanten werden unterschieden.
+Update	Aktualisieren
+Updating downloads it from there, checks it and installs it. Freepad closes for a moment and opens again with what was open.	Beim Aktualisieren wird sie von dort heruntergeladen, geprüft und installiert. Freepad schließt sich kurz und öffnet sich wieder mit allem, was offen war.
 UPPERCASE	GROSSBUCHSTABEN
 URL, endpoint, server	URL, Server
 URL, hyperlinks, web addresses	URL, Hyperlinks, Webadressen

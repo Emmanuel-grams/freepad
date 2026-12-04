@@ -1,8 +1,6 @@
 #include "appcore.h"
 
-#include <QMessageBox>
 #include <QProcess>
-#include <QPushButton>
 
 #include "access.h"
 #include "ai.h"
@@ -224,24 +222,36 @@ Updates* AppCore::updates() {
         if (MainWindow* w = front()) w->notify(s, bad ? "warning" : "check");
     });
     connect(updates_, &Updates::found, this, [this](const Update& u) {
-        if (MainWindow* w = front()) w->notify(tx("Freepad %1 is out. You have %2.").arg(u.version, FREEPAD_VERSION), "info", tx("Download"), [this, u] { updates_->download(u); });
+        if (MainWindow* w = front()) w->notify(tx("Freepad %1 is out. You have %2.").arg(u.version, FREEPAD_VERSION), "info", tx("Update"), [this, u] { update(u); });
     });
     connect(updates_, &Updates::progress, this, [this](int p) {
-        if (MainWindow* w = front(); w && p < 100) w->notify(tx("Downloading… %1 %").arg(p));
+        // said once; then only the number changes, which a screen reader isn't told each time
+        if (MainWindow* w = front(); w && p < 100)
+            w->notify(tx("Downloading Freepad %1… %2 %").arg(updating_).arg(p), "info", tx("Stop"), [this] { updates_->stop(); }, p == 0);
     });
-    connect(updates_, &Updates::ready, this, [this](const QString& file, const Update& u) {
-        MainWindow* w = front();
-        if (!w) return;
-        QMessageBox q(QMessageBox::Question, "Freepad", tx("Freepad %1 is downloaded and checked. Install it now? Everything that is open is kept.").arg(u.version), QMessageBox::NoButton, w);
-        if (!u.notes.isEmpty()) q.setDetailedText(u.notes);
-        QAbstractButton* now = q.addButton(tx("Install"), QMessageBox::AcceptRole);
-        q.addButton(tx("Later"), QMessageBox::RejectRole);
-        q.exec();
-        if (q.clickedButton() != now) return;
-        connect(qApp, &QCoreApplication::aboutToQuit, this, [file] { QProcess::startDetached(file, {}); });
-        quit();
-    });
+    connect(updates_, &Updates::ready, this, &AppCore::install);
     return updates_;
+}
+
+void AppCore::update(const Update& u) {
+    if (updates()->busy()) return;
+    updating_ = u.version;
+    updates_->download(u);
+}
+
+void AppCore::install(const QString& installer, const Update& u) {
+    // The click on "Update" was the question. Freepad closes as it always does, keeping what is open where it is set
+    // to (otherwise it asks about what isn't saved); then the installer, which waits until Freepad is gone, puts the
+    // new version in place and opens it again.
+    const bool restore = !windows_.isEmpty() && windows_.first()->restores();
+    const qint64 pid = QCoreApplication::applicationPid();
+    if (MainWindow* w = front()) w->notify(tx("Installing Freepad %1. Freepad opens again in a moment.").arg(u.version));
+    auto start = std::make_shared<QMetaObject::Connection>();
+    *start = connect(qApp, &QCoreApplication::aboutToQuit, this, [installer, pid, restore] { Updates::install(installer, pid, restore); });
+    quit();
+    if (quitting_) return;
+    disconnect(*start);  // something wasn't saved, and stays open: the update waits, already downloaded
+    if (MainWindow* w = front()) w->notify(tx("Freepad %1 is ready to be installed when Freepad can close.").arg(u.version), "info", tx("Update"), [this, u] { update(u); });
 }
 
 Speech* AppCore::speech() {

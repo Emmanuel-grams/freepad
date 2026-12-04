@@ -1359,11 +1359,40 @@ void SettingsDialog::about() {
     row(u, "Where to look", "A page that says what is newest, for instance a GitHub repository's latest release. Empty: nowhere.", addr);
     connect(addr, &QLineEdit::editingFinished, this, [addr, up] { up->setAddress(addr->text()); });
     toggle(u, "Look once a day", "Only looks. Nothing is downloaded or installed without asking.", up->automatic(), [up](bool on) { up->setAutomatic(on); });
-    auto* now = new QPushButton(tx("Look now"));
-    connect(now, &QPushButton::clicked, this, [up, addr] {
+    // what there is, in words, and a button that does what comes next: look, update, or stop the download. Shown
+    // here because the main window's notices can't be clicked while this dialog is open.
+    auto* box = new QWidget;
+    auto* bl = new QHBoxLayout(box);
+    bl->setContentsMargins(0, 0, 0, 0);
+    bl->setSpacing(12);
+    auto* state = theme::label({}, theme::Type::Caption, "dim");
+    state->setWordWrap(true);
+    state->setMaximumWidth(280);
+    state->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
+    auto* now = new QPushButton;
+    bl->addWidget(state);
+    bl->addWidget(now);
+    auto show = [up, state, now](const QString& words, bool can = true) {
+        state->setText(words);
+        state->setVisible(!words.isEmpty());
+        now->setText(up->downloading() ? tx("Stop") : up->latest().valid() ? tx("Update") : tx("Look now"));
+        now->setEnabled(can);
+    };
+    auto offer = [show](const Update& u) { show(tx("Freepad %1 is out. You have %2.").arg(u.version, FREEPAD_VERSION)); };
+    if (up->downloading()) show(tx("Downloading… %1 %").arg(up->percent()));
+    else if (up->latest().valid()) offer(up->latest());
+    else show({});
+    connect(up, &Updates::found, this, offer);
+    connect(up, &Updates::said, this, [show](const QString& s) { show(s); });
+    connect(up, &Updates::progress, this, [show](int p) { show(tx("Downloading… %1 %").arg(p)); });
+    connect(up, &Updates::ready, this, [show] { show(tx("Installing…"), false); });
+    connect(now, &QPushButton::clicked, this, [up, addr, show] {
+        if (up->downloading()) return up->stop();
+        if (const Update u = up->latest(); u.valid()) return AppCore::get()->update(u);
         up->setAddress(addr->text());
-        up->check(false);
+        show(tx("Looking…"), false);
+        up->check(false);  // without an address it has said so already, and the button is back
     });
-    row(u, "Newer version", {}, now);
+    row(u, "Newer version", "Updating downloads it from there, checks it and installs it. Freepad closes for a moment and opens again with what was open.", box);
     p->addStretch(1);
 }

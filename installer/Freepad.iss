@@ -181,5 +181,63 @@ Root: HKA; Subkey: "Software\Classes\Freepad.Text\shell\open\command"; ValueType
 
 [Run]
 Filename: "{app}\{#AppExe}"; Description: "{cm:LaunchProgram,{#AppName}}"; Flags: nowait postinstall skipifsilent
+; Freepad updating itself opens again, with what was open if it keeps that
+Filename: "{app}\{#AppExe}"; Parameters: "{code:ReopenWith}"; Flags: nowait runasoriginaluser; Check: Updating
 
 ; %LOCALAPPDATA%\Freepad holds notes that were never saved to a file, so uninstalling leaves it alone
+
+[Code]
+// Freepad updates itself by starting this as it closes (Updates::installArguments in src/updates.cpp):
+//   /SILENT /SUPPRESSMSGBOXES /NORESTART /SP- /UPDATE=<its process id> [/RESTORE]
+// Setup waits until that Freepad is gone, installs where and how it did last time, and opens Freepad again.
+const
+  SYNCHRONIZE = $00100000;
+
+function OpenProcess(Access: Cardinal; Inherit: BOOL; Pid: Cardinal): NativeInt;
+external 'OpenProcess@kernel32.dll stdcall';
+function WaitForSingleObject(Handle: NativeInt; Milliseconds: Cardinal): Cardinal;
+external 'WaitForSingleObject@kernel32.dll stdcall';
+function CloseHandle(Handle: NativeInt): BOOL;
+external 'CloseHandle@kernel32.dll stdcall';
+
+function UpdatingFrom: Cardinal;
+begin
+  Result := StrToIntDef(ExpandConstant('{param:UPDATE|0}'), 0);
+end;
+
+function Updating: Boolean;
+begin
+  Result := UpdatingFrom <> 0;
+end;
+
+function HasSwitch(const Name: String): Boolean;
+var
+  I: Integer;
+begin
+  Result := False;
+  for I := 1 to ParamCount do
+    if CompareText(ParamStr(I), Name) = 0 then
+      Result := True;
+end;
+
+function ReopenWith(Param: String): String;
+begin
+  Result := '--updated';
+  if HasSwitch('/RESTORE') then
+    Result := Result + ' --restore';
+end;
+
+function InitializeSetup: Boolean;
+var
+  Process: NativeInt;
+begin
+  // at most half a minute; if it is still there then, Setup closes it as it does with any program using its files
+  if Updating then begin
+    Process := OpenProcess(SYNCHRONIZE, False, UpdatingFrom);
+    if Process <> 0 then begin
+      WaitForSingleObject(Process, 30000);
+      CloseHandle(Process);
+    end;
+  end;
+  Result := True;
+end;

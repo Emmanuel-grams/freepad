@@ -37,6 +37,7 @@ public:
     void restart();
     class Speech* speech();
     class Updates* updates();
+    void update(const struct Update& u);  // downloads it, checks it, closes Freepad and installs it; Freepad opens again
     bool quitting() const { return quitting_; }
     bool saveSession();
     void restoreMore(const QString& dir, const QJsonArray& more);
@@ -118,6 +119,8 @@ private:
     QSettings* qs_;
     class Speech* speech_ = nullptr;
     class Updates* updates_ = nullptr;
+    QString updating_;  // the version being downloaded
+    void install(const QString& installer, const struct Update& u);
     QVector<MainWindow*> windows_;
     QVector<StickyNote*> stickies_;
     QJsonArray waiting_;

@@ -235,8 +235,9 @@ questions about what you send it, and suggestions while typing code if you want 
 ## Updates
 
 *Check for updates* looks at an address you give it, or the one it was built with (`build.ps1 -UpdateUrl`): GitHub's
-"latest release", or `{"version", "url", "sha256", "notes"}`. Downloads are checked against their fingerprint, and nothing
-is installed without asking.
+"latest release", or `{"version", "url", "sha256", "notes"}`. Nothing is downloaded or installed without asking. When a newer
+version is there, *Update* downloads its installer, checks it against its fingerprint, closes Freepad and installs it
+without the setup wizard; then Freepad opens again with what was open.
 
 `Ctrl+F1` lists all keyboard shortcuts.
 

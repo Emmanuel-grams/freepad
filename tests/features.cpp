@@ -3055,14 +3055,14 @@ private slots:
         Mock m;
         const QByteArray exe = "MZ pretend";
         const QString sum = QString::fromLatin1(QCryptographicHash::hash(exe, QCryptographicHash::Sha256).toHex());
-        QString tell = sum;
+        QString tell = sum, ver = "99.0";
         m.answer = [&](const QByteArray& head, const QByteArray&) {
             if (head.startsWith("GET /new")) return Mock::http(exe, 200, "application/octet-stream");
-            return Mock::http(("{\"version\":\"99.0\",\"notes\":\"n\",\"url\":\"" + m.url() + "/new.exe\",\"sha256\":\"" + tell + "\"}").toUtf8());
+            return Mock::http(("{\"version\":\"" + ver + "\",\"notes\":\"n\",\"url\":\"" + m.url() + "/new.exe\",\"sha256\":\"" + tell + "\"}").toUtf8());
         };
         QSettings q(dataDir->path() + "/u.ini", QSettings::IniFormat);
         Updates u(&q);
-        QSignalSpy said(&u, &Updates::said), found(&u, &Updates::found), ready(&u, &Updates::ready);
+        QSignalSpy said(&u, &Updates::said), found(&u, &Updates::found), ready(&u, &Updates::ready), progress(&u, &Updates::progress);
         QCOMPARE(u.address(), QString(FREEPAD_UPDATE_URL));
         u.setAddress("  ");  // emptied: the one it was built with
         QCOMPARE(u.address(), QString(FREEPAD_UPDATE_URL));
@@ -3078,35 +3078,79 @@ private slots:
         u.setAddress(m.url() + "/feed");
         u.check(false);
         QTRY_COMPARE(found.count(), 1);
+        QCOMPARE(u.latest().version, QString("99.0"));  // what Settings offers when it is opened
         u.download(found[0][0].value<Update>());
+        QVERIFY(u.downloading());
         QTRY_COMPARE(ready.count(), 1);
+        QVERIFY(!u.downloading());
+        QCOMPARE(progress.first().first().toInt(), 0);  // at once, then as the number changes
+        QCOMPARE(progress.last().first().toInt(), 100);
+        QVERIFY(progress.count() <= 101);
         QFile f(ready[0][0].toString());
+        QCOMPARE(QFileInfo(f).absolutePath(), QFileInfo(Updates::folder()).absoluteFilePath());
         QVERIFY(f.open(QIODevice::ReadOnly));
         QCOMPARE(f.readAll(), exe);
         f.close();
-        QFile::remove(f.fileName());
+        // asked again (Freepad couldn't close): the one it has, not fetched again
+        int n = int(m.got.size());
+        u.download(found[0][0].value<Update>());
+        QTRY_COMPARE(ready.count(), 2);
+        QCOMPARE(ready[1][0].toString(), f.fileName());
+        QCOMPARE(m.got.size(), n);
+        // unless it was changed meanwhile
+        QVERIFY(f.open(QIODevice::WriteOnly));
+        f.write("MZ other");
+        f.close();
+        u.download(found[0][0].value<Update>());
+        QTRY_COMPARE(ready.count(), 3);
+        QCOMPARE(m.got.size(), n + 1);
+        QVERIFY(f.open(QIODevice::ReadOnly));
+        QCOMPARE(f.readAll(), exe);
+        f.close();
+        // stopped
+        u.download(Update{"99.1", {}, m.url() + "/new.exe", sum});
+        QVERIFY(u.downloading());
+        u.stop();
+        QTRY_VERIFY(!u.busy());
+        QTRY_COMPARE(said.count(), 3);
+        QCOMPARE(said.last().at(1).toBool(), false);
+        QVERIFY(QDir(Updates::folder()).isEmpty());
+        QCOMPARE(ready.count(), 3);
         // the wrong file is thrown away
         tell = QString(64, '0');
         u.check(false);
         QTRY_COMPARE(found.count(), 2);
         u.download(found[1][0].value<Update>());
-        QTRY_COMPARE(said.count(), 3);
-        QCOMPARE(ready.count(), 1);
-        QVERIFY(!QFileInfo::exists(f.fileName()));
+        QTRY_COMPARE(said.count(), 4);
+        QCOMPARE(ready.count(), 3);
+        QVERIFY(QDir(Updates::folder()).isEmpty());
         // and one without a fingerprint isn't even fetched
         tell.clear();
         u.check(false);
         QTRY_COMPARE(found.count(), 3);
-        const int n = int(m.got.size());
+        n = int(m.got.size());
         u.download(found[2][0].value<Update>());
-        QCOMPARE(said.count(), 4);
+        QCOMPARE(said.count(), 5);
         QCOMPARE(m.got.size(), n);
+        // looking quietly, then asked while it looks: the answer is told
+        ver = "0.1";
+        u.check(true);
+        u.check(false);
+        QTRY_COMPARE(said.count(), 6);
+        QVERIFY(!u.latest().valid());
+        QCOMPARE(m.got.size(), n + 1);
         // once a day
         u.setAutomatic(true);
         u.checkDaily();
         QTest::qWait(60);
-        QCOMPARE(m.got.size(), n);
+        QCOMPARE(m.got.size(), n + 1);
         QVERIFY(Updates::signer(QCoreApplication::applicationFilePath()).isEmpty());
+        // how the installer is told to update (installer\Freepad.iss reads it), and nothing to start
+        QCOMPARE(Updates::installArguments(4321, true), QStringList({"/SILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/SP-", "/UPDATE=4321", "/RESTORE"}));
+        QVERIFY(!Updates::installArguments(4321, false).contains("/RESTORE"));
+        QVERIFY(!Updates::install(dataDir->path() + "/none.exe", 4321, false));
+        Updates::tidy();
+        QVERIFY(!QFileInfo::exists(Updates::folder()));
     }
 
     void assistantPictures() {

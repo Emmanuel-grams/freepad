@@ -272,6 +272,10 @@ MainWindow::MainWindow(const QStringList& files, bool extra) : extra_(extra) {
         if (startWith_ == "note") newNote();
         else showStart();
     }
+    if (!extra_ && files.contains("--updated")) {  // opened again by the installer, after Freepad updated itself
+        QTimer::singleShot(500, this, [this] { notify(tx("Freepad is updated to %1.").arg(FREEPAD_VERSION), "check"); });
+        QTimer::singleShot(60000, qApp, &Updates::tidy);  // the installer is long done by then
+    }
     sessionTimer_.start();
     autosaveTimer_.setInterval(1000);
     connect(&autosaveTimer_, &QTimer::timeout, this, [this] { autosaveNow(false); });
@@ -1928,7 +1932,7 @@ void MainWindow::addRecent(const QString& path, const char* key) {
 }
 
 void MainWindow::notify(const QString& text, const QString& icon) { toast_->say(tx(text), icon); }
-void MainWindow::notify(const QString& text, const QString& icon, const QString& action, const std::function<void()>& f) { toast_->say(tx(text), icon, tx(action), f); }
+void MainWindow::notify(const QString& text, const QString& icon, const QString& action, const std::function<void()>& f, bool announce) { toast_->say(tx(text), icon, tx(action), f, announce); }
 
 // ---------------------------------------------------------------- IDE
 void MainWindow::refreshIde() {
