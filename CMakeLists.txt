@@ -141,7 +141,30 @@ add_custom_command(OUTPUT "${CMAKE_BINARY_DIR}/generated/app_res.o"
   COMMAND "${WINDRES}" -O coff app.rc app_res.o
   DEPENDS "${CMAKE_BINARY_DIR}/generated/app.rc" "${CMAKE_BINARY_DIR}/generated/freepad.ico" "${CMAKE_BINARY_DIR}/generated/freepad-light.ico"
   WORKING_DIRECTORY "${CMAKE_BINARY_DIR}/generated" VERBATIM)
-add_executable(Freepad WIN32 src/main.cpp src/syntax/syntax.qrc src/ui/ui.qrc src/lang/lang.qrc src/math/math.qrc "${CMAKE_BINARY_DIR}/generated/app_res.o")
+# EG Tessel, the EG apps' own typeface (Regular, Italic, SemiBold, Bold; static and hinted), built into the program.
+# Its files aren't part of this repository: they're read from FREEPAD_FONTS, by default the EG font family folder next
+# to it. Without them Freepad uses Segoe UI.
+set(FREEPAD_FONTS "${CMAKE_SOURCE_DIR}/../EG font family/fonts/EG-Tessel/TTF" CACHE PATH "Folder with EGTessel-*.ttf")
+set(FONTS_QRC "")
+set(fontFiles "")
+foreach(style Regular Italic SemiBold Bold)
+  get_filename_component(file "${FREEPAD_FONTS}/EGTessel-${style}.ttf" ABSOLUTE)
+  if(EXISTS "${file}")
+    string(APPEND fontFiles "    <file alias=\"EGTessel-${style}.ttf\">${file}</file>\n")
+  else()
+    set(fontFiles "")
+    break()
+  endif()
+endforeach()
+if(fontFiles)
+  # written only when it changes, so the program isn't rebuilt for nothing
+  file(CONFIGURE OUTPUT "${CMAKE_BINARY_DIR}/generated/fonts.qrc" CONTENT "<RCC>\n  <qresource prefix=\"/fonts\">\n${fontFiles}  </qresource>\n</RCC>\n")
+  set(FONTS_QRC "${CMAKE_BINARY_DIR}/generated/fonts.qrc")
+  message(STATUS "EG Tessel built in, from ${FREEPAD_FONTS}")
+else()
+  message(STATUS "EG Tessel isn't in ${FREEPAD_FONTS}: Freepad will use Segoe UI")
+endif()
+add_executable(Freepad WIN32 src/main.cpp src/syntax/syntax.qrc src/ui/ui.qrc src/lang/lang.qrc src/math/math.qrc ${FONTS_QRC} "${CMAKE_BINARY_DIR}/generated/app_res.o")
 target_link_libraries(Freepad PRIVATE freepadcore)
 
 enable_testing()
@@ -151,7 +174,7 @@ foreach(t tests features moving maths sizes extras pdf)
   else()
     set(exe freepad${t})
   endif()
-  add_executable(${exe} tests/${t}.cpp tests/common.h src/syntax/syntax.qrc src/ui/ui.qrc src/lang/lang.qrc src/math/math.qrc)
+  add_executable(${exe} tests/${t}.cpp tests/common.h src/syntax/syntax.qrc src/ui/ui.qrc src/lang/lang.qrc src/math/math.qrc ${FONTS_QRC})
   target_link_libraries(${exe} PRIVATE freepadcore Qt6::Test psapi)
   target_compile_definitions(${exe} PRIVATE FREEPAD_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
   target_compile_options(${exe} PRIVATE -Wno-unused-function)

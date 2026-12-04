@@ -669,7 +669,7 @@ QIcon OutlinePanel::kindIcon(int kind) {
     p.setPen(Qt::NoPen);
     p.setBrush(bg);
     p.drawRoundedRect(QRectF(0, 0, 32, 32), 8, 8);
-    QFont f("Segoe UI");
+    QFont f(theme::family());
     f.setPixelSize(21);
     f.setBold(true);
     p.setFont(f);

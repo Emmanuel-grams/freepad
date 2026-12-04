@@ -89,7 +89,7 @@ void MarkdownView::dress(QTextDocument* doc, bool dark, double size) {
     const QColor text = dark ? t().text : QColor("#1d1d22"), dim = dark ? t().text2 : QColor("#5b5b66");
     doc->setUndoRedoEnabled(false);
     doc->setDocumentMargin(24);
-    QFont base("Segoe UI");
+    QFont base(theme::family());
     base.setPointSizeF(size);
     doc->setDefaultFont(base);
     QTextCursor all(doc);

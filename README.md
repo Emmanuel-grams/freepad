@@ -260,6 +260,9 @@ powershell -ExecutionPolicy Bypass -File build.ps1 -Installer -Sign <thumbprint>
 
 C++20 and Qt 6, with KDE's syntax highlighting engine.
 
+The interface's typeface, EG Tessel, isn't part of this repository. A build takes it from `FREEPAD_FONTS` (by default
+`..\EG font family\fonts\EG-Tessel\TTF`) and builds it into the program; without it, Freepad uses Segoe UI.
+
 | | |
 |---|---|
 | `src/theme`, `src/widgets` | the design system: colours, type, spacing, icons, shared controls |

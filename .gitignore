@@ -4,3 +4,9 @@ dist/
 releases/
 .venv/
 __pycache__/
+
+# EG Tessel is built into the program from the EG font family folder; its files never go into this repository
+*.ttf
+*.otf
+*.woff
+*.woff2

@@ -7,7 +7,9 @@
 
 #include <QApplication>
 #include <QEvent>
+#include <QFile>
 #include <QFileInfo>
+#include <QFontDatabase>
 #include <QFontInfo>
 #include <QFrame>
 #include <QHash>
@@ -187,7 +189,7 @@ const QHash<QString, char16_t>& glyphs() {
 QPen pen(const QColor& c, double w = 1.25) { return QPen(c, w, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin); }
 
 void letters(QPainter& p, const QColor& c, const QRectF& r, const QString& s, int px, QFont::Weight w = QFont::DemiBold) {
-    QFont f("Segoe UI");
+    QFont f(family());
     f.setPixelSize(px);
     f.setWeight(w);
     p.setFont(f);
@@ -859,7 +861,7 @@ public:
         const QColor c = t().dark ? color_ : color_.darker(150);
         if (!glyph_.isEmpty()) return paintIcon(p, r, glyph_, c);
         p->save();
-        QFont f("Segoe UI");
+        QFont f(family());
         f.setPixelSize(qMax(6, int(r.height() * (letters_.size() > 2 ? .5 : letters_.size() > 1 ? .64 : .78))));
         f.setWeight(QFont::Bold);
         p->setFont(f);
@@ -1078,13 +1080,29 @@ QString tip(const QString& what, const QString& keys) {
     return QString("%1 (%2)").arg(tx(what), keys);
 }
 
+// EG Tessel, the EG apps' own typeface, is built in: the static, hinted weights Freepad uses (Regular, Italic,
+// SemiBold, Bold). Loaded once, before the first text; without them (a build without assets/fonts) Segoe UI, but not
+// "Segoe UI Variable": finding its optical sizes doubles the time the app takes to start.
+QString family() {
+    static const QString f = [] {
+        int ok = 0;
+        for (const char* s : {"Regular", "Italic", "SemiBold", "Bold"}) {
+            QFile file(QStringLiteral(":/fonts/EGTessel-%1.ttf").arg(QLatin1String(s)));
+            if (file.open(QIODevice::ReadOnly) && QFontDatabase::addApplicationFontFromData(file.readAll()) >= 0) ++ok;
+        }
+        return ok == 4 ? QStringLiteral("EG Tessel") : QStringLiteral("Segoe UI");
+    }();
+    return f;
+}
+
 QFont font(Type type) {
-    // not "Segoe UI Variable": finding its optical sizes doubles the time the app takes to start
-    QFont f("Segoe UI");
+    const QString base = family();
+    QFont f(base);
     const bool own = access::opt().uiFont && !access::opt().readingFont.isEmpty();
     if (own) f.setFamily(access::opt().readingFont);
     auto set = [&](int px, QFont::Weight w) {
-        if (w == QFont::DemiBold && !own) f.setFamily("Segoe UI Semibold");
+        // both keep their semibold under a family of its own name, as Windows' older font menus want
+        if (w == QFont::DemiBold && !own) f.setFamily(base + (base == "Segoe UI" ? " Semibold" : " SemiBold"));
         f.setPixelSize(px);
         f.setWeight(w);
     };

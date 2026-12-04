@@ -175,7 +175,7 @@ QString html(TextPage* p) {
     static const QRegularExpression head("<head>.*?</head>", QRegularExpression::DotMatchesEverythingOption);
     const QString title = p->title().toHtmlEscaped();
     body.replace(head, "<head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>" + title +
-                           "</title><style>body{max-width:46em;margin:2em auto;padding:0 1em;line-height:1.5;font-family:'Segoe UI',system-ui,sans-serif;color:#1d1d22;background:#fff}pre{white-space:pre-wrap}li.unchecked::marker{content:'\\2610  '}li.checked::marker{content:'\\2611  '}</style></head>");
+                           "</title><style>body{max-width:46em;margin:2em auto;padding:0 1em;line-height:1.5;font-family:'EG Tessel','Segoe UI',system-ui,sans-serif;color:#1d1d22;background:#fff}pre{white-space:pre-wrap}li.unchecked::marker{content:'\\2610  '}li.checked::marker{content:'\\2611  '}</style></head>");
     return body;
 }
 

@@ -68,6 +68,7 @@ inline constexpr int H_CONTROL = 30, H_TITLE = 42, H_BAR = 38, H_STATUS = 27;
 // ---- type scale
 enum class Type { Caption, Body, Strong, Subtitle, Title, Display };
 QFont font(Type t);
+QString family();      // the interface's typeface: EG Tessel, built in; Segoe UI if it couldn't be loaded
 QString monoFamily();
 
 // ---- icons: drawn when needed, in the colour the state and theme ask for
