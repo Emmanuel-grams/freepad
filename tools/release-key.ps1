@@ -46,10 +46,13 @@ function Get-Statement([string]$v, [long]$size, [string]$sha256) {
 
 if ($New) {
     if (Test-Path $KeyFile) { throw "There's a release key already ($KeyFile). Freepads built with it would no longer believe updates signed with a new one." }
+    # on another PC the key is brought back, not made anew: Freepads out there know only the one whose half is published
+    if (Get-Published) { throw "Freepad has a release key already (installer\release-key.txt). Bring it to this PC with: .\tools\release-key.ps1 -Restore <backup>" }
     $params = New-Object System.Security.Cryptography.CngKeyCreationParameters
     $params.ExportPolicy = [System.Security.Cryptography.CngExportPolicies]::AllowPlaintextExport  # so it can be backed up
     $params.KeyUsage = [System.Security.Cryptography.CngKeyUsages]::Signing
-    $key = [System.Security.Cryptography.CngKey]::Create([System.Security.Cryptography.CngAlgorithm]::ECDsaP256, $null, $params)
+    # no name: a key that lives only in this process, not in Windows' key store ($null would arrive as "", a name)
+    $key = [System.Security.Cryptography.CngKey]::Create([System.Security.Cryptography.CngAlgorithm]::ECDsaP256, [NullString]::Value, $params)
     $blob = $key.Export([System.Security.Cryptography.CngKeyBlobFormat]::EccPrivateBlob)
     $key.Dispose()
     Save-Key $blob
