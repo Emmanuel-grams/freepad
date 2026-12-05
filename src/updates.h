@@ -9,6 +9,8 @@ class QSettings;
 
 struct Update {
     QString version, notes, url, sha256;
+    QByteArray signature;  // of statement(), by Freepad's release key, in base64
+    QString signatureUrl;  // or where it is: on GitHub the asset beside the installer, named like it with .sig
     bool valid() const { return !version.isEmpty() && !url.isEmpty(); }
 };
 
@@ -40,6 +42,13 @@ public:
     static bool install(const QString& installer, qint64 pid, bool restore);
     static QString folder();                                // where downloads wait
     static void tidy();                                     // throws away what an earlier update downloaded
+
+    // Freepad's release key (tools/release-key.ps1). An update is installed only when the key signed what it is,
+    // so that even somebody who can publish on GitHub can't hand Freepads an installer of their own.
+    static QByteArray statement(const QString& version, qint64 size, const QString& sha256);  // what is signed
+    static bool genuine(const QByteArray& statement, const QByteArray& signature);  // signed with the release key?
+    static QByteArray releaseKey();             // its public half, X and Y; empty: built without one
+    static void useKey(const QByteArray& key);  // another public half, for the tests
 
 signals:
     void found(const Update& u);

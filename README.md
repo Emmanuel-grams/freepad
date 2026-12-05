@@ -235,9 +235,16 @@ questions about what you send it, and suggestions while typing code if you want 
 ## Updates
 
 *Check for updates* looks at an address you give it, or the one it was built with (`build.ps1 -UpdateUrl`): GitHub's
-"latest release", or `{"version", "url", "sha256", "notes"}`. Nothing is downloaded or installed without asking. When a newer
-version is there, *Update* downloads its installer, checks it against its fingerprint, closes Freepad and installs it
-without the setup wizard; then Freepad opens again with what was open.
+"latest release", or `{"version", "url", "sha256", "signature", "notes"}`. Nothing is downloaded or installed without asking.
+When a newer version is there, *Update* downloads its installer, checks it against its fingerprint, closes Freepad and
+installs it without the setup wizard; then Freepad opens again with what was open.
+
+From 3.6.3 on, an update is installed only when it is signed with Freepad's **release key** (ECDSA P-256). The key never
+goes to GitHub: it signs the version, size and SHA-256 of each installer, and the signature goes up beside it as
+`Freepad-Setup-<version>.exe.sig`. Freepad carries the key's public half ([installer/release-key.txt](installer/release-key.txt)),
+so even somebody who could publish on GitHub couldn't hand it an installer of their own, nor pass an older release off
+as newer. Up to 3.6.2, Freepad checked the fingerprint GitHub gives alone; those versions update to the first signed one
+that way, once.
 
 `Ctrl+F1` lists all keyboard shortcuts.
 
@@ -261,6 +268,19 @@ powershell -ExecutionPolicy Bypass -File build.ps1 -Installer -Sign <thumbprint>
 ```
 
 C++20 and Qt 6, with KDE's syntax highlighting engine.
+
+A release is built with `-UpdateUrl https://api.github.com/repos/Emmanuel-grams/freepad/releases/latest`, which also signs
+the installer with the release key, into `releases\Freepad-Setup-<version>.exe.sig`. Upload both. The key is made once
+and kept on the releasing PC, encrypted for its Windows account ([tools/release-key.ps1](tools/release-key.ps1)):
+
+```powershell
+.\tools\release-key.ps1 -New               # once; its public half goes into installer\release-key.txt
+.\tools\release-key.ps1 -Backup <file>     # unencrypted, for a password manager or a USB stick
+.\tools\release-key.ps1 -Restore <file>    # on a new PC
+```
+
+Without the key no update can be signed, and Freepads out there would have to be updated by hand once, to a version
+with a new key: keep the backup.
 
 The interface's typeface, EG Tessel (free under the SIL Open Font License 1.1), isn't part of this repository. A build
 takes it from `FREEPAD_FONTS` (by default `..\EG font family\fonts\EG-Tessel\TTF`) and builds it into the program;

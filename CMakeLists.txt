@@ -18,6 +18,13 @@ find_package(KF6SyntaxHighlighting REQUIRED)
 
 # where "Check for updates" looks unless it is told otherwise; nowhere, until somebody publishes it
 set(FREEPAD_UPDATE_URL "" CACHE STRING "Address of the update feed")
+# the public half of Freepad's release key (tools/release-key.ps1): updates are installed only when it signed them
+set(FREEPAD_RELEASE_KEY "")
+if(EXISTS "${CMAKE_SOURCE_DIR}/installer/release-key.txt")
+  file(STRINGS "${CMAKE_SOURCE_DIR}/installer/release-key.txt" FREEPAD_RELEASE_KEY LIMIT_COUNT 1 REGEX "^[A-Za-z0-9+/=]+")
+  string(STRIP "${FREEPAD_RELEASE_KEY}" FREEPAD_RELEASE_KEY)
+  set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/installer/release-key.txt")
+endif()
 configure_file(src/version.h.in "${CMAKE_BINARY_DIR}/generated/version.h" @ONLY)
 configure_file(src/app.rc.in "${CMAKE_BINARY_DIR}/generated/app.rc" @ONLY)
 foreach(ico freepad freepad-light)

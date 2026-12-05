@@ -1,7 +1,7 @@
 # Builds Freepad into dist\Freepad.
 #   .\build.ps1              the program
 #   .\build.ps1 -Test        the tests as well
-#   .\build.ps1 -Installer   and the installer, into releases\
+#   .\build.ps1 -Installer   and the installer, into releases\ (with -UpdateUrl also its .sig, by the release key)
 #   .\build.ps1 -Installer -Sign <thumbprint>   both signed, with a certificate from your own certificate store
 #   .\build.ps1 -UpdateUrl https://…            where "Check for updates" looks; nowhere without it
 param([switch]$Test, [switch]$Installer, [string]$Sign, [string]$TimeServer = "http://timestamp.digicert.com", [string]$UpdateUrl = "", [string]$Tools = $(if ($env:EGBUILDTOOLS) { $env:EGBUILDTOOLS } else { "D:\EGBuildTools" }))
@@ -58,5 +58,7 @@ try {
         & $iscc /Qp "/DAppVersion=$version" installer\Freepad.iss; Check "The installer"
         Protect-File "releases\Freepad-Setup-$version.exe"
         Get-Item "releases\Freepad-Setup-$version.exe" | ForEach-Object { "{0}: {1:N1} MB" -f $_.Name, ($_.Length / 1MB) }
+        # a release: Freepad installs it as an update only with the release key's signature, the .sig beside it
+        if ($UpdateUrl) { & "$PSScriptRoot\tools\release-key.ps1" -Sign "releases\Freepad-Setup-$version.exe" -Version $version }
     }
 } finally { $env:PATH = $old }

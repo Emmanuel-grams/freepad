@@ -25,6 +25,7 @@
 #include "translator.h"
 #include "updates.h"
 #include "ide/debugger.h"
+#include <bcrypt.h>
 #include <QLayout>
 #include <QSlider>
 #include <QScrollArea>
@@ -2890,6 +2891,38 @@ private:
             ai::setKey({});
         }
     };
+    struct TestKey {  // a release key of the test's own, ECDSA P-256 as tools/release-key.ps1 makes them
+        BCRYPT_ALG_HANDLE alg = nullptr;
+        BCRYPT_KEY_HANDLE key = nullptr;
+        TestKey() {
+            BCryptOpenAlgorithmProvider(&alg, BCRYPT_ECDSA_P256_ALGORITHM, nullptr, 0);
+            BCryptGenerateKeyPair(alg, &key, 256, 0);
+            BCryptFinalizeKeyPair(key, 0);
+        }
+        ~TestKey() {
+            BCryptDestroyKey(key);
+            BCryptCloseAlgorithmProvider(alg, 0);
+        }
+        QByteArray pub() const {  // X and Y
+            ULONG n = 0;
+            BCryptExportKey(key, nullptr, BCRYPT_ECCPUBLIC_BLOB, nullptr, 0, &n, 0);
+            QByteArray b(int(n), 0);
+            BCryptExportKey(key, nullptr, BCRYPT_ECCPUBLIC_BLOB, reinterpret_cast<PUCHAR>(b.data()), n, &n, 0);
+            return b.mid(sizeof(BCRYPT_ECCKEY_BLOB));
+        }
+        QByteArray sign(const QByteArray& text) const {  // in base64, as in a .sig
+            QByteArray h = QCryptographicHash::hash(text, QCryptographicHash::Sha256);
+            ULONG n = 0;
+            BCryptSignHash(key, nullptr, reinterpret_cast<PUCHAR>(h.data()), ULONG(h.size()), nullptr, 0, &n, 0);
+            QByteArray s(int(n), 0);
+            BCryptSignHash(key, nullptr, reinterpret_cast<PUCHAR>(h.data()), ULONG(h.size()), reinterpret_cast<PUCHAR>(s.data()), n, &n, 0);
+            return s.toBase64();
+        }
+    };
+    struct KeyBack {  // the release key Freepad is built with, again
+        QByteArray k = Updates::releaseKey();
+        ~KeyBack() { Updates::useKey(k); }
+    };
 
 private slots:
     void assistantClaude() {
@@ -3047,18 +3080,23 @@ private slots:
         QVERIFY(!Updates::newer("nonsense", "1.0"));
         QVERIFY(!Updates::allowed("http://example.com/x"));
         QVERIFY(!Updates::allowed("file:///C:/x"));
-        const Update g = Updates::parse("{\"tag_name\":\"v9.1.0\",\"body\":\"News\",\"assets\":[{\"name\":\"notes.txt\",\"browser_download_url\":\"https://x/n\"},{\"name\":\"Freepad-Setup-9.1.0.exe\",\"browser_download_url\":\"https://x/s.exe\",\"digest\":\"sha256:ABC\"}]}");
+        const Update g = Updates::parse("{\"tag_name\":\"v9.1.0\",\"body\":\"News\",\"assets\":[{\"name\":\"Freepad-Setup-9.1.0.exe.sig\",\"browser_download_url\":\"https://x/s.exe.sig\"},{\"name\":\"notes.txt\",\"browser_download_url\":\"https://x/n\"},{\"name\":\"Freepad-Setup-9.1.0.exe\",\"browser_download_url\":\"https://x/s.exe\",\"digest\":\"sha256:ABC\"}]}");
         QCOMPARE(g.version, QString("9.1.0"));
         QCOMPARE(g.url, QString("https://x/s.exe"));
         QCOMPARE(g.sha256, QString("abc"));
+        QCOMPARE(g.signatureUrl, QString("https://x/s.exe.sig"));
         QVERIFY(!Updates::parse("{\"tag_name\":\"v9\",\"prerelease\":true,\"assets\":[]}").valid());
+        KeyBack back;
+        TestKey key;
+        Updates::useKey(key.pub());
         Mock m;
         const QByteArray exe = "MZ pretend";
         const QString sum = QString::fromLatin1(QCryptographicHash::hash(exe, QCryptographicHash::Sha256).toHex());
         QString tell = sum, ver = "99.0";
         m.answer = [&](const QByteArray& head, const QByteArray&) {
             if (head.startsWith("GET /new")) return Mock::http(exe, 200, "application/octet-stream");
-            return Mock::http(("{\"version\":\"" + ver + "\",\"notes\":\"n\",\"url\":\"" + m.url() + "/new.exe\",\"sha256\":\"" + tell + "\"}").toUtf8());
+            const QByteArray sig = key.sign(Updates::statement(ver, exe.size(), sum));
+            return Mock::http(("{\"version\":\"" + ver + "\",\"notes\":\"n\",\"url\":\"" + m.url() + "/new.exe\",\"sha256\":\"" + tell + "\",\"signature\":\"" + QString::fromLatin1(sig) + "\"}").toUtf8());
         };
         QSettings q(dataDir->path() + "/u.ini", QSettings::IniFormat);
         Updates u(&q);
@@ -3108,7 +3146,7 @@ private slots:
         QCOMPARE(f.readAll(), exe);
         f.close();
         // stopped
-        u.download(Update{"99.1", {}, m.url() + "/new.exe", sum});
+        u.download(Update{"99.1", {}, m.url() + "/new.exe", sum, key.sign(Updates::statement("99.1", exe.size(), sum)), {}});
         QVERIFY(u.downloading());
         u.stop();
         QTRY_VERIFY(!u.busy());
@@ -3151,6 +3189,78 @@ private slots:
         QVERIFY(!Updates::install(dataDir->path() + "/none.exe", 4321, false));
         Updates::tidy();
         QVERIFY(!QFileInfo::exists(Updates::folder()));
+    }
+
+    void signedUpdates() {
+        // Freepad is built with its release key (installer\release-key.txt)
+        QCOMPARE(Updates::releaseKey().size(), 64);
+        KeyBack back;
+        TestKey key, other;
+        Updates::useKey(key.pub());
+        const QByteArray exe = "MZ signed";
+        const QString sum = QString::fromLatin1(QCryptographicHash::hash(exe, QCryptographicHash::Sha256).toHex());
+        const QByteArray s = Updates::statement("99.0", exe.size(), sum);
+        QCOMPARE(s, "Freepad update\nversion 99.0\nsize 9\nsha256 " + sum.toLatin1() + "\n");  // as tools/release-key.ps1 signs it
+        QVERIFY(Updates::genuine(s, QByteArray::fromBase64(key.sign(s))));
+        QVERIFY(!Updates::genuine(s, QByteArray::fromBase64(other.sign(s))));
+        QVERIFY(!Updates::genuine(Updates::statement("99.1", exe.size(), sum), QByteArray::fromBase64(key.sign(s))));
+        QVERIFY(!Updates::genuine(s, {}));
+        // on GitHub the signature is the asset named like the installer, with .sig
+        Mock m;
+        QByteArray sig = key.sign(s);
+        m.answer = [&](const QByteArray& head, const QByteArray&) {
+            if (head.startsWith("GET /Freepad-Setup-99.0.exe.sig ")) return Mock::http(sig + "\r\n", 200, "application/octet-stream");
+            if (head.startsWith("GET /Freepad-Setup-99.0.exe ")) return Mock::http(exe, 200, "application/octet-stream");
+            const QString a = m.url() + "/Freepad-Setup-99.0.exe";
+            return Mock::http(("{\"tag_name\":\"v99.0\",\"assets\":[{\"name\":\"Freepad-Setup-99.0.exe\",\"browser_download_url\":\"" + a + "\",\"digest\":\"sha256:" + sum +
+                               "\"},{\"name\":\"Freepad-Setup-99.0.exe.sig\",\"browser_download_url\":\"" + a + ".sig\"}]}").toUtf8());
+        };
+        QSettings q(dataDir->path() + "/s.ini", QSettings::IniFormat);
+        auto attempt = [&](const Update& up, bool expectReady) {
+            Updates u(&q);
+            QSignalSpy said(&u, &Updates::said), ready(&u, &Updates::ready);
+            u.download(up);
+            if (!QTest::qWaitFor([&] { return !u.busy() && said.count() + ready.count() > 0; }, 10000)) return false;
+            if (expectReady != (ready.count() == 1)) return false;
+            return expectReady || (said.last().at(1).toBool() && QDir(Updates::folder()).isEmpty());  // thrown away, and said so
+        };
+        Updates look(&q);
+        QSignalSpy found(&look, &Updates::found);
+        look.setAddress(m.url() + "/latest");
+        look.check(false);
+        QTRY_COMPARE(found.count(), 1);
+        const Update up = found[0][0].value<Update>();
+        QVERIFY(up.signature.isEmpty());
+        QCOMPARE(up.signatureUrl, m.url() + "/Freepad-Setup-99.0.exe.sig");
+        QVERIFY(attempt(up, true));
+        // signed with another key: fetched, then thrown away
+        sig = other.sign(s);
+        QVERIFY(attempt(up, false));
+        // signed for another version: an older release can't be passed off as a newer one
+        sig = key.sign(Updates::statement("98.0", exe.size(), sum));
+        QVERIFY(attempt(up, false));
+        // not signed at all: the installer isn't even fetched
+        Update bare = up;
+        bare.signatureUrl.clear();
+        const int n = int(m.got.size());
+        QVERIFY(attempt(bare, false));
+        QCOMPARE(m.got.size(), n);
+        // built without a release key: the fingerprint alone, as up to 3.6.2
+        Updates::useKey({});
+        QVERIFY(attempt(bare, true));
+        Updates::tidy();
+    }
+
+    void releaseKeySigns() {
+        // what tools/release-key.ps1 -Sign writes checks out against the key Freepad is built with
+        const QString f = qEnvironmentVariable("FREEPAD_SIGNED"), v = qEnvironmentVariable("FREEPAD_SIGNED_VERSION");
+        if (f.isEmpty()) QSKIP("set FREEPAD_SIGNED to a file signed with tools/release-key.ps1, and FREEPAD_SIGNED_VERSION");
+        QFile file(f), sig(f + ".sig");
+        QVERIFY(file.open(QIODevice::ReadOnly) && sig.open(QIODevice::ReadOnly));
+        const QByteArray data = file.readAll(), signature = QByteArray::fromBase64(sig.readAll().trimmed());
+        const QString sum = QString::fromLatin1(QCryptographicHash::hash(data, QCryptographicHash::Sha256).toHex());
+        QVERIFY(Updates::genuine(Updates::statement(v, data.size(), sum), signature));
+        QVERIFY(!Updates::genuine(Updates::statement(v + ".1", data.size(), sum), signature));
     }
 
     void tidiesTemp() {
