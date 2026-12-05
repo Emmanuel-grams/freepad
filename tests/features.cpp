@@ -3153,6 +3153,32 @@ private slots:
         QVERIFY(!QFileInfo::exists(Updates::folder()));
     }
 
+    void tidiesTemp() {
+        // the tests have a Temp of their own (tests/common.h), which goes when they end
+        QVERIFY(QDir::tempPath().contains("freepad-testruns"));
+        QVERIFY(QDir::tempPath().startsWith(QDir::fromNativeSeparators(qEnvironmentVariable("TMP")), Qt::CaseInsensitive));
+        // Freepad's folder there: what no tab uses goes after a day
+        const QString t = AppCore::tempFolder();
+        QVERIFY(QDir().mkpath(t + "/olddir"));
+        const QDateTime then = QDateTime::currentDateTime().addDays(-2);
+        auto make = [&](const QString& name, bool old) {
+            QFile f(t + "/" + name);
+            if (!f.open(QIODevice::WriteOnly)) return false;
+            f.write("x");
+            return !old || f.setFileTime(then, QFileDevice::FileModificationTime);
+        };
+        QVERIFY(make("old.exe", true));
+        QVERIFY(make("new.exe", false));
+        QVERIFY(make("open.txt", true));
+        QVERIFY(make("olddir/a.txt", true));
+        auto w = window({t + "/open.txt"});
+        AppCore::get()->tidyTemp();
+        QVERIFY(!QFileInfo::exists(t + "/old.exe"));
+        QVERIFY(QFileInfo::exists(t + "/new.exe"));
+        QVERIFY(QFileInfo::exists(t + "/open.txt"));  // a tab has it
+        QVERIFY(QFileInfo::exists(t + "/olddir"));   // something in it changed now
+    }
+
     void assistantPictures() {
         if (qEnvironmentVariableIsEmpty("FREEPAD_SHOTS")) QSKIP("set FREEPAD_SHOTS to a folder");
         AiDefaults back;

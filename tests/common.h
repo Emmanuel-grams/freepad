@@ -54,7 +54,26 @@ namespace {
 QTemporaryDir* dataDir = nullptr;
 const QColor INK("#f4f4f6");
 
+// Everything a test program puts in Temp (its data folders, Freepad's Temp\Freepad, what compilers, language servers
+// and the PDF helper write there) goes into a folder of its own, removed when the program ends. One that a stopped
+// run left behind goes a day later.
+void ownTemp() {
+    static QTemporaryDir* root = nullptr;
+    if (root) return;
+    const QString all = QDir::tempPath() + "/freepad-testruns";
+    QDir().mkpath(all);
+    const QDateTime old = QDateTime::currentDateTime().addDays(-1);
+    for (const QFileInfo& f : QDir(all).entryInfoList(QDir::Dirs | QDir::NoDotAndDotDot))
+        if (f.lastModified() < old) QDir(f.filePath()).removeRecursively();
+    static QTemporaryDir own(all + "/" + QCoreApplication::applicationName() + "-XXXXXX");
+    root = &own;
+    const QByteArray path = QDir::toNativeSeparators(own.path()).toLocal8Bit();
+    qputenv("TMP", path);  // QDir::tempPath() and the programs started read it
+    qputenv("TEMP", path);
+}
+
 void freshData() {
+    ownTemp();
     delete dataDir;
     dataDir = new QTemporaryDir;
     qputenv("FREEPAD_DATA", dataDir->path().toUtf8());

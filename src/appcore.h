@@ -25,6 +25,8 @@ public:
     static void drop();     // when the last window is gone
     static QString dataDir();
     QSettings* settings() const { return qs_; }
+    static QString tempFolder();  // Freepad's own in Temp: what is run and checked from there, copies of PDFs
+    void tidyTemp();              // throws away what in it is older than a day and no tab uses
 
     // windows
     const QVector<MainWindow*>& windows() const { return windows_; }

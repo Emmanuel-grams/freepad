@@ -17,6 +17,7 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QMenu>
+#include <QSet>
 #include <QSettings>
 #include <QStandardPaths>
 #include <QSystemTrayIcon>
@@ -31,6 +32,7 @@
 #include "math/formulamodel.h"
 #include "math/screenbox.h"
 #include "notes.h"
+#include "page.h"
 #include "reminders.h"
 #include "screendraw.h"
 #include "ide/editor.h"
@@ -106,6 +108,28 @@ QString AppCore::dataDir() {
     if (d.isEmpty()) d = QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation) + "/Freepad";
     QDir().mkpath(d + "/session");
     return d;
+}
+
+QString AppCore::tempFolder() { return QDir::tempPath() + "/Freepad"; }
+
+void AppCore::tidyTemp() {
+    // what a tab reads or runs from there stays, however old, also a tab that waits on the start page
+    QSet<QString> used;
+    auto use = [&used](const QString& path) {
+        if (!path.isEmpty()) used << QFileInfo(path).absoluteFilePath().toLower();
+    };
+    for (auto* w : windows_)
+        for (Page* p : w->pages()) {
+            use(p->path());
+            if (auto* t = qobject_cast<TextPage*>(p)) use(t->servicePath());
+        }
+    for (const auto& v : waiting_) use(v.toObject()["path"].toString());
+    const QDateTime old = QDateTime::currentDateTime().addDays(-1);
+    for (const QFileInfo& f : QDir(tempFolder()).entryInfoList(QDir::Files | QDir::Dirs | QDir::Hidden | QDir::System | QDir::NoDotAndDotDot)) {
+        if (f.lastModified() >= old || used.contains(f.absoluteFilePath().toLower())) continue;
+        if (f.isDir()) QDir(f.absoluteFilePath()).removeRecursively();
+        else QFile::remove(f.absoluteFilePath());  // a program that still runs can't be removed
+    }
 }
 
 AppCore::AppCore() {

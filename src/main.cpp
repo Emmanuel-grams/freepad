@@ -91,7 +91,17 @@ int main(int argc, char** argv) {
     // the app ends when its last window is closed, not when the last one is hidden
     QApplication::setQuitOnLastWindowClosed(false);
     app.setProperty("main", true);
-    QTimer::singleShot(8000, &app, [] { pdf::Doc::cleanTemp(); });
+    // Freepad's folder in Temp: what an end without warning left, and what was run, checked or looked at a day ago;
+    // again twice a day, for a Freepad that keeps running
+    const auto tidy = [] {
+        pdf::Doc::cleanTemp();
+        AppCore::get()->tidyTemp();
+    };
+    QTimer::singleShot(8000, &app, tidy);
+    auto* tidying = new QTimer(&app);
+    tidying->setInterval(12 * 3600 * 1000);
+    QObject::connect(tidying, &QTimer::timeout, &app, tidy);
+    tidying->start();
     pdfpages::helper = QCoreApplication::applicationFilePath();
     MainWindow w(files);
 
